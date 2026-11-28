@@ -11,6 +11,7 @@ struct HistoryView: View {
     @State private var selectedScreening: ScreeningResult?
     @State private var selectedSession: SleepAudioSession?
     @State private var pdfReportURL: URL?
+    @State private var pdfGeneration = 0
 
     private var visibleScreenings: [ScreeningResult] {
         appState.screenings
@@ -125,10 +126,10 @@ struct HistoryView: View {
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
-                                    Text("STOP-Bang: \(item.stopBangScore)/8")
+                                    Text(verbatim: "STOP-Bang: \(item.stopBangScore)/8")
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.primary)
-                                    Text("ESS: \(item.essScore)/24")
+                                    Text(verbatim: "ESS: \(item.essScore)/24")
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.secondary)
                                 }
@@ -312,6 +313,8 @@ struct HistoryView: View {
     }
 
     private func refreshPDFReport() {
+        pdfGeneration += 1
+        let generation = pdfGeneration
         guard !appState.screenings.isEmpty || !appState.audioSessions.isEmpty else {
             pdfReportURL = nil
             return
@@ -325,6 +328,8 @@ struct HistoryView: View {
                     audioSessions: sessions
                 )
             }.value
+            // 生成中に新しい要求（全削除など）があった場合は古い結果を捨てる
+            guard generation == pdfGeneration else { return }
             pdfReportURL = url
         }
     }

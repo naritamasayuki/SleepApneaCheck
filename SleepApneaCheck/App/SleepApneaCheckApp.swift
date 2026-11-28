@@ -120,6 +120,10 @@ struct SleepApneaCheckApp: App {
                 .environmentObject(healthKitService)
                 .environmentObject(recorderService)
                 .task {
+                    // XCTest 実行時は外部 SDK 初期化をスキップし、テストランナーの起動を安定させる
+                    guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
+                        return
+                    }
                     await adService.configureIfNeeded()
                     await healthKitService.refreshIfPreviouslyAuthorized()
                 }

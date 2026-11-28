@@ -1,18 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@" : {
-      "shouldTranslate" : false
-    },
-    "/ %@" : {
-      "shouldTranslate" : false
-    },
-    "ESS: %@/24" : {
-      "shouldTranslate" : false
-    },
-    "STOP-Bang: %@/8" : {
-      "shouldTranslate" : false
-    },
     "audio.event.apnea_pause" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6837,6 +6825,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "詳細問卷參考 STOP-Bang（Chung F 等，2008/2012）與 Epworth 嗜睡量表（Johns MW，1991）。音訊指標僅為手機麥克風參考估算值，不能替代臨床多導睡眠檢查（PSG）。"
+          }
+        }
+      }
+    },
+    "goods.section.pr_disclaimer_affiliate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PR: As an Amazon Associate, SleepApnea Check earns from qualifying purchases on Amazon.co.jp. These items are general self-care goods and do not replace medical treatment."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PR：Amazonのアソシエイトとして、睡眠時無呼吸チェックは適格販売により収入を得ています。紹介グッズは一般的なセルフケア用品であり、医療機器による治療の代替ではありません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PR：作为 Amazon 联盟成员，SleepApnea Check 会从 Amazon.co.jp 的合格购买中获得收入。所荐商品为日常护理用品，不能替代专业医疗治疗。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PR：作為 Amazon 聯盟成員，SleepApnea Check 會從 Amazon.co.jp 的合格購買中獲得收入。所推薦商品為日常護理用品，不能替代專業醫療治療。"
           }
         }
       }

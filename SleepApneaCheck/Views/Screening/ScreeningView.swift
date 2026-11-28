@@ -106,16 +106,18 @@ struct ScreeningView: View {
 
                 Section {
                     HStack {
-                        Label(
-                            "STOP-Bang: \(currentStopBangScore)/8",
-                            systemImage: "waveform.path.ecg"
-                        )
+                        Label {
+                            Text(verbatim: "STOP-Bang: \(currentStopBangScore)/8")
+                        } icon: {
+                            Image(systemName: "waveform.path.ecg")
+                        }
                         .font(.caption.bold())
                         Spacer()
-                        Label(
-                            "ESS: \(currentEssScore)/24",
-                            systemImage: "bed.double.fill"
-                        )
+                        Label {
+                            Text(verbatim: "ESS: \(currentEssScore)/24")
+                        } icon: {
+                            Image(systemName: "bed.double.fill")
+                        }
                         .font(.caption.bold())
                         .foregroundStyle(currentEssScore >= 11 ? .orange : .secondary)
                     }

@@ -76,9 +76,13 @@ struct SleepCareGoodsSection: View {
                 }
             }
 
-            Text(String(localized: "goods.section.pr_disclaimer"))
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            Text(
+                AmazonAffiliateService.isJapanLocale()
+                    ? String(localized: "goods.section.pr_disclaimer_affiliate")
+                    : String(localized: "goods.section.pr_disclaimer")
+            )
+            .font(.caption2)
+            .foregroundStyle(.secondary)
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -24,10 +24,10 @@ struct ScoreGaugeView: View {
                     .animation(.easeOut(duration: 0.6), value: progress)
 
                 VStack(spacing: 2) {
-                    Text("\(score)")
+                    Text(verbatim: "\(score)")
                         .font(.title2.bold())
                         .monospacedDigit()
-                    Text("/ \(maxScore)")
+                    Text(verbatim: "/ \(maxScore)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }

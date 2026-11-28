@@ -286,7 +286,8 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
         case .began:
             interruptionCount += 1
             interruptionBeganAt = Date()
-            interruptionFileOffset = recorder?.currentTime ?? elapsedSeconds
+            // 割り込み時点で currentTime が 0 になる場合に備え、直近のタイマー値と大きい方を使う
+            interruptionFileOffset = max(recorder?.currentTime ?? 0, elapsedSeconds)
             logger.warning("録音中にオーディオ割り込みが発生しました（回数: \(self.interruptionCount)）")
         case .ended:
             let options = AVAudioSession.InterruptionOptions(rawValue: optionsRaw ?? 0)

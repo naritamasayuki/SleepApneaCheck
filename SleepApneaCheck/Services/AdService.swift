@@ -69,6 +69,10 @@ final class AdService: ObservableObject {
             try await ConsentForm.presentPrivacyOptionsForm(from: rootVC)
             canRequestAds = ConsentInformation.shared.canRequestAds
             isPrivacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+            // 後から同意された場合は、ここで SDK を開始してバナーを表示できるようにする
+            if canRequestAds && !isInitialized {
+                await configureIfNeeded()
+            }
         } catch {
             logger.warning("UMP プライバシーオプション表示失敗: \(error.localizedDescription)")
         }
@@ -95,5 +99,8 @@ final class AdService: ObservableObject {
             .first(where: \.isKeyWindow)?
             .rootViewController
     }
+    #else
+    /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）
+    func presentPrivacyOptions() async {}
     #endif
 }

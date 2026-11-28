@@ -206,8 +206,8 @@ struct SleepAudioSession: Codable, Equatable, Identifiable, Sendable {
             return .low
         }
         let index = estimatedEventsPerHour
-        // 単発の長い静寂だけで高リスクにせず、複数回の候補発生を条件にする
-        if index >= 15 || (longestPauseSeconds >= 20 && apneaPauseCount >= 3) {
+        // 1時間あたりの候補数を主指標とし、長い静寂は中等度以上のときだけ高リスクの根拠にする
+        if index >= 15 || (index >= 5 && longestPauseSeconds >= 30) {
             return .high
         } else if index >= 5 || snoringPercentage >= 25 {
             return .intermediate

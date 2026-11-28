@@ -245,7 +245,8 @@ struct SleepMonitorView: View {
                     at: fileURL,
                     startedAt: startedAt,
                     ignoreInitialSeconds: ignoreDelay,
-                    interruptionCount: interruptions
+                    interruptionCount: interruptions,
+                    recordingGaps: recorderService.recordingGaps
                 )
             }
             return
@@ -276,7 +277,8 @@ struct SleepMonitorView: View {
                         at: autoStoppedURL,
                         startedAt: recorderService.recordingStartedAt ?? Date(),
                         ignoreInitialSeconds: recorderService.configuredDelaySeconds,
-                        interruptionCount: recorderService.interruptionCount
+                        interruptionCount: recorderService.interruptionCount,
+                        recordingGaps: recorderService.recordingGaps
                     )
                 }
             }
@@ -291,12 +293,12 @@ struct SleepMonitorView: View {
         at url: URL,
         startedAt: Date,
         ignoreInitialSeconds: TimeInterval,
-        interruptionCount: Int
+        interruptionCount: Int,
+        recordingGaps: [RecordingGap]
     ) async {
         isAnalyzing = true
         let sensitivity = appState.sensitivity
         let tagsToAttach = selectedTags
-        let capturedGaps = recorderService.recordingGaps
         defer { isAnalyzing = false }
 
         do {
@@ -310,15 +312,13 @@ struct SleepMonitorView: View {
                 )
             }.value
             session.tags = tagsToAttach
-            // ファイル上の位置 → 解析開始（ディレイ除外後）からの位置へ変換して保存
-            session.recordingGaps = capturedGaps
-                .map {
-                    RecordingGap(
-                        fileOffsetSeconds: $0.fileOffsetSeconds - ignoreInitialSeconds,
-                        durationSeconds: $0.durationSeconds
-                    )
-                }
-                .filter { $0.fileOffsetSeconds >= 0 }
+            // ファイル上の位置 → 解析開始からの位置へ変換（ディレイ中の区間は 0 に丸めて全イベントに加算する）
+            session.recordingGaps = recordingGaps.map {
+                RecordingGap(
+                    fileOffsetSeconds: max(0, $0.fileOffsetSeconds - ignoreInitialSeconds),
+                    durationSeconds: $0.durationSeconds
+                )
+            }
             appState.addAudioSession(session)
             selectedSession = session
             // 高リスク判定直後の不安なタイミングではレビュー依頼を出さない
@@ -343,7 +343,7 @@ struct SleepMonitorView: View {
     private func recoverOrphanedAudio(at url: URL) async {
         let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
         let startedAt = (attrs?[.creationDate] as? Date) ?? Date()
-        await analyzeRecording(at: url, startedAt: startedAt, ignoreInitialSeconds: 0, interruptionCount: 0)
+        await analyzeRecording(at: url, startedAt: startedAt, ignoreInitialSeconds: 0, interruptionCount: 0, recordingGaps: [])
         refreshOrphanedAudioURLs()
     }
 
