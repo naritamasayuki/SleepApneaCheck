@@ -34,11 +34,10 @@ private struct AdMobBannerRepresentable: UIViewRepresentable {
         let banner = BannerView(adSize: AdSizeBanner)
         banner.adUnitID = adUnitID
         banner.delegate = context.coordinator
-        banner.rootViewController = UIApplication.shared.connectedScenes
+        let windows = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows)
-            .first(where: \.isKeyWindow)?
-            .rootViewController
+        banner.rootViewController = (windows.first(where: \.isKeyWindow) ?? windows.first)?.rootViewController
         banner.load(Request())
         return banner
     }
@@ -49,6 +48,10 @@ private struct AdMobBannerRepresentable: UIViewRepresentable {
 
     final class Coordinator: NSObject, BannerViewDelegate {
         private let logger = Logger(subsystem: "com.naritamasayuki.sleepapneacheck", category: "AdBanner")
+
+        func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+            logger.info("AdMob banner loaded successfully")
+        }
 
         func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
             // ネットワーク切断や広告在庫なし時もアプリをクラッシュさせない

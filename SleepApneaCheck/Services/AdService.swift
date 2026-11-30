@@ -32,8 +32,13 @@ final class AdService: ObservableObject {
 
         // 1. EEA/UK 向け UMP 同意情報の確認（Google CMP 要件対応）
         #if canImport(UserMessagingPlatform)
-        await requestUMPConsentIfNeeded()
-        canRequestAds = ConsentInformation.shared.canRequestAds
+        let umpSucceeded = await requestUMPConsentIfNeeded()
+        if umpSucceeded {
+            canRequestAds = ConsentInformation.shared.canRequestAds
+        } else {
+            // AdMob 管理画面で UMP フォーム未設定時や通信エラー時に非EEA地域の広告まで止まらないようフォールバック
+            canRequestAds = ConsentInformation.shared.canRequestAds || !Self.isGDPRApplicableRegion()
+        }
         isPrivacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
         #else
         canRequestAds = true
@@ -78,7 +83,7 @@ final class AdService: ObservableObject {
         }
     }
 
-    private func requestUMPConsentIfNeeded() async {
+    private func requestUMPConsentIfNeeded() async -> Bool {
         let parameters = RequestParameters()
         parameters.isTaggedForUnderAgeOfConsent = false
 
@@ -87,17 +92,31 @@ final class AdService: ObservableObject {
             if let rootVC = Self.activeRootViewController {
                 try await ConsentForm.loadAndPresentIfRequired(from: rootVC)
             }
+            return true
         } catch {
             logger.warning("UMP 同意処理スキップ: \(error.localizedDescription)")
+            return false
         }
     }
 
+    /// EEA（EU/EEA）・英国・スイスなど GDPR / UMP 同意が必須となる地域か判定する
+    nonisolated static func isGDPRApplicableRegion(regionCode: String? = Locale.current.region?.identifier) -> Bool {
+        guard let code = regionCode?.uppercased() else { return false }
+        return gdprRegionCodes.contains(code)
+    }
+
+    private nonisolated static let gdprRegionCodes: Set<String> = [
+        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+        "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU",
+        "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+        "GB", "CH"
+    ]
+
     private static var activeRootViewController: UIViewController? {
-        UIApplication.shared.connectedScenes
+        let windows = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows)
-            .first(where: \.isKeyWindow)?
-            .rootViewController
+        return (windows.first(where: \.isKeyWindow) ?? windows.first)?.rootViewController
     }
     #else
     /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）

@@ -66,4 +66,14 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertTrue(decoded.tags.isEmpty)
         XCTAssertEqual(decoded.apneaPauseCount, 1)
     }
+
+    func testGDPRRegionDetectionForAdConsentFallback() {
+        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: "JP"))
+        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: "US"))
+        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: nil))
+        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "de"))
+        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "GB"))
+        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "CH"))
+        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "FR"))
+    }
 }
