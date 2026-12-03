@@ -67,13 +67,17 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertEqual(decoded.apneaPauseCount, 1)
     }
 
-    func testGDPRRegionDetectionForAdConsentFallback() {
-        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: "JP"))
-        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: "US"))
-        XCTAssertFalse(AdService.isGDPRApplicableRegion(regionCode: nil))
-        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "de"))
-        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "GB"))
-        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "CH"))
-        XCTAssertTrue(AdService.isGDPRApplicableRegion(regionCode: "FR"))
+    func testGDPRRegionFallbackRequiresKnownNonGDPRRegionAndStorefront() {
+        XCTAssertTrue(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: "JPN"))
+        XCTAssertTrue(AdService.isConfirmedNonGDPRRegion(localeRegion: "us", storefrontAlpha3: "usa"))
+        // 地域が分からない場合は許可しない
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: nil))
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: nil, storefrontAlpha3: "JPN"))
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "150", storefrontAlpha3: "JPN"))
+        // どちらかが GDPR 対象地域なら許可しない
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: "DEU"))
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "DE", storefrontAlpha3: "JPN"))
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "RE", storefrontAlpha3: "FRA"))
+        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "GB", storefrontAlpha3: "GBR"))
     }
 }
