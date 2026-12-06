@@ -67,17 +67,9 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertEqual(decoded.apneaPauseCount, 1)
     }
 
-    func testGDPRRegionFallbackRequiresKnownNonGDPRRegionAndStorefront() {
-        XCTAssertTrue(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: "JPN"))
-        XCTAssertTrue(AdService.isConfirmedNonGDPRRegion(localeRegion: "us", storefrontAlpha3: "usa"))
-        // 地域が分からない場合は許可しない
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: nil))
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: nil, storefrontAlpha3: "JPN"))
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "150", storefrontAlpha3: "JPN"))
-        // どちらかが GDPR 対象地域なら許可しない
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "JP", storefrontAlpha3: "DEU"))
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "DE", storefrontAlpha3: "JPN"))
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "RE", storefrontAlpha3: "FRA"))
-        XCTAssertFalse(AdService.isConfirmedNonGDPRRegion(localeRegion: "GB", storefrontAlpha3: "GBR"))
+    @MainActor
+    func testAdBannerUnitIDIsConfigured() {
+        XCTAssertTrue(AdService.bannerAdUnitID.hasPrefix("ca-app-pub-"))
+        XCTAssertTrue(AdService.bannerAdUnitID.contains("/"))
     }
 }

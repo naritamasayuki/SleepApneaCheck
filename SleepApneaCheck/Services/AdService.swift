@@ -1,7 +1,6 @@
 import AppTrackingTransparency
 import Foundation
 import os
-import StoreKit
 import UIKit
 #if canImport(GoogleMobileAds)
 import GoogleMobileAds
@@ -33,21 +32,11 @@ final class AdService: ObservableObject {
 
         // 1. EEA/UK 向け UMP 同意情報の確認（Google CMP 要件対応）
         #if canImport(UserMessagingPlatform)
-        let umpSucceeded = await requestUMPConsentIfNeeded()
+        await requestUMPConsentIfNeeded()
         let info = ConsentInformation.shared
-        if umpSucceeded || info.consentStatus != .unknown {
-            // 取得に成功したとき、または前回までの同意状態が残っているときは UMP の判定に従う
-            canRequestAds = info.canRequestAds
-        } else {
-            // 初回失敗（.unknown）のときは、ストアフロントと端末の地域の両方が分かっていて、
-            // どちらも GDPR 対象外の場合に限ってフォールバックする（分からなければ広告を出さない）
-            let storefront = await Storefront.current?.countryCode
-            canRequestAds = Self.isConfirmedNonGDPRRegion(
-                localeRegion: Locale.current.region?.identifier,
-                storefrontAlpha3: storefront
-            )
-        }
+        canRequestAds = info.canRequestAds
         isPrivacyOptionsRequired = info.privacyOptionsRequirementStatus == .required
+        logger.info("UMP 同意確認完了: status=\(info.consentStatus.rawValue), canRequestAds=\(info.canRequestAds)")
         #else
         canRequestAds = true
         #endif
@@ -91,7 +80,7 @@ final class AdService: ObservableObject {
         }
     }
 
-    private func requestUMPConsentIfNeeded() async -> Bool {
+    private func requestUMPConsentIfNeeded() async {
         let parameters = RequestParameters()
         parameters.isTaggedForUnderAgeOfConsent = false
 
@@ -100,10 +89,8 @@ final class AdService: ObservableObject {
             if let rootVC = Self.activeRootViewController {
                 try await ConsentForm.loadAndPresentIfRequired(from: rootVC)
             }
-            return true
         } catch {
             logger.warning("UMP 同意処理スキップ: \(error.localizedDescription)")
-            return false
         }
     }
 
@@ -117,25 +104,4 @@ final class AdService: ObservableObject {
     /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）
     func presentPrivacyOptions() async {}
     #endif
-
-    /// 端末の地域とストアフロントの両方が分かっていて、どちらも GDPR 対象外のときだけ true（分からなければ false）
-    nonisolated static func isConfirmedNonGDPRRegion(localeRegion: String?, storefrontAlpha3: String?) -> Bool {
-        guard let region = localeRegion?.uppercased(), region.count == 2,
-              let store = storefrontAlpha3?.uppercased(), store.count == 3 else { return false }
-        return !gdprRegionCodes.contains(region) && !gdprStorefrontCodes.contains(store)
-    }
-
-    /// EU/EEA・英国・スイス（ISO 3166-1 alpha-2。EU 域内の海外県を含む）
-    private nonisolated static let gdprRegionCodes: Set<String> = [
-        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT",
-        "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH",
-        "RE", "GP", "MQ", "GF", "YT", "MF", "AX"
-    ]
-
-    /// 同じ地域のストアフロントコード（ISO 3166-1 alpha-3。EU 域内の海外県を含む）
-    private nonisolated static let gdprStorefrontCodes: Set<String> = [
-        "AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "ISL",
-        "IRL", "ITA", "LVA", "LIE", "LTU", "LUX", "MLT", "NLD", "NOR", "POL", "PRT", "ROU", "SVK", "SVN",
-        "ESP", "SWE", "GBR", "CHE", "REU", "GLP", "MTQ", "GUF", "MYT", "MAF", "ALA"
-    ]
 }
