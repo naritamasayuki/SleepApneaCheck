@@ -117,7 +117,7 @@ struct ScreeningResultView: View {
 
                     // 高リスク判定時は受診案内を優先し、物販（Amazon アソシエイト PR）を表示しない
                     if result.riskLevel != .high {
-                        SleepCareGoodsSection()
+                        SleepCareGoodsSection(riskLevel: result.riskLevel)
                     }
 
                     DisclaimerBanner()
@@ -127,12 +127,16 @@ struct ScreeningResultView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle(String(localized: "screening.result.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
+            .task {
                 renderedCardImage = ShareableResultCard.renderImage(for: result)
-                pdfReportURL = ReportExportService.generateDoctorReportPDF(
-                    screenings: appState.screenings.isEmpty ? [result] : appState.screenings,
-                    audioSessions: appState.audioSessions
-                )
+                let screenings = appState.screenings.isEmpty ? [result] : appState.screenings
+                let sessions = appState.audioSessions
+                pdfReportURL = await Task.detached(priority: .utility) {
+                    ReportExportService.generateDoctorReportPDF(
+                        screenings: screenings,
+                        audioSessions: sessions
+                    )
+                }.value
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

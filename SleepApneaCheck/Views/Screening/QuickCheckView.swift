@@ -143,10 +143,17 @@ struct QuickCheckView: View {
 
                     if result.riskLevel != .high {
                         Section {
-                            SleepCareGoodsSection(compact: true)
+                            SleepCareGoodsSection(compact: true, riskLevel: result.riskLevel)
                                 .listRowInsets(EdgeInsets())
                                 .listRowBackground(Color.clear)
                         }
+                    }
+                }
+            }
+            .onChange(of: answers) { _, _ in
+                if quickResult != nil {
+                    withAnimation {
+                        quickResult = nil
                     }
                 }
             }

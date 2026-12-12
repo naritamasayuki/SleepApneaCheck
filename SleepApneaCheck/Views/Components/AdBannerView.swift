@@ -4,17 +4,37 @@ import SwiftUI
 import GoogleMobileAds
 #endif
 
-/// 画面下部へ表示するバナー広告ビュー（UMP同意およびSDK初期化完了後にのみリクエスト）
+/// 画面下部へ表示するアンカー型アダプティブバナー広告ビュー（UMP同意およびSDK初期化完了後にのみリクエスト）
 struct AdBannerView: View {
     @EnvironmentObject private var adService: AdService
+    #if canImport(GoogleMobileAds)
+    @State private var adSize: AdSize = AdSizeBanner
+    #endif
 
     var body: some View {
         #if canImport(GoogleMobileAds)
         if adService.isInitialized && adService.canRequestAds {
-            AdMobBannerRepresentable(adUnitID: AdService.bannerAdUnitID)
-                .frame(height: 50)
-                .frame(maxWidth: .infinity)
-                .background(Color(.secondarySystemBackground))
+            GeometryReader { proxy in
+                VStack(spacing: 0) {
+                    Divider()
+                        .padding(.top, 8)
+                    AdMobBannerRepresentable(adUnitID: AdService.bannerAdUnitID, adSize: adSize)
+                        .frame(width: adSize.size.width, height: adSize.size.height)
+                        .frame(maxWidth: .infinity)
+                }
+                .onAppear {
+                    if proxy.size.width > 0 {
+                        adSize = largeAnchoredAdaptiveBanner(width: proxy.size.width)
+                    }
+                }
+                .onChange(of: proxy.size.width) { _, width in
+                    if width > 0 {
+                        adSize = largeAnchoredAdaptiveBanner(width: width)
+                    }
+                }
+            }
+            .frame(height: adSize.size.height + 9)
+            .background(Color(.secondarySystemBackground))
         }
         #else
         EmptyView()
@@ -25,13 +45,14 @@ struct AdBannerView: View {
 #if canImport(GoogleMobileAds)
 private struct AdMobBannerRepresentable: UIViewRepresentable {
     let adUnitID: String
+    let adSize: AdSize
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
     }
 
     func makeUIView(context: Context) -> BannerView {
-        let banner = BannerView(adSize: AdSizeBanner)
+        let banner = BannerView(adSize: adSize)
         banner.adUnitID = adUnitID
         banner.delegate = context.coordinator
         let windows = UIApplication.shared.connectedScenes
@@ -43,7 +64,10 @@ private struct AdMobBannerRepresentable: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: BannerView, context: Context) {
-        // ユニットIDが変わらない限り再ロード不要
+        if !isAdSizeEqualToSize(size1: uiView.adSize, size2: adSize) {
+            uiView.adSize = adSize
+            uiView.load(Request())
+        }
     }
 
     final class Coordinator: NSObject, BannerViewDelegate {

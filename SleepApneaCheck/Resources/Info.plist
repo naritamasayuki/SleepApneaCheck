@@ -31,7 +31,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Used to record sleep audio for snoring and breathing pause analysis.</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier will be used to deliver personalized ads to you.</string>
+	<string>Ad revenue keeps this app free. Allowing tracking shows more relevant ads. Your health and sleep audio data are never used for advertising.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

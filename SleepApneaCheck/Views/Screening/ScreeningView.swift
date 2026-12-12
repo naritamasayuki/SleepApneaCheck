@@ -16,8 +16,9 @@ struct ScreeningView: View {
     @State private var stopBang = StopBangInput()
     @State private var heightText = ""
     @State private var weightText = ""
-    @State private var essAnswers = Array(repeating: 0, count: EssQuestion.allCases.count)
+    @State private var essAnswers: [Int?] = Array(repeating: nil, count: EssQuestion.allCases.count)
     @State private var latestResult: ScreeningResult?
+    @State private var shouldAskReviewAfterResult = false
     @State private var showFeedbackForm = false
     @FocusState private var focusedField: FocusField?
 
@@ -26,7 +27,7 @@ struct ScreeningView: View {
     }
 
     private var currentEssScore: Int {
-        ScreeningCalculator.essScore(from: essAnswers)
+        ScreeningCalculator.essScore(from: essAnswers.compactMap { $0 })
     }
 
     private func parseDecimal(_ text: String) -> Double? {
@@ -76,7 +77,12 @@ struct ScreeningView: View {
             .safeAreaInset(edge: .bottom) {
                 AdBannerView()
             }
-            .sheet(item: $latestResult) { result in
+            .sheet(item: $latestResult, onDismiss: {
+                if shouldAskReviewAfterResult {
+                    shouldAskReviewAfterResult = false
+                    requestReview()
+                }
+            }) { result in
                 ScreeningResultView(result: result)
             }
             .sheet(isPresented: $showFeedbackForm) {
@@ -160,7 +166,7 @@ struct ScreeningView: View {
                                 .font(.subheadline)
                             Picker("", selection: $essAnswers[question.rawValue]) {
                                 ForEach(EssScoreOption.allCases) { option in
-                                    Text(option.localizedTitle).tag(option.rawValue)
+                                    Text(option.localizedTitle).tag(Optional(option.rawValue))
                                 }
                             }
                             .pickerStyle(.segmented)
@@ -185,6 +191,7 @@ struct ScreeningView: View {
                         }
                     }
                     .buttonStyle(.borderedProminent)
+                    .disabled(essAnswers.contains(where: { $0 == nil }))
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
 
@@ -218,22 +225,22 @@ struct ScreeningView: View {
     }
 
     private func runEvaluation() {
+        let resolvedEss = essAnswers.compactMap { $0 }
+        guard resolvedEss.count == EssQuestion.allCases.count else { return }
         let result = ScreeningCalculator.evaluate(
             stopBangInput: stopBang,
-            essAnswers: essAnswers
+            essAnswers: resolvedEss
         )
         appState.addScreeningResult(result)
         latestResult = result
-        // 高リスク判定直後の不安なタイミングではレビュー依頼を出さない
-        if result.riskLevel != .high && ReviewPromptService.recordActionAndShouldPrompt() {
-            requestReview()
-        }
+        // 高リスク判定直後の不安なタイミングを避け、結果シートを閉じたあとにレビュー依頼を出す
+        shouldAskReviewAfterResult = (result.riskLevel != .high && ReviewPromptService.recordActionAndShouldPrompt())
     }
 
     private func resetForm() {
         stopBang = StopBangInput()
         heightText = ""
         weightText = ""
-        essAnswers = Array(repeating: 0, count: EssQuestion.allCases.count)
+        essAnswers = Array(repeating: nil, count: EssQuestion.allCases.count)
     }
 }

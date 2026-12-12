@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// アプリ設定・リマインダー・サポート画面
@@ -5,6 +6,7 @@ struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var notificationService: NotificationService
     @EnvironmentObject private var adService: AdService
+    @EnvironmentObject private var recorderService: AudioRecorderService
 
     @State private var showClearConfirm = false
     @State private var notificationDeniedAlert = false
@@ -12,6 +14,7 @@ struct SettingsView: View {
     @State private var hasLoadedInitialTime = false
     @State private var legalDocument: LegalDocumentType?
     @State private var showFeedbackForm = false
+    @State private var showSleepTalkOverlay = false
 
     var body: some View {
         NavigationStack {
@@ -87,11 +90,30 @@ struct SettingsView: View {
                 }
 
                 // データ管理
-                Section(String(localized: "settings.section.data")) {
+                Section {
                     Button(role: .destructive) {
                         showClearConfirm = true
                     } label: {
                         Text(String(localized: "settings.data.clear_all"))
+                    }
+                    .disabled(recorderService.isRecording)
+                } header: {
+                    Text(String(localized: "settings.section.data"))
+                } footer: {
+                    if recorderService.isRecording {
+                        Text(String(localized: "settings.data.clear_disabled_recording"))
+                    }
+                }
+
+                // 姉妹アプリ（SKOverlay による相互送客）
+                Section(String(localized: "settings.section.other_apps")) {
+                    Button {
+                        showSleepTalkOverlay = true
+                    } label: {
+                        Label(String(localized: "settings.other_apps.sleeptalk"), systemImage: "moon.zzz.fill")
+                    }
+                    .appStoreOverlay(isPresented: $showSleepTalkOverlay) {
+                        SKOverlay.AppConfiguration(appIdentifier: "6837623075", position: .bottom)
                     }
                 }
 

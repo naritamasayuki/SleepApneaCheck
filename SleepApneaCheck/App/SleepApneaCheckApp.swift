@@ -43,9 +43,10 @@ final class AppState: ObservableObject {
         persistHistory()
     }
 
-    /// 睡眠録音解析結果を保存する
+    /// 睡眠録音解析結果を保存する（回収ファイル等でも日付降順を維持）
     func addAudioSession(_ session: SleepAudioSession) {
-        audioSessions.insert(session, at: 0)
+        audioSessions.append(session)
+        audioSessions.sort { $0.recordedAt > $1.recordedAt }
         persistHistory()
     }
 
@@ -124,8 +125,12 @@ struct SleepApneaCheckApp: App {
                     guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
                         return
                     }
-                    await adService.configureIfNeeded()
-                    await healthKitService.refreshIfPreviouslyAuthorized()
+                    async let health: Void = healthKitService.refreshIfPreviouslyAuthorized()
+                    // 初回起動はオンボーディングを閉じた後（ContentView の onDismiss）に開始する
+                    if UserDefaults.standard.bool(forKey: "has_seen_onboarding") {
+                        await adService.configureIfNeeded()
+                    }
+                    await health
                 }
         }
     }

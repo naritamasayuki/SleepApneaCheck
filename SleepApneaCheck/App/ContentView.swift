@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var notificationService: NotificationService
+    @EnvironmentObject private var adService: AdService
     @AppStorage("has_seen_onboarding") private var hasSeenOnboarding = false
     @State private var selectedTab = 0
     @State private var showOnboarding = false
@@ -39,7 +40,6 @@ struct ContentView: View {
         .onAppear {
             if !hasSeenOnboarding {
                 showOnboarding = true
-                hasSeenOnboarding = true
             }
         }
         .onChange(of: notificationService.shouldOpenMonitorTab) { _, shouldOpen in
@@ -48,7 +48,12 @@ struct ContentView: View {
                 notificationService.shouldOpenMonitorTab = false
             }
         }
-        .sheet(isPresented: $showOnboarding) {
+        .sheet(isPresented: $showOnboarding, onDismiss: {
+            hasSeenOnboarding = true
+            Task {
+                await adService.configureIfNeeded()
+            }
+        }) {
             OnboardingView {
                 selectedTab = 1
             }

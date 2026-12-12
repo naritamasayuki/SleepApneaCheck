@@ -104,27 +104,33 @@ final class HealthKitService: ObservableObject {
                     .map { ($0.startDate, $0.endDate) }
                     .sorted { $0.0 < $1.0 }
 
-                var asleepSeconds: TimeInterval = 0
-                var current: (Date, Date)?
+                // 重複区間を結合
+                var merged: [(Date, Date)] = []
                 for interval in intervals {
-                    if let cur = current, interval.0 <= cur.1 {
-                        current = (cur.0, max(cur.1, interval.1))
+                    if let last = merged.last, interval.0 <= last.1 {
+                        merged[merged.count - 1].1 = max(last.1, interval.1)
                     } else {
-                        if let cur = current {
-                            asleepSeconds += cur.1.timeIntervalSince(cur.0)
-                        }
-                        current = interval
+                        merged.append(interval)
                     }
                 }
-                if let cur = current {
-                    asleepSeconds += cur.1.timeIntervalSince(cur.0)
+                // 4時間を超える空きで「睡眠のまとまり」に分割（前夜分の二重計上を防ぐ）
+                var clusters: [(start: Date, end: Date, seconds: TimeInterval)] = []
+                for m in merged {
+                    let length = m.1.timeIntervalSince(m.0)
+                    if let last = clusters.last, m.0.timeIntervalSince(last.end) <= 4 * 3600 {
+                        clusters[clusters.count - 1] = (last.start, max(last.end, m.1), last.seconds + length)
+                    } else {
+                        clusters.append((m.0, m.1, length))
+                    }
                 }
-
-                guard asleepSeconds > 0 else {
+                // 直近の「主な睡眠」（3時間以上）を採用し、昼寝だけが拾われるのを防ぐ。なければ最長のまとまり
+                guard let mainSleep = clusters.last(where: { $0.seconds >= 3 * 3600 })
+                        ?? clusters.max(by: { $0.seconds < $1.seconds }),
+                      mainSleep.seconds > 0 else {
                     continuation.resume(returning: nil)
                     return
                 }
-                continuation.resume(returning: asleepSeconds / 3600.0)
+                continuation.resume(returning: mainSleep.seconds / 3600.0)
             }
             healthStore.execute(query)
         }

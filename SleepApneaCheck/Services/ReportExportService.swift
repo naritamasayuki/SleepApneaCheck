@@ -79,6 +79,17 @@ enum ReportExportService {
                     let itemDate = item.date.formatted(date: .abbreviated, time: .shortened)
                     let line = "• \(itemDate)  |  \(item.riskLevel.localizedTitle)  |  STOP-Bang: \(item.stopBangScore)/8  |  ESS: \(item.essScore)/24 (\(item.sleepinessLevel.localizedTitle))"
                     y = drawText(line, font: bodyFont, color: primaryTextColor, x: margin, y: y, width: contentWidth)
+                    let input = item.stopBangInput
+                    let yesItems = [
+                        (input.snoring, "S"), (input.tired, "T"), (input.observed, "O"), (input.highBloodPressure, "P"),
+                        (input.bmiOver35, "B"), (input.ageOver50, "A"), (input.neckOver40, "N"), (input.isMale, "G")
+                    ].filter(\.0).map(\.1).joined(separator: " ")
+                    var detail = "   STOP-Bang Yes: \(yesItems.isEmpty ? "-" : yesItems)"
+                    if let h = input.heightCm, let w = input.weightKg,
+                       let bmi = ScreeningCalculator.calculateBMI(heightCm: h, weightKg: w) {
+                        detail += String(format: "  |  BMI %.1f", bmi)
+                    }
+                    y = drawText(detail, font: captionFont, color: secondaryTextColor, x: margin, y: y, width: contentWidth)
                     y += 5
                 }
             }
@@ -98,6 +109,16 @@ enum ReportExportService {
             )
             y += 8
 
+            y = drawText(
+                String(localized: "pdf.report.audio_not_ahi"),
+                font: captionFont,
+                color: secondaryTextColor,
+                x: margin,
+                y: y,
+                width: contentWidth
+            )
+            y += 6
+
             if realSessions.isEmpty {
                 y = drawText(
                     String(localized: "pdf.report.no_data"),
@@ -112,10 +133,16 @@ enum ReportExportService {
                     let itemDate = session.recordedAt.formatted(date: .abbreviated, time: .shortened)
                     let mins = max(1, Int(session.durationSeconds / 60))
                     let tagNames = session.tags.map(\.localizedTitle).joined(separator: ", ")
-                    let perHour = String(format: "%.1f", session.estimatedEventsPerHour)
+                    let perHour = session.isShortRecording ? "—" : String(format: "%.1f", session.estimatedEventsPerHour)
                     var line = String(
                         localized: "pdf.report.audio_line \(itemDate) \(mins) \(perHour) \(session.apneaPauseCount) \(Int(session.longestPauseSeconds)) \(Int(session.snoringPercentage))"
                     )
+                    if session.isShortRecording {
+                        line += "  " + String(localized: "pdf.report.short_flag")
+                    }
+                    if session.interruptionCount > 0 {
+                        line += "  " + String(localized: "pdf.report.interruptions \(session.interruptionCount)")
+                    }
                     if !tagNames.isEmpty {
                         line += "  [\(tagNames)]"
                     }

@@ -1,4 +1,3 @@
-import StoreKit
 import SwiftUI
 import UIKit
 
@@ -6,7 +5,6 @@ import UIKit
 struct SleepMonitorView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var recorderService: AudioRecorderService
-    @Environment(\.requestReview) private var requestReview
 
     @State private var isAnalyzing = false
     @State private var selectedSession: SleepAudioSession?
@@ -14,6 +12,9 @@ struct SleepMonitorView: View {
     @State private var delayMinutes: Int = 0
     @State private var recorderErrorMessage: String?
     @State private var showPermissionSettingsAlert = false
+    @State private var showStopConfirm = false
+    @State private var showLowBatteryWarning = false
+    @State private var acknowledgedLowBattery = false
     @State private var orphanedAudioURLs: [URL] = []
 
     private let delayOptions = [0, 10, 20, 30]
@@ -145,8 +146,12 @@ struct SleepMonitorView: View {
                             }
                         } else {
                             Button {
-                                Task {
-                                    await handleStartOrStopTap()
+                                if recorderService.isRecording {
+                                    showStopConfirm = true
+                                } else {
+                                    Task {
+                                        await handleStartOrStopTap()
+                                    }
                                 }
                             } label: {
                                 Label(
@@ -161,6 +166,23 @@ struct SleepMonitorView: View {
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(recorderService.isRecording ? .red : .blue)
+                            .confirmationDialog(
+                                String(localized: "monitor.stop_confirm.title"),
+                                isPresented: $showStopConfirm,
+                                titleVisibility: .visible
+                            ) {
+                                Button(String(localized: "monitor.button.stop"), role: .destructive) {
+                                    guard recorderService.isRecording else { return }
+                                    Task {
+                                        await handleStartOrStopTap()
+                                    }
+                                }
+                                Button(String(localized: "common.cancel"), role: .cancel) {}
+                            } message: {
+                                if recorderService.elapsedSeconds - recorderService.configuredDelaySeconds < 3600 {
+                                    Text(String(localized: "monitor.stop_confirm.short_notice"))
+                                }
+                            }
                         }
                     }
                     .padding(20)
@@ -232,6 +254,17 @@ struct SleepMonitorView: View {
             } message: {
                 Text(String(localized: "error.mic.permission_denied"))
             }
+            .alert(String(localized: "monitor.low_battery.title"), isPresented: $showLowBatteryWarning) {
+                Button(String(localized: "monitor.low_battery.start_anyway")) {
+                    acknowledgedLowBattery = true
+                    Task {
+                        await startRecordingNow(delaySeconds: TimeInterval(delayMinutes * 60))
+                    }
+                }
+                Button(String(localized: "common.cancel"), role: .cancel) {}
+            } message: {
+                Text(String(localized: "monitor.low_battery.message"))
+            }
         }
     }
 
@@ -258,6 +291,15 @@ struct SleepMonitorView: View {
     }
 
     private func startRecordingNow(delaySeconds: TimeInterval) async {
+        // 非充電かつ残量 50% 未満の場合は一晩中の電池切れ防止のため事前警告する
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        let device = UIDevice.current
+        if device.batteryState == .unplugged, device.batteryLevel >= 0, device.batteryLevel < 0.5, !acknowledgedLowBattery {
+            showLowBatteryWarning = true
+            return
+        }
+        acknowledgedLowBattery = false
+
         do {
             let dirURL = try appState.repository.ensureAudioDirectoryURL()
             // 空き容量が 300MB 未満なら一晩録音を開始しない
@@ -320,11 +362,8 @@ struct SleepMonitorView: View {
                 )
             }
             appState.addAudioSession(session)
+            selectedTags = []
             selectedSession = session
-            // 高リスク判定直後の不安なタイミングではレビュー依頼を出さない
-            if session.audioRiskCategory != .high && ReviewPromptService.recordActionAndShouldPrompt() {
-                requestReview()
-            }
         } catch AudioAnalyzerError.emptyAudioData {
             // 解析対象が0秒（ディレイ直後の停止など）の録音は履歴に紐づかないため破棄
             try? FileManager.default.removeItem(at: url)
@@ -343,7 +382,11 @@ struct SleepMonitorView: View {
     private func recoverOrphanedAudio(at url: URL) async {
         let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
         let startedAt = (attrs?[.creationDate] as? Date) ?? Date()
+        let beforeCount = appState.audioSessions.count
         await analyzeRecording(at: url, startedAt: startedAt, ignoreInitialSeconds: 0, interruptionCount: 0, recordingGaps: [])
+        if appState.audioSessions.count == beforeCount, FileManager.default.fileExists(atPath: url.path) {
+            recorderErrorMessage = String(localized: "monitor.orphan.corrupted")
+        }
         refreshOrphanedAudioURLs()
     }
 

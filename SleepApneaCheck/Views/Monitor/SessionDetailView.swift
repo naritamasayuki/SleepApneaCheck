@@ -1,9 +1,11 @@
 import Charts
+import StoreKit
 import SwiftUI
 
 /// 睡眠録音解析セッションの詳細画面
 struct SessionDetailView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var healthKitService: HealthKitService
     let session: SleepAudioSession
@@ -15,6 +17,7 @@ struct SessionDetailView: View {
     @State private var noteText: String = ""
     @State private var nightLowestSpO2: Double?
     @State private var renderedShareCard: Image?
+    @State private var shouldAskReviewOnDismiss = false
     @FocusState private var isNoteFocused: Bool
 
     private var audioURL: URL? {
@@ -71,7 +74,7 @@ struct SessionDetailView: View {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                             metricBox(
                                 title: String(localized: "session.metric.events_per_hour"),
-                                value: String(format: "%.1f", session.estimatedEventsPerHour)
+                                value: session.isShortRecording ? "—" : String(format: "%.1f", session.estimatedEventsPerHour)
                             )
                             metricBox(
                                 title: String(localized: "session.metric.apnea_pauses"),
@@ -87,6 +90,12 @@ struct SessionDetailView: View {
                                     .formatted(.units(allowed: [.seconds], width: .narrow))
                             )
                         }
+                        if session.isShortRecording {
+                            Label(String(localized: "session.short_recording_notice"), systemImage: "info.circle")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                         if session.interruptionCount > 0 {
                             Label(
                                 String(localized: "session.interruption_notice \(session.interruptionCount)"),
@@ -99,7 +108,7 @@ struct SessionDetailView: View {
 
                         if let spo2 = nightLowestSpO2 {
                             Label(
-                                String(format: "Apple Health 最低 SpO2: %.0f%%", spo2),
+                                String(localized: "session.night_lowest_spo2 \(Int(spo2.rounded()))"),
                                 systemImage: "heart.fill"
                             )
                             .font(.caption.bold())
@@ -127,6 +136,11 @@ struct SessionDetailView: View {
                             .chartYScale(domain: 0...1)
                             .chartXAxis(.hidden)
                             .frame(height: 140)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(String(localized: "session.timeline.title"))
+                            .accessibilityValue(
+                                String(localized: "history.audio.summary \(session.apneaPauseCount) \(Int(session.snoringPercentage))")
+                            )
                         }
                         .padding()
                         .background(Color(.secondarySystemGroupedBackground))
@@ -176,11 +190,7 @@ struct SessionDetailView: View {
                             ForEach(1...5, id: \.self) { star in
                                 Button {
                                     morningRating = (morningRating == star) ? nil : star
-                                    appState.updateAudioSessionJournal(
-                                        sessionID: session.id,
-                                        morningRating: morningRating,
-                                        note: noteText
-                                    )
+                                    saveJournalIfNeeded()
                                 } label: {
                                     Image(systemName: (morningRating ?? 0) >= star ? "star.fill" : "star")
                                         .font(.title3)
@@ -199,25 +209,6 @@ struct SessionDetailView: View {
                                     saveJournalIfNeeded()
                                 }
                             }
-                        if session.interruptionCount > 0 {
-                            Label(
-                                String(localized: "session.interruption_notice \(session.interruptionCount)"),
-                                systemImage: "exclamationmark.triangle.fill"
-                            )
-                            .font(.caption2)
-                            .foregroundStyle(.orange)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-
-                        if let spo2 = nightLowestSpO2 {
-                            Label(
-                                String(format: "Apple Health 最低 SpO2: %.0f%%", spo2),
-                                systemImage: "heart.fill"
-                            )
-                            .font(.caption.bold())
-                            .foregroundStyle(.pink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
                     }
                     .padding()
                     .background(Color(.secondarySystemGroupedBackground))
@@ -248,7 +239,7 @@ struct SessionDetailView: View {
                                     Button {
                                         guard hasAudioFile, let url = audioURL else { return }
                                         do {
-                                            let seekStart = max(0, event.startOffsetSeconds - 5.0)
+                                            let seekStart = max(0, session.analysisStartOffsetInFile + event.startOffsetSeconds - 5.0)
                                             try recorderService.play(url: url, startingAt: seekStart, eventID: event.id)
                                         } catch {
                                             playbackError = error.localizedDescription
@@ -284,52 +275,35 @@ struct SessionDetailView: View {
                                 }
                             }
                         }
-                        if session.interruptionCount > 0 {
-                            Label(
-                                String(localized: "session.interruption_notice \(session.interruptionCount)"),
-                                systemImage: "exclamationmark.triangle.fill"
-                            )
-                            .font(.caption2)
-                            .foregroundStyle(.orange)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-
-                        if let spo2 = nightLowestSpO2 {
-                            Label(
-                                String(format: "Apple Health 最低 SpO2: %.0f%%", spo2),
-                                systemImage: "heart.fill"
-                            )
-                            .font(.caption.bold())
-                            .foregroundStyle(.pink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
                     }
                     .padding()
                     .background(Color(.secondarySystemGroupedBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
 
-                    if let cardImage = renderedShareCard {
-                        ShareLink(
-                            item: cardImage,
-                            preview: SharePreview(
-                                String(localized: "share.card.title"),
-                                image: cardImage
-                            )
-                        ) {
-                            Label(String(localized: "share.card.button"), systemImage: "photo.on.rectangle.angled")
+                    if !session.isSimulated {
+                        if let cardImage = renderedShareCard {
+                            ShareLink(
+                                item: cardImage,
+                                preview: SharePreview(
+                                    String(localized: "share.card.title"),
+                                    image: cardImage
+                                )
+                            ) {
+                                Label(String(localized: "share.card.button"), systemImage: "photo.on.rectangle.angled")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+
+                        ShareLink(item: shareSummaryText) {
+                            Label(String(localized: "screening.result.share"), systemImage: "square.and.arrow.up")
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.bordered)
                     }
-
-                    ShareLink(item: shareSummaryText) {
-                        Label(String(localized: "screening.result.share"), systemImage: "square.and.arrow.up")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
 
                     if session.audioRiskCategory != .high {
-                        SleepCareGoodsSection()
+                        SleepCareGoodsSection(riskLevel: session.audioRiskCategory)
                     }
 
                     DisclaimerBanner()
@@ -352,6 +326,9 @@ struct SessionDetailView: View {
             }
             .onDisappear {
                 saveJournalIfNeeded()
+                if shouldAskReviewOnDismiss {
+                    requestReview()
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -404,6 +381,10 @@ struct SessionDetailView: View {
             morningRating: morningRating,
             note: noteText
         )
+        // 前向きな瞬間（朝の熟睡感★4以上・高リスク以外）にシート閉じ後のレビュー依頼を予約する
+        if !shouldAskReviewOnDismiss, (morningRating ?? 0) >= 4, session.audioRiskCategory != .high {
+            shouldAskReviewOnDismiss = ReviewPromptService.recordActionAndShouldPrompt()
+        }
     }
 
     private func formatEventTime(_ seconds: TimeInterval) -> String {

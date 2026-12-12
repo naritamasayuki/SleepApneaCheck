@@ -4,9 +4,12 @@ import SwiftUI
 struct SleepCareGoodsSection: View {
     @Environment(\.openURL) private var openURL
     var compact: Bool = false
+    var riskLevel: ApneaRiskLevel = .low
 
     private var displayedGoods: [SleepCareGood] {
-        compact ? Array(SleepCareGood.allCases.prefix(3)) : SleepCareGood.allCases
+        // 中・高リスク時は口閉じテープを安全配慮のため除外する
+        let base = SleepCareGood.allCases.filter { riskLevel == .low || $0 != .mouthTape }
+        return compact ? Array(base.prefix(3)) : base
     }
 
     var body: some View {

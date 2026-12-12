@@ -250,3 +250,14 @@ struct SleepAudioSession: Codable, Equatable, Identifiable, Sendable {
         self.recordingGaps = recordingGaps
     }
 }
+
+extension SleepAudioSession {
+    /// 解析開始位置（録音ファイル先頭からの秒数）。入眠待ちディレイ分をファイル名 epoch と recordedAt の差から復元する
+    var analysisStartOffsetInFile: TimeInterval {
+        guard let name = audioFileName, name.hasPrefix("sleep_"),
+              let epochText = name.dropFirst("sleep_".count).split(separator: ".").first,
+              let epoch = Double(epochText) else { return 0 }
+        let offset = recordedAt.timeIntervalSince1970 - epoch
+        return (0...(12 * 3600)).contains(offset) ? offset : 0
+    }
+}

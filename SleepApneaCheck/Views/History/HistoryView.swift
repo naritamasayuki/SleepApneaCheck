@@ -61,10 +61,10 @@ struct HistoryView: View {
             .onAppear {
                 refreshPDFReport()
             }
-            .onChange(of: appState.screenings.count) { _, _ in
+            .onChange(of: appState.screenings) { _, _ in
                 refreshPDFReport()
             }
-            .onChange(of: appState.audioSessions.count) { _, _ in
+            .onChange(of: appState.audioSessions) { _, _ in
                 refreshPDFReport()
             }
             .safeAreaInset(edge: .bottom) {
@@ -155,7 +155,7 @@ struct HistoryView: View {
         } else {
             List {
                 if realSessionsForChart.count >= 2 {
-                    Section(String(localized: "history.chart.audio_trend")) {
+                    Section(String(localized: "history.chart.snore_score_trend")) {
                         Chart(realSessionsForChart.reversed()) { session in
                             BarMark(
                                 x: .value("Date", session.recordedAt),
@@ -267,7 +267,7 @@ struct HistoryView: View {
                     if healthKitService.isAuthorized {
                         HStack(spacing: 10) {
                             if let hours = healthKitService.lastSleepDurationHours {
-                                Text(String(format: "%.1fh", hours))
+                                Text(String(localized: "healthkit.last_sleep_hours \(String(format: "%.1f", hours))"))
                                     .font(.caption.monospacedDigit())
                             }
                             if let spo2 = healthKitService.latestOxygenSaturationPercent {

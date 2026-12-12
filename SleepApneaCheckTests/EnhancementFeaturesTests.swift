@@ -72,4 +72,34 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertTrue(AdService.bannerAdUnitID.hasPrefix("ca-app-pub-"))
         XCTAssertTrue(AdService.bannerAdUnitID.contains("/"))
     }
+
+    func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {
+        let recordingStartEpoch = 1_700_000_000.0
+        let delaySeconds = 1800.0
+        let session = SleepAudioSession(
+            recordedAt: Date(timeIntervalSince1970: recordingStartEpoch + delaySeconds),
+            durationSeconds: 7200,
+            audioFileName: "sleep_\(Int(recordingStartEpoch)).m4a",
+            events: [],
+            normalizedLevels: [],
+            snoringDurationSeconds: 100,
+            apneaPauseCount: 0,
+            longestPauseSeconds: 0,
+            isSimulated: false
+        )
+        XCTAssertEqual(session.analysisStartOffsetInFile, delaySeconds, accuracy: 1.0)
+
+        let simulated = SleepAudioSession(
+            recordedAt: Date(),
+            durationSeconds: 60,
+            audioFileName: nil,
+            events: [],
+            normalizedLevels: [],
+            snoringDurationSeconds: 10,
+            apneaPauseCount: 1,
+            longestPauseSeconds: 12,
+            isSimulated: true
+        )
+        XCTAssertEqual(simulated.analysisStartOffsetInFile, 0.0)
+    }
 }

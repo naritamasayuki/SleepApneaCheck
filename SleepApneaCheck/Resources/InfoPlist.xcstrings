@@ -145,30 +145,29 @@
       }
     },
     "NSUserTrackingUsageDescription": {
-      "comment": "Privacy - Tracking Usage Description",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This identifier will be used to deliver more relevant ads to you."
+            "value": "Ad revenue keeps this app free. Allowing tracking shows more relevant ads. Your health and sleep audio data are never used for advertising."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お客様により関連性の高い広告を表示するために使用されます。"
+            "value": "広告の収益でアプリを無料で提供しています。許可すると、より関連性の高い広告が表示されます。ヘルスケアや録音のデータを広告に使うことはありません。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此标识符将用于向您提供更相关的广告。"
+            "value": "广告收入让本应用保持免费。允许跟踪可显示更相关的广告。您的健康与录音数据绝不会用于广告。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此識別碼將用於向您提供更相關的廣告。"
+            "value": "廣告收入讓本 App 保持免費。允許追蹤可顯示更相關的廣告。您的健康與錄音資料絕不會用於廣告。"
           }
         }
       }

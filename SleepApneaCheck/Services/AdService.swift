@@ -98,7 +98,11 @@ final class AdService: ObservableObject {
         let windows = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows)
-        return (windows.first(where: \.isKeyWindow) ?? windows.first)?.rootViewController
+        var top = (windows.first(where: \.isKeyWindow) ?? windows.first)?.rootViewController
+        while let presented = top?.presentedViewController {
+            top = presented
+        }
+        return top
     }
     #else
     /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）
