@@ -5,11 +5,17 @@ import UIKit
 struct SleepMonitorView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var recorderService: AudioRecorderService
+    @EnvironmentObject private var notificationService: NotificationService
+
+    @AppStorage("auto_stop_enabled") private var autoStopEnabled = false
+    @AppStorage("auto_stop_hour") private var autoStopHour = 7
+    @AppStorage("auto_stop_minute") private var autoStopMinute = 0
 
     @State private var isAnalyzing = false
     @State private var selectedSession: SleepAudioSession?
     @State private var selectedTags: [SleepCareTag] = []
     @State private var delayMinutes: Int = 0
+    @State private var wakeUpTime: Date = Calendar.current.date(bySettingHour: 7, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var recorderErrorMessage: String?
     @State private var showPermissionSettingsAlert = false
     @State private var showStopConfirm = false
@@ -116,6 +122,33 @@ struct SleepMonitorView: View {
                                 .pickerStyle(.segmented)
                             }
                             .padding(.horizontal, 8)
+
+                            // 起床予定時刻での自動停止設定
+                            VStack(spacing: 8) {
+                                Toggle(String(localized: "monitor.autostop.toggle"), isOn: $autoStopEnabled)
+                                    .font(.caption.bold())
+                                if autoStopEnabled {
+                                    DatePicker(
+                                        String(localized: "monitor.autostop.time"),
+                                        selection: $wakeUpTime,
+                                        displayedComponents: .hourAndMinute
+                                    )
+                                    .font(.caption)
+                                    .onChange(of: wakeUpTime) { _, newValue in
+                                        let comps = Calendar.current.dateComponents([.hour, .minute], from: newValue)
+                                        autoStopHour = comps.hour ?? 7
+                                        autoStopMinute = comps.minute ?? 0
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 8)
+                        } else if recorderService.isRecording && autoStopEnabled {
+                            Label(
+                                String(localized: "monitor.autostop.scheduled \(String(format: "%02d:%02d", autoStopHour, autoStopMinute))"),
+                                systemImage: "alarm"
+                            )
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                         }
 
                         Label(String(localized: "monitor.bedside_tip"), systemImage: "battery.100.bolt")
@@ -231,6 +264,9 @@ struct SleepMonitorView: View {
                 SessionDetailView(session: session, recorderService: recorderService)
             }
             .onAppear {
+                if let savedWake = Calendar.current.date(bySettingHour: autoStopHour, minute: autoStopMinute, second: 0, of: Date()) {
+                    wakeUpTime = savedWake
+                }
                 refreshOrphanedAudioURLs()
             }
             .alert(
@@ -309,10 +345,15 @@ struct SleepMonitorView: View {
                 recorderErrorMessage = String(localized: "error.storage.insufficient")
                 return
             }
+            let maxDuration = NotificationService.calculateAutoStopDuration(
+                enabled: autoStopEnabled,
+                hour: autoStopHour,
+                minute: autoStopMinute
+            )
             try await recorderService.startRecording(
                 in: dirURL,
                 delaySeconds: delaySeconds,
-                maxDurationSeconds: 12 * 3600
+                maxDurationSeconds: maxDuration
             ) { autoStoppedURL in
                 Task { @MainActor in
                     await analyzeRecording(
@@ -322,6 +363,7 @@ struct SleepMonitorView: View {
                         interruptionCount: recorderService.interruptionCount,
                         recordingGaps: recorderService.recordingGaps
                     )
+                    await notificationService.postAnalysisReady()
                 }
             }
         } catch AudioRecorderError.permissionDenied {

@@ -106,4 +106,53 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
             return false
         }
     }
+
+    /// 自動停止後の解析完了を知らせるローカル通知を送信する（判定結果・販促文言は含めない）
+    func postAnalysisReady() async {
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else {
+            return
+        }
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "notification.analysis_ready.title")
+        content.body = String(localized: "notification.analysis_ready.body")
+        content.sound = nil
+        let request = UNNotificationRequest(
+            identifier: "analysis_ready",
+            content: content,
+            trigger: nil
+        )
+        do {
+            try await center.add(request)
+        } catch {
+            logger.warning("解析完了通知の送信失敗: \(error.localizedDescription)")
+        }
+    }
+
+    /// 起床予定時刻の設定から最大録音時間（秒）を算出する（下限30分・上限12時間）
+    nonisolated static func calculateAutoStopDuration(
+        enabled: Bool,
+        hour: Int,
+        minute: Int,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> TimeInterval {
+        let maxLimit: TimeInterval = 12 * 3600
+        let minLimit: TimeInterval = 1800
+        guard enabled else { return maxLimit }
+
+        var components = calendar.dateComponents([.year, .month, .day], from: now)
+        components.hour = hour
+        components.minute = minute
+        components.second = 0
+
+        guard var target = calendar.date(from: components) else { return maxLimit }
+        if target <= now {
+            guard let nextDay = calendar.date(byAdding: .day, value: 1, to: target) else { return maxLimit }
+            target = nextDay
+        }
+        let interval = target.timeIntervalSince(now)
+        return min(maxLimit, max(minLimit, interval))
+    }
 }

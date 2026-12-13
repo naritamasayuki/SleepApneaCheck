@@ -102,4 +102,33 @@ final class EnhancementFeaturesTests: XCTestCase {
         )
         XCTAssertEqual(simulated.analysisStartOffsetInFile, 0.0)
     }
+
+    func testAutoStopDurationCalculation() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 9 * 3600)!
+
+        // 無効時は12時間上限
+        let disabledDuration = NotificationService.calculateAutoStopDuration(enabled: false, hour: 7, minute: 0)
+        XCTAssertEqual(disabledDuration, 12 * 3600, accuracy: 0.1)
+
+        // 23:00開始 -> 翌07:00設定 = 8時間
+        let night = calendar.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 23, minute: 0))!
+        let eightHours = NotificationService.calculateAutoStopDuration(enabled: true, hour: 7, minute: 0, now: night, calendar: calendar)
+        XCTAssertEqual(eightHours, 8 * 3600, accuracy: 1.0)
+
+        // 02:00開始 -> 同日07:00設定 = 5時間
+        let lateNight = calendar.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 2, minute: 0))!
+        let fiveHours = NotificationService.calculateAutoStopDuration(enabled: true, hour: 7, minute: 0, now: lateNight, calendar: calendar)
+        XCTAssertEqual(fiveHours, 5 * 3600, accuracy: 1.0)
+
+        // 10分先の設定 -> 下限30分にクランプ
+        let tenMinBefore = calendar.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 6, minute: 50))!
+        let clampedMin = NotificationService.calculateAutoStopDuration(enabled: true, hour: 7, minute: 0, now: tenMinBefore, calendar: calendar)
+        XCTAssertEqual(clampedMin, 1800, accuracy: 1.0)
+
+        // 15時間先の設定 -> 上限12時間にクランプ
+        let afternoon = calendar.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 16, minute: 0))!
+        let clampedMax = NotificationService.calculateAutoStopDuration(enabled: true, hour: 7, minute: 0, now: afternoon, calendar: calendar)
+        XCTAssertEqual(clampedMax, 12 * 3600, accuracy: 1.0)
+    }
 }
