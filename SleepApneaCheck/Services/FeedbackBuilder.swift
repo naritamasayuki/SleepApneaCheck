@@ -1,4 +1,5 @@
 import Foundation
+import os
 import UIKit
 
 /// ユーザーフィードバックの種別
@@ -128,5 +129,151 @@ enum FeedbackBuilder {
             osVersion: osVersion,
             localeIdentifier: localeID
         )
+    }
+}
+
+/// 匿名フィードバック送信時のエラー定義
+enum AnonymousFeedbackError: LocalizedError {
+    case emptyMessage
+    case serverError(statusCode: Int)
+    case networkError(Error)
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyMessage:
+            return String(localized: "feedback.error.empty")
+        case .serverError:
+            return String(localized: "feedback.error.server")
+        case .networkError:
+            return String(localized: "feedback.error.network")
+        }
+    }
+}
+
+/// FormSubmit 宛ての匿名送信ペイロード（氏名・メールアドレス・健康データは含めない）
+struct AnonymousFeedbackPayload: Codable, Equatable {
+    let category: String
+    let message: String
+    let appVersion: String
+    let _subject: String
+    let _captcha: String
+    let _template: String
+}
+
+/// FormSubmit（https://formsubmit.co）を利用して完全匿名で要望・不具合報告を送信するサービス
+final class AnonymousFeedbackService {
+    static let endpointURL = URL(string: "https://formsubmit.co/ajax/doronko.narunaru@gmail.com")!
+    private static let logger = Logger(subsystem: "com.naritamasayuki.sleepapneacheck", category: "AnonymousFeedback")
+
+    private let session: URLSession
+
+    init(session: URLSession = .shared) {
+        self.session = session
+    }
+
+    /// 個人情報を含まない FormSubmit 用リクエストを構築する
+    func buildRequest(
+        category: FeedbackCategory,
+        customSubject: String,
+        message: String,
+        includeDeviceInfo: Bool,
+        appVersion: String,
+        buildNumber: String,
+        osVersion: String,
+        localeIdentifier: String
+    ) throws -> URLRequest {
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            throw AnonymousFeedbackError.emptyMessage
+        }
+
+        let bodyText = FeedbackBuilder.makeBody(
+            category: category,
+            message: trimmed,
+            includeDeviceInfo: includeDeviceInfo,
+            appVersion: appVersion,
+            buildNumber: buildNumber,
+            osVersion: osVersion,
+            localeIdentifier: localeIdentifier
+        )
+        let subjectText = FeedbackBuilder.makeSubject(category: category, customSubject: customSubject)
+
+        let payload = AnonymousFeedbackPayload(
+            category: category.localizedTitle,
+            message: bodyText,
+            appVersion: "\(appVersion) (\(buildNumber))",
+            _subject: "【睡眠時無呼吸チェック】\(subjectText)",
+            _captcha: "false",
+            _template: "table"
+        )
+
+        var request = URLRequest(url: Self.endpointURL)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 30
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("https://naritamasayuki.github.io/SleepApneaCheck/", forHTTPHeaderField: "Referer")
+        request.setValue("https://naritamasayuki.github.io", forHTTPHeaderField: "Origin")
+        request.httpBody = try JSONEncoder().encode(payload)
+        return request
+    }
+
+    /// FormSubmit のレスポンス（HTTP 200 でも {"success":"false"} を返す仕様に対応）を検証する
+    static func validateResponse(data: Data, response: URLResponse) throws {
+        guard let http = response as? HTTPURLResponse else {
+            throw AnonymousFeedbackError.serverError(statusCode: -1)
+        }
+        guard (200...299).contains(http.statusCode) else {
+            let body = String(data: data, encoding: .utf8) ?? ""
+            logger.error("匿名フィードバックサーバーエラー status=\(http.statusCode) body=\(body)")
+            throw AnonymousFeedbackError.serverError(statusCode: http.statusCode)
+        }
+        if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let rawSuccess = json["success"] {
+            let isSuccessString = (rawSuccess as? String)?.lowercased() == "true"
+            let isSuccessBool = (rawSuccess as? Bool) == true
+            if !isSuccessString && !isSuccessBool {
+                let reason = json["message"] as? String ?? "unknown"
+                logger.error("匿名フィードバック送信拒否: \(reason)")
+                throw AnonymousFeedbackError.serverError(statusCode: http.statusCode)
+            }
+        }
+    }
+
+    /// アプリ内から匿名で要望・不具合報告を送信する
+    @MainActor
+    func submit(
+        category: FeedbackCategory,
+        customSubject: String,
+        message: String,
+        includeDeviceInfo: Bool
+    ) async throws {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "unknown"
+        let osVersion = UIDevice.current.systemVersion
+        let localeID = Locale.current.identifier
+
+        let request = try buildRequest(
+            category: category,
+            customSubject: customSubject,
+            message: message,
+            includeDeviceInfo: includeDeviceInfo,
+            appVersion: version,
+            buildNumber: build,
+            osVersion: osVersion,
+            localeIdentifier: localeID
+        )
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch {
+            Self.logger.error("匿名フィードバック通信エラー: \(error.localizedDescription)")
+            throw AnonymousFeedbackError.networkError(error)
+        }
+
+        try Self.validateResponse(data: data, response: response)
+        Self.logger.info("匿名フィードバックを送信しました（個人情報非送信）")
     }
 }

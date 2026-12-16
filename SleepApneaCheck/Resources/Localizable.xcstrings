@@ -1043,6 +1043,90 @@
         }
       }
     },
+    "feedback.anonymous.privacy_note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent anonymously without your email address, audio recordings, or health data. Please do not include personal or health details."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールアドレス・録音・ヘルスケアデータは送信されません（氏名や健康情報の詳細は入力しないでください）。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不会发送您的邮箱、录音或健康数据（请勿在内容中输入个人隐私或健康详情）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不會傳送您的電子郵件、錄音或健康資料（請勿於內容中輸入個人隱私或健康詳情）。"
+          }
+        }
+      }
+    },
+    "feedback.anonymous.success_message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you! Your feedback has been sent anonymously."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご意見・ご要望を匿名で送信しました。ありがとうございます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的意见与建议已匿名发送，感谢反馈。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的意見與建議已匿名傳送，感謝回饋。"
+          }
+        }
+      }
+    },
+    "feedback.anonymous.success_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback Sent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送成功"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送成功"
+          }
+        }
+      }
+    },
     "feedback.button.copied": {
       "extractionState": "stale",
       "localizations": {
@@ -1097,6 +1181,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "複製回饋內容"
+          }
+        }
+      }
+    },
+    "feedback.button.send_anonymous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Anonymously (In-App)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匿名で送信（アプリ内・メール不要）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匿名发送（应用内直发）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匿名傳送（App 內直傳）"
           }
         }
       }
@@ -1304,6 +1416,90 @@
         }
       }
     },
+    "feedback.error.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enter your feedback message."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要望・お問い合わせ内容を入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入反馈内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請輸入意見回饋內容。"
+          }
+        }
+      }
+    },
+    "feedback.error.network": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error occurred. Please check your connection and try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通信エラーが発生しました。ネットワーク接続をご確認のうえ再度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发生网络错误，请检查网络连接后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "發生網路錯誤，請檢查網路連線後重試。"
+          }
+        }
+      }
+    },
+    "feedback.error.server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server could not process your feedback. Please try again later."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーで送信を完了できませんでした。しばらくしてから再度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器暂时无法处理请求，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伺服器暫時無法處理請求，請稍後再試。"
+          }
+        }
+      }
+    },
     "feedback.github.public_notice": {
       "localizations": {
         "en": {
@@ -1502,6 +1698,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "傳送方式"
+          }
+        }
+      }
+    },
+    "feedback.sending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信中..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送中..."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送中..."
           }
         }
       }
@@ -2585,25 +2809,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SleepApnea Check stores all questionnaire results and sleep audio recordings locally on your device. No audio recordings or personal health responses are uploaded to our servers. Data read from Apple Health (HealthKit) is used solely for on-device display and is never used for advertising or marketing or shared with third parties. For ad delivery, Google AdMob may collect device identifiers, advertising data, and diagnostics in accordance with your tracking/consent settings. You may delete all stored data at any time from Settings. Contact: doronko.narunaru@gmail.com"
+            "value": "SleepApnea Check stores all questionnaire results and sleep audio recordings locally on your device. No audio recordings or personal health responses are uploaded to our servers. Data read from Apple Health (HealthKit) is used solely for on-device display and is never used for advertising or marketing or shared with third parties. For ad delivery, Google AdMob may collect device identifiers, advertising data, and diagnostics in accordance with your tracking/consent settings. When using the optional in-app feedback form, only your message category, text, and optional app/OS version are sent anonymously via FormSubmit without collecting your name, email address, or health data. You may delete all stored data at any time from Settings. Contact: doronko.narunaru@gmail.com"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「睡眠時無呼吸チェック」（SleepApnea Check）は、問診結果および睡眠録音データをすべてお使いの端末内にのみ保存します。録音音声や健康に関する回答データが当方のサーバーへ送信されることはありません。Apple ヘルスケア（HealthKit）から読み取ったデータは端末内での表示にのみ使用し、広告・マーケティングへの利用や第三者への提供は一切行いません。なお、バナー広告配信のため Google AdMob が広告識別子・広告データ・診断情報等を取得する場合があります（トラッキング許可・同意設定に従います）。保存データは設定画面からいつでもすべて削除できます。お問い合わせ: doronko.narunaru@gmail.com"
+            "value": "「睡眠時無呼吸チェック」（SleepApnea Check）は、問診結果および睡眠録音データをすべてお使いの端末内にのみ保存します。録音音声や健康に関する回答データが当方のサーバーへ送信されることはありません。Apple ヘルスケア（HealthKit）から読み取ったデータは端末内での表示にのみ使用し、広告・マーケティングへの利用や第三者への提供は一切行いません。なお、バナー広告配信のため Google AdMob が広告識別子・広告データ・診断情報等を取得する場合があります（トラッキング許可・同意設定に従います）。また、アプリ内の任意フォームからご意見・要望を匿名送信する場合、入力された内容と任意のアプリ／OS情報のみが FormSubmit 経由で開発者へ送信され、氏名・メールアドレス・健康データは収集されません。保存データは設定画面からいつでもすべて削除できます。お問い合わせ: doronko.narunaru@gmail.com"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "睡眠呼吸暂停检测（SleepApnea Check）将所有问卷结果和睡眠录音仅保存在您的设备本地，不会上传至我们的服务器。从 Apple 健康（HealthKit）读取的数据仅用于设备本地显示，绝不用于广告或营销，也不会提供给第三方。为展示横幅广告，Google AdMob 可能会根据您的跟踪与同意设置收集设备标识符、广告数据和诊断信息。您可随时在设置中清除所有数据。联系方式：doronko.narunaru@gmail.com"
+            "value": "睡眠呼吸暂停检测（SleepApnea Check）将所有问卷结果和睡眠录音仅保存在您的设备本地，不会上传至我们的服务器。从 Apple 健康（HealthKit）读取的数据仅用于设备本地显示，绝不用于广告或营销，也不会提供给第三方。为展示横幅广告，Google AdMob 可能会根据您的跟踪与同意设置收集设备标识符、广告数据和诊断信息。通过应用内意见反馈表单匿名发送建议时，仅通过 FormSubmit 发送您输入的类别、内容及可选的应用/系统版本，不会收集姓名、邮箱或健康数据。您可随时在设置中清除所有数据。联系方式：doronko.narunaru@gmail.com"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "睡眠呼吸中止檢測（SleepApnea Check）將所有問卷結果與睡眠錄音僅儲存在您的裝置本機，不會上傳至我們的伺服器。從 Apple 健康（HealthKit）讀取的資料僅用於裝置本機顯示，絕不用於廣告或行銷，亦不提供給第三方。為顯示橫幅廣告，Google AdMob 可能會依據您的追蹤與同意設定收集裝置識別碼、廣告資料與診斷資訊。您可隨時在設定中清除所有資料。聯絡方式：doronko.narunaru@gmail.com"
+            "value": "睡眠呼吸中止檢測（SleepApnea Check）將所有問卷結果與睡眠錄音僅儲存在您的裝置本機，不會上傳至我們的伺服器。從 Apple 健康（HealthKit）讀取的資料僅用於裝置本機顯示，絕不用於廣告或行銷，亦不提供給第三方。為顯示橫幅廣告，Google AdMob 可能會依據您的追蹤與同意設定收集裝置識別碼、廣告資料與診斷資訊。透過 App 內意見回饋表單匿名傳送建議時，僅經由 FormSubmit 傳送您輸入的類別、內容及可選的 App／系統版本，不會收集姓名、電子郵件或健康資料。您可隨時在設定中清除所有資料。聯絡方式：doronko.narunaru@gmail.com"
           }
         }
       }

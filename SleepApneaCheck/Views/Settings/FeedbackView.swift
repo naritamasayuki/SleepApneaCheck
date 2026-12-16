@@ -12,7 +12,12 @@ struct FeedbackView: View {
     @State private var includeDeviceInfo: Bool = true
     @State private var copiedNotice: Bool = false
     @State private var mailUnavailableAlert: Bool = false
+    @State private var isSubmittingAnonymous: Bool = false
+    @State private var showAnonymousSuccessAlert: Bool = false
+    @State private var anonymousErrorMessage: String?
     @FocusState private var isInputFocused: Bool
+
+    private let anonymousService = AnonymousFeedbackService()
 
     private var canSubmit: Bool {
         !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -68,17 +73,43 @@ struct FeedbackView: View {
                     Text(String(localized: "feedback.device_info.footer"))
                 }
 
-                Section(String(localized: "feedback.section.send")) {
+                Section {
+                    Button {
+                        Task {
+                            await sendAnonymously()
+                        }
+                    } label: {
+                        HStack(spacing: 8) {
+                            if isSubmittingAnonymous {
+                                ProgressView()
+                                    .tint(.white)
+                            }
+                            Label(
+                                isSubmittingAnonymous
+                                    ? String(localized: "feedback.sending")
+                                    : String(localized: "feedback.button.send_anonymous"),
+                                systemImage: "paperplane.fill"
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!canSubmit || isSubmittingAnonymous)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+
+                    Text(String(localized: "feedback.anonymous.privacy_note"))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+
                     Button {
                         sendViaMail()
                     } label: {
                         Label(String(localized: "feedback.button.send_email"), systemImage: "envelope.fill")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!canSubmit)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+                    .buttonStyle(.bordered)
+                    .disabled(!canSubmit || isSubmittingAnonymous)
 
                     Button {
                         sendViaGitHub()
@@ -106,6 +137,8 @@ struct FeedbackView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .disabled(!canSubmit)
+                } header: {
+                    Text(String(localized: "feedback.section.send"))
                 }
             }
             .navigationTitle(String(localized: "feedback.title"))
@@ -123,11 +156,49 @@ struct FeedbackView: View {
                     }
                 }
             }
+            .alert(String(localized: "feedback.anonymous.success_title"), isPresented: $showAnonymousSuccessAlert) {
+                Button(String(localized: "common.ok")) {
+                    dismiss()
+                }
+            } message: {
+                Text(String(localized: "feedback.anonymous.success_message"))
+            }
+            .alert(
+                String(localized: "common.error"),
+                isPresented: Binding(
+                    get: { anonymousErrorMessage != nil },
+                    set: { if !$0 { anonymousErrorMessage = nil } }
+                )
+            ) {
+                Button(String(localized: "common.ok"), role: .cancel) {}
+            } message: {
+                Text(anonymousErrorMessage ?? "")
+            }
             .alert(String(localized: "common.error"), isPresented: $mailUnavailableAlert) {
                 Button(String(localized: "common.ok"), role: .cancel) {}
             } message: {
                 Text(String(localized: "feedback.mail_unavailable"))
             }
+        }
+    }
+
+    private func sendAnonymously() async {
+        isInputFocused = false
+        isSubmittingAnonymous = true
+        defer { isSubmittingAnonymous = false }
+
+        do {
+            try await anonymousService.submit(
+                category: category,
+                customSubject: subject,
+                message: message,
+                includeDeviceInfo: includeDeviceInfo
+            )
+            subject = ""
+            message = ""
+            showAnonymousSuccessAlert = true
+        } catch {
+            anonymousErrorMessage = error.localizedDescription
         }
     }
 

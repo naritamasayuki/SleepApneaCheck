@@ -53,4 +53,59 @@ final class FeedbackBuilderTests: XCTestCase {
         XCTAssertNotNil(mailURL)
         XCTAssertEqual(mailURL?.scheme, "mailto")
     }
+
+    func testAnonymousFeedbackBuildRequestAndValidation() throws {
+        let service = AnonymousFeedbackService()
+
+        XCTAssertThrowsError(
+            try service.buildRequest(
+                category: .featureRequest,
+                customSubject: "",
+                message: "   \n  ",
+                includeDeviceInfo: true,
+                appVersion: "1.6.2",
+                buildNumber: "19",
+                osVersion: "18.0",
+                localeIdentifier: "ja_JP"
+            )
+        )
+
+        let request = try service.buildRequest(
+            category: .featureRequest,
+            customSubject: "ウィジェット希望",
+            message: "ロック画面ウィジェットが欲しいです",
+            includeDeviceInfo: false,
+            appVersion: "1.6.2",
+            buildNumber: "19",
+            osVersion: "18.0",
+            localeIdentifier: "ja_JP"
+        )
+        XCTAssertEqual(request.url?.absoluteString, "https://formsubmit.co/ajax/doronko.narunaru@gmail.com")
+        XCTAssertEqual(request.httpMethod, "POST")
+        let bodyData = try XCTUnwrap(request.httpBody)
+        let payload = try JSONDecoder().decode(AnonymousFeedbackPayload.self, from: bodyData)
+        XCTAssertEqual(payload.appVersion, "1.6.2 (19)")
+        XCTAssertEqual(payload._captcha, "false")
+        XCTAssertTrue(payload._subject.contains("睡眠時無呼吸チェック"))
+        XCTAssertTrue(payload.message.contains("ロック画面ウィジェットが欲しいです"))
+
+        let okResponse = HTTPURLResponse(
+            url: AnonymousFeedbackService.endpointURL,
+            statusCode: 200,
+            httpVersion: nil,
+            headerFields: nil
+        )!
+        XCTAssertNoThrow(
+            try AnonymousFeedbackService.validateResponse(
+                data: Data(#"{"success":"true","message":"The form was submitted successfully."}"#.utf8),
+                response: okResponse
+            )
+        )
+        XCTAssertThrowsError(
+            try AnonymousFeedbackService.validateResponse(
+                data: Data(#"{"success":"false","message":"Needs Activation"}"#.utf8),
+                response: okResponse
+            )
+        )
+    }
 }
