@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// 睡眠音声の録音・簡易解析画面
 struct SleepMonitorView: View {
@@ -127,6 +128,16 @@ struct SleepMonitorView: View {
                             VStack(spacing: 8) {
                                 Toggle(String(localized: "monitor.autostop.toggle"), isOn: $autoStopEnabled)
                                     .font(.caption.bold())
+                                    .onChange(of: autoStopEnabled) { _, newValue in
+                                        guard newValue else { return }
+                                        Task {
+                                            let center = UNUserNotificationCenter.current()
+                                            let settings = await center.notificationSettings()
+                                            if settings.authorizationStatus == .notDetermined {
+                                                _ = try? await center.requestAuthorization(options: [.alert, .sound])
+                                            }
+                                        }
+                                    }
                                 if autoStopEnabled {
                                     DatePicker(
                                         String(localized: "monitor.autostop.time"),
@@ -139,12 +150,20 @@ struct SleepMonitorView: View {
                                         autoStopHour = comps.hour ?? 7
                                         autoStopMinute = comps.minute ?? 0
                                     }
+                                    Text(String(localized: "monitor.autostop.notify_hint"))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                             }
                             .padding(.horizontal, 8)
                         } else if recorderService.isRecording && autoStopEnabled {
+                            let formattedTime = Calendar.current
+                                .date(bySettingHour: autoStopHour, minute: autoStopMinute, second: 0, of: Date())?
+                                .formatted(date: .omitted, time: .shortened)
+                                ?? String(format: "%02d:%02d", autoStopHour, autoStopMinute)
                             Label(
-                                String(localized: "monitor.autostop.scheduled \(String(format: "%02d:%02d", autoStopHour, autoStopMinute))"),
+                                String(localized: "monitor.autostop.scheduled \(formattedTime)"),
                                 systemImage: "alarm"
                             )
                             .font(.caption)
@@ -355,16 +374,34 @@ struct SleepMonitorView: View {
                 delaySeconds: delaySeconds,
                 maxDurationSeconds: maxDuration
             ) { autoStoppedURL in
+                let startedAt = recorderService.recordingStartedAt ?? Date()
+                let delay = recorderService.configuredDelaySeconds
                 Task { @MainActor in
-                    await analyzeRecording(
+                    var bgTaskID: UIBackgroundTaskIdentifier = .invalid
+                    bgTaskID = UIApplication.shared.beginBackgroundTask(withName: "autoStopAnalysis") {
+                        if bgTaskID != .invalid {
+                            UIApplication.shared.endBackgroundTask(bgTaskID)
+                            bgTaskID = .invalid
+                        }
+                    }
+                    let saved = await analyzeRecording(
                         at: autoStoppedURL,
-                        startedAt: recorderService.recordingStartedAt ?? Date(),
-                        ignoreInitialSeconds: recorderService.configuredDelaySeconds,
+                        startedAt: startedAt,
+                        ignoreInitialSeconds: delay,
                         interruptionCount: recorderService.interruptionCount,
                         recordingGaps: recorderService.recordingGaps
                     )
-                    await notificationService.postAnalysisReady()
+                    if saved {
+                        await notificationService.postAnalysisReady()
+                    }
+                    if bgTaskID != .invalid {
+                        UIApplication.shared.endBackgroundTask(bgTaskID)
+                        bgTaskID = .invalid
+                    }
                 }
+            }
+            if let currentURL = recorderService.currentRecordingURL {
+                savePendingDelay(delaySeconds, for: currentURL)
             }
         } catch AudioRecorderError.permissionDenied {
             showPermissionSettingsAlert = true
@@ -373,13 +410,14 @@ struct SleepMonitorView: View {
         }
     }
 
+    @discardableResult
     private func analyzeRecording(
         at url: URL,
         startedAt: Date,
         ignoreInitialSeconds: TimeInterval,
         interruptionCount: Int,
         recordingGaps: [RecordingGap]
-    ) async {
+    ) async -> Bool {
         isAnalyzing = true
         let sensitivity = appState.sensitivity
         let tagsToAttach = selectedTags
@@ -404,14 +442,19 @@ struct SleepMonitorView: View {
                 )
             }
             appState.addAudioSession(session)
+            clearPendingDelay(for: url)
             selectedTags = []
             selectedSession = session
+            return true
         } catch AudioAnalyzerError.emptyAudioData {
             // 解析対象が0秒（ディレイ直後の停止など）の録音は履歴に紐づかないため破棄
             try? FileManager.default.removeItem(at: url)
+            clearPendingDelay(for: url)
             recorderErrorMessage = AudioAnalyzerError.emptyAudioData.localizedDescription
+            return false
         } catch {
             recorderErrorMessage = error.localizedDescription
+            return false
         }
     }
 
@@ -424,8 +467,9 @@ struct SleepMonitorView: View {
     private func recoverOrphanedAudio(at url: URL) async {
         let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
         let startedAt = (attrs?[.creationDate] as? Date) ?? Date()
+        let savedDelay = pendingDelay(for: url)
         let beforeCount = appState.audioSessions.count
-        await analyzeRecording(at: url, startedAt: startedAt, ignoreInitialSeconds: 0, interruptionCount: 0, recordingGaps: [])
+        await analyzeRecording(at: url, startedAt: startedAt, ignoreInitialSeconds: savedDelay, interruptionCount: 0, recordingGaps: [])
         if appState.audioSessions.count == beforeCount, FileManager.default.fileExists(atPath: url.path) {
             recorderErrorMessage = String(localized: "monitor.orphan.corrupted")
         }
@@ -434,7 +478,28 @@ struct SleepMonitorView: View {
 
     private func discardOrphanedAudio(at url: URL) {
         try? FileManager.default.removeItem(at: url)
+        clearPendingDelay(for: url)
         refreshOrphanedAudioURLs()
+    }
+
+    private static let pendingDelaysDefaultsKey = "pending_recording_delays"
+
+    private func savePendingDelay(_ delaySeconds: TimeInterval, for url: URL) {
+        guard delaySeconds > 0 else { return }
+        var dict = UserDefaults.standard.dictionary(forKey: Self.pendingDelaysDefaultsKey) as? [String: TimeInterval] ?? [:]
+        dict[url.lastPathComponent] = delaySeconds
+        UserDefaults.standard.set(dict, forKey: Self.pendingDelaysDefaultsKey)
+    }
+
+    private func pendingDelay(for url: URL) -> TimeInterval {
+        let dict = UserDefaults.standard.dictionary(forKey: Self.pendingDelaysDefaultsKey) as? [String: TimeInterval] ?? [:]
+        return dict[url.lastPathComponent] ?? 0
+    }
+
+    private func clearPendingDelay(for url: URL) {
+        var dict = UserDefaults.standard.dictionary(forKey: Self.pendingDelaysDefaultsKey) as? [String: TimeInterval] ?? [:]
+        guard dict.removeValue(forKey: url.lastPathComponent) != nil else { return }
+        UserDefaults.standard.set(dict, forKey: Self.pendingDelaysDefaultsKey)
     }
 
     private func runSimulatedAnalysis() {

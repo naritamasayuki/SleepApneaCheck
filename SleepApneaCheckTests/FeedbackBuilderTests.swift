@@ -80,14 +80,29 @@ final class FeedbackBuilderTests: XCTestCase {
             osVersion: "18.0",
             localeIdentifier: "ja_JP"
         )
-        XCTAssertEqual(request.url?.absoluteString, "https://formsubmit.co/ajax/doronko.narunaru@gmail.com")
+        XCTAssertEqual(request.url?.absoluteString, "https://formsubmit.co/ajax/1c4b408efd91d99ee06dc7dce2764b4a")
         XCTAssertEqual(request.httpMethod, "POST")
         let bodyData = try XCTUnwrap(request.httpBody)
         let payload = try JSONDecoder().decode(AnonymousFeedbackPayload.self, from: bodyData)
-        XCTAssertEqual(payload.appVersion, "1.6.2 (19)")
+        XCTAssertEqual(payload.appVersion, "-")
+        XCTAssertEqual(payload._honey, "")
         XCTAssertEqual(payload._captcha, "false")
         XCTAssertTrue(payload._subject.contains("睡眠時無呼吸チェック"))
         XCTAssertTrue(payload.message.contains("ロック画面ウィジェットが欲しいです"))
+
+        let requestWithDevice = try service.buildRequest(
+            category: .featureRequest,
+            customSubject: "ウィジェット希望",
+            message: "ロック画面ウィジェットが欲しいです",
+            includeDeviceInfo: true,
+            appVersion: "1.6.2",
+            buildNumber: "19",
+            osVersion: "18.0",
+            localeIdentifier: "ja_JP"
+        )
+        let bodyWithDevice = try XCTUnwrap(requestWithDevice.httpBody)
+        let payloadWithDevice = try JSONDecoder().decode(AnonymousFeedbackPayload.self, from: bodyWithDevice)
+        XCTAssertEqual(payloadWithDevice.appVersion, "1.6.2 (19)")
 
         let okResponse = HTTPURLResponse(
             url: AnonymousFeedbackService.endpointURL,

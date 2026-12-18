@@ -158,11 +158,13 @@ struct AnonymousFeedbackPayload: Codable, Equatable {
     let _subject: String
     let _captcha: String
     let _template: String
+    let _honey: String
 }
 
 /// FormSubmit（https://formsubmit.co）を利用して完全匿名で要望・不具合報告を送信するサービス
 final class AnonymousFeedbackService {
-    static let endpointURL = URL(string: "https://formsubmit.co/ajax/doronko.narunaru@gmail.com")!
+    // 公開ソースにメールアドレスを露出させないため FormSubmit 発行のランダムエイリアスを使用
+    static let endpointURL = URL(string: "https://formsubmit.co/ajax/1c4b408efd91d99ee06dc7dce2764b4a")!
     private static let logger = Logger(subsystem: "com.naritamasayuki.sleepapneacheck", category: "AnonymousFeedback")
 
     private let session: URLSession
@@ -201,10 +203,11 @@ final class AnonymousFeedbackService {
         let payload = AnonymousFeedbackPayload(
             category: category.localizedTitle,
             message: bodyText,
-            appVersion: "\(appVersion) (\(buildNumber))",
+            appVersion: includeDeviceInfo ? "\(appVersion) (\(buildNumber))" : "-",
             _subject: "【睡眠時無呼吸チェック】\(subjectText)",
             _captcha: "false",
-            _template: "table"
+            _template: "table",
+            _honey: ""
         )
 
         var request = URLRequest(url: Self.endpointURL)
@@ -212,8 +215,6 @@ final class AnonymousFeedbackService {
         request.timeoutInterval = 30
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("https://naritamasayuki.github.io/SleepApneaCheck/", forHTTPHeaderField: "Referer")
-        request.setValue("https://naritamasayuki.github.io", forHTTPHeaderField: "Origin")
         request.httpBody = try JSONEncoder().encode(payload)
         return request
     }

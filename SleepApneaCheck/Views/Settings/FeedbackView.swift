@@ -12,15 +12,24 @@ struct FeedbackView: View {
     @State private var includeDeviceInfo: Bool = true
     @State private var copiedNotice: Bool = false
     @State private var mailUnavailableAlert: Bool = false
+    @AppStorage("feedback_last_sent") private var lastSentTimestamp: Double = 0
     @State private var isSubmittingAnonymous: Bool = false
     @State private var showAnonymousSuccessAlert: Bool = false
+    @State private var lastSentCategory: FeedbackCategory = .featureRequest
     @State private var anonymousErrorMessage: String?
     @FocusState private var isInputFocused: Bool
 
     private let anonymousService = AnonymousFeedbackService()
+    private static let maxMessageLength = 2000
+    private static let minSendIntervalSeconds: TimeInterval = 60
 
     private var canSubmit: Bool {
-        !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && trimmed.count <= Self.maxMessageLength
+    }
+
+    private var canSubmitAnonymously: Bool {
+        canSubmit && Date().timeIntervalSince1970 - lastSentTimestamp > Self.minSendIntervalSeconds
     }
 
     private var builtSubject: String {
@@ -94,7 +103,7 @@ struct FeedbackView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(!canSubmit || isSubmittingAnonymous)
+                    .disabled(!canSubmitAnonymously || isSubmittingAnonymous)
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
 
@@ -157,6 +166,13 @@ struct FeedbackView: View {
                 }
             }
             .alert(String(localized: "feedback.anonymous.success_title"), isPresented: $showAnonymousSuccessAlert) {
+                if lastSentCategory != .bugReport,
+                   let reviewURL = URL(string: "https://apps.apple.com/app/id6837932006?action=write-review") {
+                    Button(String(localized: "feedback.button.write_review")) {
+                        openURL(reviewURL)
+                        dismiss()
+                    }
+                }
                 Button(String(localized: "common.ok")) {
                     dismiss()
                 }
@@ -194,6 +210,8 @@ struct FeedbackView: View {
                 message: message,
                 includeDeviceInfo: includeDeviceInfo
             )
+            lastSentTimestamp = Date().timeIntervalSince1970
+            lastSentCategory = category
             subject = ""
             message = ""
             showAnonymousSuccessAlert = true

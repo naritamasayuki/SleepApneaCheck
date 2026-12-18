@@ -5,6 +5,7 @@ import SwiftUI
 struct ScreeningView: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var onStartSleepMonitor: () -> Void = {}
 
     private enum FocusField {
@@ -164,12 +165,21 @@ struct ScreeningView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(question.localizedPrompt)
                                 .font(.subheadline)
-                            Picker("", selection: $essAnswers[question.rawValue]) {
-                                ForEach(EssScoreOption.allCases) { option in
-                                    Text(option.localizedTitle).tag(Optional(option.rawValue))
+                            if dynamicTypeSize.isAccessibilitySize {
+                                Picker("", selection: $essAnswers[question.rawValue]) {
+                                    ForEach(EssScoreOption.allCases) { option in
+                                        Text(option.localizedTitle).tag(Optional(option.rawValue))
+                                    }
                                 }
+                                .pickerStyle(.menu)
+                            } else {
+                                Picker("", selection: $essAnswers[question.rawValue]) {
+                                    ForEach(EssScoreOption.allCases) { option in
+                                        Text(option.localizedTitle).tag(Optional(option.rawValue))
+                                    }
+                                }
+                                .pickerStyle(.segmented)
                             }
-                            .pickerStyle(.segmented)
                         }
                         .padding(.vertical, 4)
                     }

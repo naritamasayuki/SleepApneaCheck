@@ -43,6 +43,7 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
     @Published private(set) var interruptionCount: Int = 0
     @Published private(set) var configuredDelaySeconds: TimeInterval = 0
     @Published private(set) var recordingStartedAt: Date?
+    private var autoStopDeadline: Date?
     @Published private(set) var recordingGaps: [RecordingGap] = []
 
     /// 入眠待ちディレイの残り秒数（バックグラウンド録音セッション稼働中にカウントダウン）
@@ -53,7 +54,7 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
 
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
-    private var currentRecordingURL: URL?
+    private(set) var currentRecordingURL: URL?
     private var meterTimer: Timer?
     private var maxDurationLimit: TimeInterval?
     private var onAutoStopLimitReached: ((URL) -> Void)?
@@ -142,6 +143,7 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
             elapsedSeconds = 0
             currentMeterLevel = 0
             maxDurationLimit = maxDurationSeconds
+            autoStopDeadline = maxDurationSeconds.map { Date().addingTimeInterval($0) }
             onAutoStopLimitReached = onLimitReached
             isRecording = true
             startMeteringTimer()
@@ -173,6 +175,7 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
     func stopRecording() -> URL? {
         meterTimer?.invalidate()
         meterTimer = nil
+        autoStopDeadline = nil
 
         recorder?.stop()
         recorder = nil
@@ -366,7 +369,11 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
                 }
                 self.elapsedSeconds = recorder.currentTime
 
-                if let limit = self.maxDurationLimit, self.elapsedSeconds >= limit {
+                if let deadline = self.autoStopDeadline, Date() >= deadline {
+                    if let url = self.stopRecording() {
+                        self.onAutoStopLimitReached?(url)
+                    }
+                } else if self.autoStopDeadline == nil, let limit = self.maxDurationLimit, self.elapsedSeconds >= limit {
                     if let url = self.stopRecording() {
                         self.onAutoStopLimitReached?(url)
                     }

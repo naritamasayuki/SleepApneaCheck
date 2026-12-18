@@ -105,6 +105,13 @@ struct HistoryView: View {
                         .chartYScale(domain: 0...8)
                         .frame(height: 150)
                         .padding(.vertical, 8)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(String(localized: "history.chart.screening_trend"))
+                        .accessibilityValue(
+                            appState.screenings.first.map {
+                                "STOP-Bang \($0.stopBangScore)/8, \($0.riskLevel.localizedTitle)"
+                            } ?? ""
+                        )
                     }
                 }
 
@@ -166,6 +173,13 @@ struct HistoryView: View {
                         .chartYScale(domain: 0...100)
                         .frame(height: 150)
                         .padding(.vertical, 8)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(String(localized: "history.chart.snore_score_trend"))
+                        .accessibilityValue(
+                            realSessionsForChart.first.map {
+                                String(localized: "history.audio.score \($0.snoreScore)")
+                            } ?? ""
+                        )
                     }
                 }
 

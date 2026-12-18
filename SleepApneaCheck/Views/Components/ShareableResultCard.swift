@@ -69,6 +69,12 @@ struct ShareableResultCard: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
+
+                Text(String(localized: "share.family_promo"))
+                    .font(.caption2.bold())
+                    .foregroundStyle(.blue)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
                     .padding(.top, 4)
             }
             .padding(.bottom, 16)
@@ -170,6 +176,12 @@ struct ShareableAudioSessionCard: View {
                 Text(String(localized: "disclaimer.banner"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+
+                Text(String(localized: "share.family_promo"))
+                    .font(.caption2.bold())
+                    .foregroundStyle(.blue)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             }

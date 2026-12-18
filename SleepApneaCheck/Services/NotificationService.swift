@@ -29,6 +29,8 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
     private static let hourKey = "sleep_reminder_hour"
     private static let minuteKey = "sleep_reminder_minute"
     private static let notificationIdentifier = "daily_sleep_check_reminder"
+    private static let analysisReadyCategoryIdentifier = "analysis_ready_category"
+    private static let recordTonightActionIdentifier = "record_tonight_action"
 
     private let logger = Logger(subsystem: "com.sleepapneacheck.app", category: "NotificationService")
 
@@ -40,7 +42,20 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
         self.reminderHour = savedHour ?? 22
         self.reminderMinute = savedMinute ?? 30
         super.init()
-        UNUserNotificationCenter.current().delegate = self
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+        let recordTonightAction = UNNotificationAction(
+            identifier: Self.recordTonightActionIdentifier,
+            title: String(localized: "notification.action.record_tonight"),
+            options: [.foreground]
+        )
+        let category = UNNotificationCategory(
+            identifier: Self.analysisReadyCategoryIdentifier,
+            actions: [recordTonightAction],
+            intentIdentifiers: [],
+            options: []
+        )
+        center.setNotificationCategories([category])
     }
 
     nonisolated func userNotificationCenter(
@@ -118,6 +133,7 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
         content.title = String(localized: "notification.analysis_ready.title")
         content.body = String(localized: "notification.analysis_ready.body")
         content.sound = nil
+        content.categoryIdentifier = Self.analysisReadyCategoryIdentifier
         let request = UNNotificationRequest(
             identifier: "analysis_ready",
             content: content,

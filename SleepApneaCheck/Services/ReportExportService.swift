@@ -151,15 +151,23 @@ enum ReportExportService {
                 }
             }
 
-            // フッター免責事項
-            let disclaimerY = pageRect.height - margin - 52
+            // フッター免責事項＋家族・パートナー向け案内
+            let disclaimerY = pageRect.height - margin - 62
             drawDivider(at: disclaimerY - 8, margin: margin, width: contentWidth, in: context.cgContext)
-            _ = drawText(
+            let nextFooterY = drawText(
                 String(localized: "disclaimer.banner"),
                 font: captionFont,
                 color: secondaryTextColor,
                 x: margin,
                 y: disclaimerY,
+                width: contentWidth
+            )
+            _ = drawText(
+                String(localized: "share.family_promo"),
+                font: captionFont,
+                color: accentColor,
+                x: margin,
+                y: nextFooterY + 4,
                 width: contentWidth
             )
         }

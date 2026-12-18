@@ -1048,25 +1048,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sent anonymously without your email address, audio recordings, or health data. Please do not include personal or health details."
+            "value": "Sent anonymously via FormSubmit without your email address, audio recordings, or health data (your IP address is transmitted for routing; please do not include personal or health details)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メールアドレス・録音・ヘルスケアデータは送信されません（氏名や健康情報の詳細は入力しないでください）。"
+            "value": "メールアドレス・録音・ヘルスケアデータは送信されません（通信上 IP アドレスのみ FormSubmit に送信されます。氏名や健康情報の詳細は入力しないでください）。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不会发送您的邮箱、录音或健康数据（请勿在内容中输入个人隐私或健康详情）。"
+            "value": "通过 FormSubmit 匿名发送，不会收集您的邮箱、录音或健康数据（仅用于路由的 IP 地址会被传输；请勿在内容中输入个人隐私或健康详情）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "不會傳送您的電子郵件、錄音或健康資料（請勿於內容中輸入個人隱私或健康詳情）。"
+            "value": "透過 FormSubmit 匿名傳送，不會收集您的電子郵件、錄音或健康資料（僅用於路由的 IP 位址會被傳輸；請勿於內容中輸入個人隱私或健康詳情）。"
           }
         }
       }
@@ -1529,30 +1529,29 @@
       }
     },
     "feedback.include_device_info": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attach App & iOS Version Info"
+            "value": "Attach App, iOS & Language Info"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリ・iOSバージョン情報を添付する"
+            "value": "アプリ・iOSバージョン・言語設定を添付する"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "附带应用和 iOS 版本信息"
+            "value": "附带应用、iOS 版本与语言设置信息"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "附加應用程式與 iOS 版本資訊"
+            "value": "附加應用程式、iOS 版本與語言設定資訊"
           }
         }
       }
@@ -7635,6 +7634,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "今晚護理與狀態標籤"
+          }
+        }
+      }
+    },
+    "feedback.button.write_review": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write an App Store Review"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Storeでレビューを書く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 撰写评价"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 撰寫評論"
+          }
+        }
+      }
+    },
+    "monitor.autostop.notify_hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allows notifications to inform you when auto-stop analysis finishes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動停止後の解析完了をお知らせするため通知権限を使用します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将使用通知权限在自动停止并完成分析后提醒您。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將使用通知權限在自動停止並完成分析後提醒您。"
+          }
+        }
+      }
+    },
+    "notification.action.record_tonight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Tonight's Sleep"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今夜も録音する"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今晚继续录音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今晚繼續錄音"
+          }
+        }
+      }
+    },
+    "share.family_promo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worried about a family member's or partner's snoring? Share SleepApnea Check with them."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご家族・パートナーのいびきが気になったら「睡眠時無呼吸チェック」でセルフチェックを"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果担心家人或伴侣的打鼾情况，欢迎推荐「睡眠呼吸暂停检测」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若擔心家人或伴侶的打鼾情況，歡迎推薦「睡眠呼吸中止檢測」"
           }
         }
       }

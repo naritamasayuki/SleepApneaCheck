@@ -8,7 +8,7 @@ import GoogleMobileAds
 struct AdBannerView: View {
     @EnvironmentObject private var adService: AdService
     #if canImport(GoogleMobileAds)
-    @State private var adSize: AdSize = AdSizeBanner
+    @State private var adSize: AdSize?
     #endif
 
     var body: some View {
@@ -18,9 +18,11 @@ struct AdBannerView: View {
                 VStack(spacing: 0) {
                     Divider()
                         .padding(.top, 8)
-                    AdMobBannerRepresentable(adUnitID: AdService.bannerAdUnitID, adSize: adSize)
-                        .frame(width: adSize.size.width, height: adSize.size.height)
-                        .frame(maxWidth: .infinity)
+                    if let adSize {
+                        AdMobBannerRepresentable(adUnitID: AdService.bannerAdUnitID, adSize: adSize)
+                            .frame(width: adSize.size.width, height: adSize.size.height)
+                            .frame(maxWidth: .infinity)
+                    }
                 }
                 .onAppear {
                     if proxy.size.width > 0 {
@@ -33,7 +35,7 @@ struct AdBannerView: View {
                     }
                 }
             }
-            .frame(height: adSize.size.height + 9)
+            .frame(height: (adSize?.size.height ?? 50) + 9)
             .background(Color(.secondarySystemBackground))
         }
         #else
