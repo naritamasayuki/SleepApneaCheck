@@ -4,10 +4,10 @@ import StoreKit
 
 /// 「睡眠ケア Plus」のアプリ内課金プロダクト定義
 enum PlusProducts {
-    static let groupID = "sleep_care_plus"
-    static let yearly = "com.naritamasayuki.sleepapneacheck.plus.yearly"
-    static let monthly = "com.naritamasayuki.sleepapneacheck.plus.monthly"
-    static let lifetime = "com.naritamasayuki.sleepapneacheck.plus.lifetime"
+    static let groupID = "22607103"
+    static let yearly = "com.sleepapneacheck.pro.yearly"
+    static let monthly = "com.sleepapneacheck.pro.monthly"
+    static let lifetime = "com.sleepapneacheck.pro.lifetime"
 
     static let allProductIDs: [String] = [yearly, monthly, lifetime]
 }
