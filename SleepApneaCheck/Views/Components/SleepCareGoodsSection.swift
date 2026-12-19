@@ -13,7 +13,8 @@ struct SleepCareGoodsSection: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        if AmazonAffiliateService.isAvailable() {
+            VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "cart.fill")
                     .foregroundStyle(.orange)
@@ -91,5 +92,6 @@ struct SleepCareGoodsSection: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
     }
 }

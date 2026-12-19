@@ -21,16 +21,19 @@ final class AmazonAffiliateServiceTests: XCTestCase {
         }
     }
 
-    func testOverseasLocaleGeneratesAmazonComWithoutJapanTag() {
+    func testOverseasLocaleHidesGoodsUntilUSTagIsConfigured() {
         let usLocale = Locale(identifier: "en_US")
         XCTAssertFalse(AmazonAffiliateService.isJapanLocale(usLocale))
+        XCTAssertEqual(AmazonAffiliateService.isAvailable(locale: usLocale), AmazonAffiliateService.usAssociateTag != nil)
 
         let url = AmazonAffiliateService.searchURL(for: .sideSleeperPillow, locale: usLocale)
-        XCTAssertNotNil(url)
-        XCTAssertEqual(url?.host, "www.amazon.com")
-
-        let items = URLComponents(url: url!, resolvingAgainstBaseURL: false)?.queryItems ?? []
-        XCTAssertNil(items.first(where: { $0.name == "tag" }))
-        XCTAssertEqual(items.first(where: { $0.name == "k" })?.value, "anti snoring side sleeper pillow")
+        if AmazonAffiliateService.usAssociateTag == nil {
+            XCTAssertNil(url)
+        } else {
+            XCTAssertNotNil(url)
+            XCTAssertEqual(url?.host, "www.amazon.com")
+            let items = URLComponents(url: url!, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            XCTAssertEqual(items.first(where: { $0.name == "tag" })?.value, AmazonAffiliateService.usAssociateTag)
+        }
     }
 }

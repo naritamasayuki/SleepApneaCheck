@@ -204,6 +204,62 @@
         }
       }
     },
+    "consult.find_specialist": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a Sleep Center"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠医療の専門施設を探す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找睡眠医疗机构"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜尋睡眠醫療機構"
+          }
+        }
+      }
+    },
+    "consult.section.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medical Consultation Resources"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受診先を探す（公的情報）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就诊资源（公开信息）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就診資源（公開資訊）"
+          }
+        }
+      }
+    },
     "disclaimer.banner": {
       "extractionState": "stale",
       "localizations": {
@@ -1267,6 +1323,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "透過 GitHub Issue 提交"
+          }
+        }
+      }
+    },
+    "feedback.button.write_review": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write an App Store Review"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Storeでレビューを書く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 撰写评价"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 撰寫評論"
           }
         }
       }
@@ -2946,6 +3030,34 @@
         }
       }
     },
+    "monitor.autostop.notify_hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allows notifications to inform you when auto-stop analysis finishes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動停止後の解析完了をお知らせするため通知権限を使用します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将使用通知权限在自动停止并完成分析后提醒您。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將使用通知權限在自動停止並完成分析後提醒您。"
+          }
+        }
+      }
+    },
     "monitor.autostop.scheduled %@": {
       "localizations": {
         "en": {
@@ -3711,6 +3823,34 @@
         }
       }
     },
+    "notification.action.record_tonight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Tonight's Sleep"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今夜も録音する"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今晚继续录音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今晚繼續錄音"
+          }
+        }
+      }
+    },
     "notification.analysis_ready.body": {
       "localizations": {
         "en": {
@@ -4381,6 +4521,594 @@
           "stringUnit": {
             "state": "translated",
             "value": "睡眠呼吸中止自測 就診摘要報告"
+          }
+        }
+      }
+    },
+    "plus.badge.best_value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best Value"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おすすめ・お得"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超值推荐"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超值推薦"
+          }
+        }
+      }
+    },
+    "plus.button.purchase %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue for %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ で始める"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %@ 开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %@ 開始"
+          }
+        }
+      }
+    },
+    "plus.error.unverified": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not verify the purchase with the App Store."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入情報を確認できませんでした。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法向 App Store 验证购买信息。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法向 App Store 驗證購買資訊。"
+          }
+        }
+      }
+    },
+    "plus.feature.extended_pdf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support for ongoing tracking & report improvements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今後の拡張レポート機能の優先利用"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先体验后续扩展报告功能"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "優先體驗後續擴展報告功能"
+          }
+        }
+      }
+    },
+    "plus.feature.family_share": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family Sharing supported (when enabled)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファミリー共有対応（App Store 設定時）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持家人共享（需在 App Store 启用）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支援家人共享（需於 App Store 啟用）"
+          }
+        }
+      }
+    },
+    "plus.feature.no_ads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide all banner ads"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのバナー広告を非表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏所有横幅广告"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏所有橫幅廣告"
+          }
+        }
+      }
+    },
+    "plus.feature.remedy_compare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full comparison across all sleep-care tags"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての対策タグの効果比較を表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看所有睡眠护理标签的完整效果对比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢視所有睡眠護理標籤的完整效果比較"
+          }
+        }
+      }
+    },
+    "plus.free_core_note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screening questionnaires, sleep audio logging, history, and the basic doctor PDF remain completely free."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 簡易判定・詳細問診・睡眠録音解析・履歴・基本の医師向けPDF出力は、これからも完全無料でご利用いただけます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 快速筛查、详细问卷、睡眠录音分析、历史记录与基础医生报告 PDF 将继续完全免费提供。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 快速篩查、詳細問卷、睡眠錄音分析、歷史紀錄與基礎醫師報告 PDF 將繼續完全免費提供。"
+          }
+        }
+      }
+    },
+    "plus.not_medical_note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Care Plus provides convenience tools for logging and comparison only. It is not a medical device and does not diagnose or prevent conditions."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 睡眠ケア Plus は記録と比較のための便利機能です。医療機器ではなく、診断や疾患の見逃し防止を保証するものではありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 睡眠护理 Plus 仅提供记录与对比的便利功能，并非医疗器械，不用于诊断或保证预防疾病。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 睡眠護理 Plus 僅提供記錄與比較的便利功能，並非醫療器材，不用於診斷或保證預防疾病。"
+          }
+        }
+      }
+    },
+    "plus.products.reload": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload Plans"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再読み込み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新加载"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新載入"
+          }
+        }
+      }
+    },
+    "plus.products.unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans are temporarily unavailable. Please try again later."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラン情報を現在読み込めませんでした。しばらくしてから再試行してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法加载方案信息，请稍后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫時無法載入方案資訊，請稍後再試。"
+          }
+        }
+      }
+    },
+    "plus.remedy.unlock_all %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare all %lld tags with Plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus で全 %lld 件の対策を比較する"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Plus 对比全部 %lld 项措施"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過 Plus 比較全部 %lld 項措施"
+          }
+        }
+      }
+    },
+    "plus.restore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchases"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元する"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復購買"
+          }
+        }
+      }
+    },
+    "plus.rewarded.button": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an Ad for 24-Hour Trial (Optional)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告を見て24時間お試し（任意）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "观看广告试用 24 小时（可选）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觀看廣告試用 24 小時（可選）"
+          }
+        }
+      }
+    },
+    "plus.rewarded.note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watching one short video unlocks full remedy comparison for 24 hours (up to 2 times/day)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短い動画広告を見ると、対策効果の全件比較を24時間利用できます（1日2回まで）。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "观看一段短视频广告即可解锁 24 小时完整措施对比（每日最多 2 次）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觀看一段短影片廣告即可解鎖 24 小時完整措施比較（每日最多 2 次）。"
+          }
+        }
+      }
+    },
+    "plus.settings.subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide ads & unlock full remedy comparison"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告非表示・対策効果の全件比較を解放"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏广告并解锁完整措施对比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏廣告並解鎖完整措施比較"
+          }
+        }
+      }
+    },
+    "plus.status.active": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Care Plus is active"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠ケア Plus をご利用中です"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠护理 Plus 已启用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠護理 Plus 已啟用"
+          }
+        }
+      }
+    },
+    "plus.subscription.disclaimer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account Settings. Lifetime purchase is a one-time payment."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サブスクリプションは期間終了の24時間前までに解約しない限り自動更新されます。購入後の管理・解約は Apple Account の設定から行えます。買い切りプランは1回のみのお支払いです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除非在当前周期结束前至少 24 小时取消，否则订阅将自动续订。您可随时在 Apple 账户设置中管理或取消。终身版为一次性付费。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除非在目前週期結束前至少 24 小時取消，否則訂閱將自動續訂。您可隨時於 Apple 帳號設定中管理或取消。終身版為一次性付費。"
+          }
+        }
+      }
+    },
+    "plus.subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional convenience features for ongoing sleep tracking and comparison."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "継続的な睡眠記録と対策の振り返りを快適にする任意プランです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于持续记录睡眠与对比改善措施的可选便利方案。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於持續記錄睡眠與比較改善措施的可選便利方案。"
+          }
+        }
+      }
+    },
+    "plus.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Care Plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠ケア Plus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠护理 Plus"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠護理 Plus"
+          }
+        }
+      }
+    },
+    "plus.trial.active_badge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24-hour comparison trial active"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24時間お試し利用中（対策効果の全件比較）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 小时措施对比试用中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 小時措施比較試用中"
           }
         }
       }
@@ -6806,6 +7534,34 @@
         }
       }
     },
+    "settings.section.plus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップグレード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升级"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升級"
+          }
+        }
+      }
+    },
     "settings.section.support": {
       "extractionState": "stale",
       "localizations": {
@@ -7090,6 +7846,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "睡眠呼吸中止檢測結果卡"
+          }
+        }
+      }
+    },
+    "share.family_promo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worried about a family member's or partner's snoring? Share SleepApnea Check with them."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご家族・パートナーのいびきが気になったら「睡眠時無呼吸チェック」でセルフチェックを"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果担心家人或伴侣的打鼾情况，欢迎推荐「睡眠呼吸暂停检测」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若擔心家人或伴侶的打鼾情況，歡迎推薦「睡眠呼吸中止檢測」"
           }
         }
       }
@@ -7634,118 +8418,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "今晚護理與狀態標籤"
-          }
-        }
-      }
-    },
-    "feedback.button.write_review": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write an App Store Review"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App Storeでレビューを書く"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 App Store 撰写评价"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 App Store 撰寫評論"
-          }
-        }
-      }
-    },
-    "monitor.autostop.notify_hint": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allows notifications to inform you when auto-stop analysis finishes."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動停止後の解析完了をお知らせするため通知権限を使用します。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将使用通知权限在自动停止并完成分析后提醒您。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將使用通知權限在自動停止並完成分析後提醒您。"
-          }
-        }
-      }
-    },
-    "notification.action.record_tonight": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check Tonight's Sleep"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今夜も録音する"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今晚继续录音"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今晚繼續錄音"
-          }
-        }
-      }
-    },
-    "share.family_promo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Worried about a family member's or partner's snoring? Share SleepApnea Check with them."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ご家族・パートナーのいびきが気になったら「睡眠時無呼吸チェック」でセルフチェックを"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果担心家人或伴侣的打鼾情况，欢迎推荐「睡眠呼吸暂停检测」"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "若擔心家人或伴侶的打鼾情況，歡迎推薦「睡眠呼吸中止檢測」"
           }
         }
       }

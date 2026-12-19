@@ -15,8 +15,12 @@ final class AdService: ObservableObject {
     /// バナー広告ユニット ID（DEBUG 時はテスト広告、Release 本番ビルドでは本番 ID を使用）
     #if DEBUG
     static let bannerAdUnitID = "ca-app-pub-3940256099942544/2435281174"
+    /// リワード広告ユニット ID（DEBUG 時は Google 公式テスト ID）
+    static let rewardedAdUnitID: String? = "ca-app-pub-3940256099942544/1712485313"
     #else
     static let bannerAdUnitID = "ca-app-pub-4261439423960578/2440707258"
+    /// リワード広告ユニット ID（AdMob で作成・設定されるまでは nil として非表示にする）
+    static let rewardedAdUnitID: String? = nil
     #endif
 
     @Published private(set) var isInitialized = false

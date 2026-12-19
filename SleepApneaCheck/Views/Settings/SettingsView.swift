@@ -6,7 +6,9 @@ struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var notificationService: NotificationService
     @EnvironmentObject private var adService: AdService
+    @EnvironmentObject private var plusService: PlusEntitlementService
     @EnvironmentObject private var recorderService: AudioRecorderService
+    @Environment(\.openURL) private var openURL
 
     @State private var showClearConfirm = false
     @State private var notificationDeniedAlert = false
@@ -15,10 +17,41 @@ struct SettingsView: View {
     @State private var legalDocument: LegalDocumentType?
     @State private var showFeedbackForm = false
     @State private var showSleepTalkOverlay = false
+    @State private var showPlusPaywall = false
 
     var body: some View {
         NavigationStack {
             Form {
+                // 睡眠ケア Plus（任意のアップグレード）
+                Section {
+                    Button {
+                        showPlusPaywall = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: plusService.isPlus ? "checkmark.seal.fill" : "sparkles")
+                                .font(.title3)
+                                .foregroundStyle(plusService.isPlus ? .green : .orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(String(localized: "plus.title"))
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                Text(
+                                    plusService.isPlus
+                                        ? String(localized: "plus.status.active")
+                                        : String(localized: "plus.settings.subtitle")
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text(String(localized: "settings.section.plus"))
+                }
+
                 // 音声解析感度
                 Section {
                     Picker(String(localized: "settings.sensitivity.title"), selection: $appState.sensitivity) {
@@ -105,6 +138,17 @@ struct SettingsView: View {
                     }
                 }
 
+                // 受診先を探す（非収益・公的情報リンク）
+                Section(String(localized: "consult.section.title")) {
+                    if let url = URL(string: AmazonAffiliateService.isJapanLocale() ? "https://jssr.jp/list" : "https://sleepeducation.org/sleep-center/") {
+                        Button {
+                            openURL(url)
+                        } label: {
+                            Label(String(localized: "consult.find_specialist"), systemImage: "cross.case.fill")
+                        }
+                    }
+                }
+
                 // 姉妹アプリ（SKOverlay による相互送客）
                 Section(String(localized: "settings.section.other_apps")) {
                     Button {
@@ -171,6 +215,9 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showFeedbackForm) {
                 FeedbackView()
+            }
+            .sheet(isPresented: $showPlusPaywall) {
+                PlusPaywallView()
             }
             .confirmationDialog(
                 String(localized: "settings.data.clear_confirm_title"),

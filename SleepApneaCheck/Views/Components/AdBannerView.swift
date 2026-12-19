@@ -7,13 +7,14 @@ import GoogleMobileAds
 /// 画面下部へ表示するアンカー型アダプティブバナー広告ビュー（UMP同意およびSDK初期化完了後にのみリクエスト）
 struct AdBannerView: View {
     @EnvironmentObject private var adService: AdService
+    @EnvironmentObject private var plusService: PlusEntitlementService
     #if canImport(GoogleMobileAds)
     @State private var adSize: AdSize?
     #endif
 
     var body: some View {
         #if canImport(GoogleMobileAds)
-        if adService.isInitialized && adService.canRequestAds {
+        if !plusService.isPlus && adService.isInitialized && adService.canRequestAds {
             GeometryReader { proxy in
                 VStack(spacing: 0) {
                     Divider()

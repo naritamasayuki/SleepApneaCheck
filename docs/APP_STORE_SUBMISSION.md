@@ -6,7 +6,7 @@
 - [x] **輸出コンプライアンス**: `Info.plist` に `ITSAppUsesNonExemptEncryption = false` を設定済み
 - [x] **バックグラウンド録音**: `Info.plist` に `UIBackgroundModes: audio` および 4言語の `NSMicrophoneUsageDescription` を設定済み
 - [x] **医療免責事項**: 簡易判定結果内・詳細問診・録音画面・設定画面に医療機器ではない旨の免責表示を実装済み
-- [x] **マネタイズ設計（完全無料・アプリ内課金なし）**: 全機能を完全無料で提供し、Google AdMob バナー広告（UMP/ATT対応）および Amazon アソシエイト（PR表記あり）で運営
+- [x] **マネタイズ設計（基本機能無料＋任意の上位プラン）**: 簡易判定・詳細問診・睡眠録音解析・履歴・基本の医師向けPDFを無料で提供。Google AdMob バナー広告（UMP/ATT対応）、Amazon アソシエイト（PR表記あり・米国タグ未設定時は非表示）、および任意の上位プラン「睡眠ケア Plus」（StoreKit 2：年額／月額／買い切り・広告非表示・対策効果の全件比較）を実装
 
 ---
 
@@ -23,15 +23,15 @@
 ## 3. App Store Connect 入力用メタデータ案
 
 ### アプリ名
-- **日本語**: 睡眠時無呼吸チェック - いびき・無呼吸セルフ診断
+- **日本語**: 睡眠時無呼吸チェック - いびき録音とSAS問診
 - **英語**: SleepApnea Check: Snore & Risk
 
 ### サブタイトル（30文字以内）
-- **日本語**: 30秒簡易判定＆睡眠録音でリスクを見える化
+- **日本語**: いびき・眠気をセルフチェック／医師用PDF
 - **英語**: Quick Risk Check & Sleep Audio
 
 ### キーワード
-- **日本語**: `睡眠時無呼吸症候群,いびき,無呼吸,睡眠,セルフチェック,STOP-Bang,眠気,録音,健康`
+- **日本語**: `SAS,いびき録音,いびきアプリ,睡眠検査,眠気,日中の眠気,寝不足,STOP-Bang,エプワース,血中酸素,SpO2,ヘルスケア,睡眠外来,受診,口呼吸,寝息`
 - **英語**: `sleep apnea,snoring,STOP-Bang,sleepiness,breathing,self check,sleep tracker,ESS`
 
 ### 概要（Description / 日本語）
@@ -69,6 +69,6 @@ In the "Monitor" tab, reviewers can tap "Run Sample Audio Simulation" to immedia
 3. Microphone Permission:
 Requested only when the user taps "Start Sleep Recording" in the Monitor tab, solely for local on-device sleep sound analysis. No audio is uploaded to external servers.
 
-4. Monetization (100% Free, No In-App Purchases):
-All features are completely free with no In-App Purchases. The app is supported by Google AdMob banner ads (with UMP & ATT) and Amazon Associate links clearly labeled as "PR".
+4. Monetization (Free Core + Optional "Sleep Care Plus"):
+Core screening, sleep audio logging, history, and the basic doctor PDF report are free. Optional "Sleep Care Plus" (auto-renewable subscriptions / lifetime via StoreKit 2) removes banner ads and unlocks full multi-tag remedy comparison. AdMob banner ads (with UMP & ATT) and Amazon Associate links clearly labeled as "PR" (JP locale only) are used for free users.
 ```

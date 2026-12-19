@@ -48,6 +48,19 @@ struct ContentView: View {
                 notificationService.shouldOpenMonitorTab = false
             }
         }
+        .onOpenURL { url in
+            guard url.scheme?.lowercased() == "sleepapneacheck" else { return }
+            switch url.host?.lowercased() {
+            case "monitor":
+                selectedTab = 1
+            case "history":
+                selectedTab = 2
+            case "settings":
+                selectedTab = 3
+            default:
+                break
+            }
+        }
         .sheet(isPresented: $showOnboarding, onDismiss: {
             hasSeenOnboarding = true
             Task {

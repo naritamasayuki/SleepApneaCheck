@@ -109,6 +109,8 @@ struct SleepApneaCheckApp: App {
     @StateObject private var appState = AppState()
     @StateObject private var notificationService = NotificationService()
     @StateObject private var adService = AdService()
+    @StateObject private var plusService = PlusEntitlementService()
+    @StateObject private var rewardedService = RewardedTrialService()
     @StateObject private var healthKitService = HealthKitService()
     @StateObject private var recorderService = AudioRecorderService()
 
@@ -118,6 +120,8 @@ struct SleepApneaCheckApp: App {
                 .environmentObject(appState)
                 .environmentObject(notificationService)
                 .environmentObject(adService)
+                .environmentObject(plusService)
+                .environmentObject(rewardedService)
                 .environmentObject(healthKitService)
                 .environmentObject(recorderService)
                 .task {

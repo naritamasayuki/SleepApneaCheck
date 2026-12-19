@@ -131,4 +131,30 @@ final class EnhancementFeaturesTests: XCTestCase {
         let clampedMax = NotificationService.calculateAutoStopDuration(enabled: true, hour: 7, minute: 0, now: afternoon, calendar: calendar)
         XCTAssertEqual(clampedMax, 12 * 3600, accuracy: 1.0)
     }
+
+    @MainActor
+    func testPlusEntitlementRewardedTrialAndPromptLimit() {
+        let suiteName = "com.naritamasayuki.sleepapneacheck.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let service = PlusEntitlementService(userDefaults: defaults)
+        XCTAssertFalse(service.isPlus)
+        XCTAssertFalse(service.isFeatureUnlocked)
+        XCTAssertTrue(service.canClaimRewardedTrialToday)
+
+        let now = Date()
+        XCTAssertTrue(service.grantRewardedTrial(now: now))
+        XCTAssertTrue(service.isTrialActive)
+        XCTAssertTrue(service.isFeatureUnlocked)
+        XCTAssertTrue(service.grantRewardedTrial(now: now))
+        // 1日2回制限
+        XCTAssertFalse(service.canClaimRewardedTrialToday)
+        XCTAssertFalse(service.grantRewardedTrial(now: now))
+
+        // 3夜未満では表示しない。3夜以上で1回だけ true、2回目は false
+        XCTAssertFalse(service.shouldShowPostThirdNightPrompt(realSessionCount: 2))
+        XCTAssertTrue(service.shouldShowPostThirdNightPrompt(realSessionCount: 3))
+        XCTAssertFalse(service.shouldShowPostThirdNightPrompt(realSessionCount: 4))
+    }
 }

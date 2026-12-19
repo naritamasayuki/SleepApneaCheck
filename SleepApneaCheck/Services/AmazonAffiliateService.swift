@@ -69,6 +69,16 @@ enum SleepCareGood: String, CaseIterable, Identifiable, Sendable {
 enum AmazonAffiliateService {
     /// 共通 Amazon アソシエイト ID（日本・Amazon.co.jp）
     static let japanAssociateTag = "shirokumacamp-22"
+    /// 米国 Amazon.com アソシエイト ID（未取得時は nil として英語圏のグッズ欄を非表示）
+    static let usAssociateTag: String? = nil
+
+    /// 現在のロケールでグッズ欄（Amazon アソシエイトリンク）を表示可能か判定する
+    static func isAvailable(locale: Locale = .current) -> Bool {
+        if isJapanLocale(locale) {
+            return true
+        }
+        return usAssociateTag != nil
+    }
 
     /// 現在のロケールが日本（日本語または日本リージョン）かどうかを判定する
     static func isJapanLocale(_ locale: Locale = .current) -> Bool {
@@ -100,10 +110,12 @@ enum AmazonAffiliateService {
                 URLQueryItem(name: "tag", value: japanAssociateTag)
             ]
         } else {
+            guard let usTag = usAssociateTag else { return nil }
             components.host = "www.amazon.com"
             components.path = "/s"
             components.queryItems = [
-                URLQueryItem(name: "k", value: keyword)
+                URLQueryItem(name: "k", value: keyword),
+                URLQueryItem(name: "tag", value: usTag)
             ]
         }
         return components.url

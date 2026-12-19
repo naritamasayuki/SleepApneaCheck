@@ -6,10 +6,13 @@ struct HistoryView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var healthKitService: HealthKitService
     @EnvironmentObject private var recorderService: AudioRecorderService
+    @EnvironmentObject private var plusService: PlusEntitlementService
 
     @State private var selectedSegment = 0
     @State private var selectedScreening: ScreeningResult?
     @State private var selectedSession: SleepAudioSession?
+    @State private var showPlusPaywall = false
+    @State private var lastDismissedSessionWasHighRisk = false
     @State private var pdfReportURL: URL?
     @State private var pdfGeneration = 0
 
@@ -73,8 +76,19 @@ struct HistoryView: View {
             .sheet(item: $selectedScreening) { result in
                 ScreeningResultView(result: result)
             }
-            .sheet(item: $selectedSession) { session in
+            .sheet(item: $selectedSession, onDismiss: {
+                if !lastDismissedSessionWasHighRisk,
+                   plusService.shouldShowPostThirdNightPrompt(realSessionCount: realSessionsForChart.count) {
+                    showPlusPaywall = true
+                }
+            }) { session in
                 SessionDetailView(session: session, recorderService: recorderService)
+                    .onAppear {
+                        lastDismissedSessionWasHighRisk = (session.audioRiskCategory == .high)
+                    }
+            }
+            .sheet(isPresented: $showPlusPaywall) {
+                PlusPaywallView()
             }
         }
     }
@@ -185,8 +199,14 @@ struct HistoryView: View {
 
                 let tagStats = RemedyAnalyticsService.analyze(sessions: appState.audioSessions)
                 if !tagStats.isEmpty {
+                    let displayedStats = plusService.isFeatureUnlocked ? tagStats : Array(tagStats.prefix(1))
                     Section(String(localized: "history.analytics.remedies_title")) {
-                        ForEach(tagStats) { stat in
+                        if plusService.isTrialActive && !plusService.isPlus {
+                            Label(String(localized: "plus.trial.active_badge"), systemImage: "clock.fill")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                        }
+                        ForEach(displayedStats) { stat in
                             HStack {
                                 Image(systemName: stat.tag.symbolName)
                                     .foregroundStyle(.blue)
@@ -212,6 +232,22 @@ struct HistoryView: View {
                                                 .opacity(0.14)
                                         )
                                         .clipShape(Capsule())
+                                }
+                            }
+                        }
+                        if !plusService.isFeatureUnlocked && tagStats.count > 1 {
+                            Button {
+                                showPlusPaywall = true
+                            } label: {
+                                HStack {
+                                    Image(systemName: "lock.fill")
+                                        .foregroundStyle(.orange)
+                                    Text(String(localized: "plus.remedy.unlock_all \(tagStats.count)"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .foregroundStyle(.secondary)
                                 }
                             }
                         }

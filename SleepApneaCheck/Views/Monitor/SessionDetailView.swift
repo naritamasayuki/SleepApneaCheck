@@ -311,6 +311,9 @@ struct SessionDetailView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
+            .safeAreaInset(edge: .bottom) {
+                AdBannerView()
+            }
             .navigationTitle(String(localized: "session.detail.title"))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
