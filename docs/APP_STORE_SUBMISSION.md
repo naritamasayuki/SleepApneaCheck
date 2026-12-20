@@ -54,7 +54,13 @@
 
 ■ 医療免責事項
 本アプリはセルフチェック用の補助ツールであり、医療機器ではありません。医学的診断を行うものではないため、高リスク判定が出た場合や自覚症状がある場合は、必ず睡眠外来・呼吸器内科などの専門医を受診してください。
+
+■ 利用規約（EULA）・プライバシーポリシー
+・利用規約（Apple 標準 EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+・プライバシーポリシー: https://naritamasayuki.github.io/SleepApneaCheck/privacy-policy.html
 ```
+
+> **注意（自動更新サブスクリプション審査要件）**: App Store Connect 上の **すべてのローカライズ言語** の「概要（Description）」末尾に、上記 Apple 標準利用規約（EULA）URL を必ず記載すること。
 
 ### App Review 審査メモ（App Review Notes / 英語推奨）
 ```text
