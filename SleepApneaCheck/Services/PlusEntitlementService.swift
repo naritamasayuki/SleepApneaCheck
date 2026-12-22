@@ -6,7 +6,7 @@ import StoreKit
 enum PlusProducts {
     static let groupID = "22607103"
     static let yearly = "com.sleepapneacheck.pro.yearly"
-    static let monthly = "com.sleepapneacheck.pro.monthly"
+    static let monthly = "com.naritamasayuki.sleepapneacheck.pro.monthly"
     static let lifetime = "com.sleepapneacheck.pro.lifetime"
 
     static let allProductIDs: [String] = [yearly, monthly, lifetime]
