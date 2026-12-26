@@ -873,25 +873,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. Sitting and reading"
+            "value": "1. Working at a desk or computer"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 座って読書をしているとき"
+            "value": "1. パソコン作業やデスクワークをしているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 坐着阅读时"
+            "value": "1. 伏案工作或使用电脑时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 坐著閱讀時"
+            "value": "1. 伏案工作或使用電腦時"
           }
         }
       }
@@ -902,25 +902,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "2. Watching TV"
+            "value": "2. Commuting on a train or bus"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "2. テレビを見ているとき"
+            "value": "2. 電車やバスで移動しているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "2. 看电视时"
+            "value": "2. 乘坐地铁、电车或公交车通勤时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "2. 看電視時"
+            "value": "2. 搭乘捷運、電車或公車通勤時"
           }
         }
       }
@@ -931,25 +931,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "3. Sitting inactive in a public place (e.g. theater or meeting)"
+            "value": "3. Attending an online call or watching a video"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "3. 会議や映画館など公の場で静かに座っているとき"
+            "value": "3. オンライン会議や動画視聴をしているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "3. 在公共场所（如剧场或会议）安静坐着时"
+            "value": "3. 参加线上会议或观看视频时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "3. 在公共場所（如劇場或會議）安靜坐著時"
+            "value": "3. 參加線上會議或觀看影片時"
           }
         }
       }
@@ -960,25 +960,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "4. As a passenger in a car for an hour without a break"
+            "value": "4. Sitting in a waiting area (clinic, bank, or café)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "4. 休憩なしで1時間ほど車に同乗しているとき"
+            "value": "4. 待ち時間（病院・銀行・カフェなど）に座っているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "4. 连续乘车一小时不休息时"
+            "value": "4. 在诊所、银行或咖啡厅等候时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "4. 連續乘車一小時不休息時"
+            "value": "4. 在診所、銀行或咖啡廳等候時"
           }
         }
       }
@@ -989,25 +989,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "5. Lying down to rest in the afternoon"
+            "value": "5. Taking a short break around midday or early afternoon"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "5. 午後に横になって休憩しているとき"
+            "value": "5. 昼休みや午後の早い時間帯にひと息ついているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "5. 下午躺下休息时"
+            "value": "5. 午休或午后稍作休息时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "5. 下午躺下休息時"
+            "value": "5. 午休或午後稍作休息時"
           }
         }
       }
@@ -1018,25 +1018,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "6. Sitting and talking to someone"
+            "value": "6. Relaxing on a sofa after chores or errands"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "6. 座って誰かと会話しているとき"
+            "value": "6. 家事や買い物のあとにソファでくつろいでいるとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "6. 坐着与人交谈时"
+            "value": "6. 做完家务或购物后在沙发上放松时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "6. 坐著與人交談時"
+            "value": "6. 做完家事或購物後在沙發上放鬆時"
           }
         }
       }
@@ -1047,25 +1047,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "7. Sitting quietly after a lunch without alcohol"
+            "value": "7. Browsing on a smartphone or tablet"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "7. 飲酒なしの昼食後に静かに座っているとき"
+            "value": "7. スマートフォンやタブレットを眺めているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "7. 午餐（未饮酒）后安静坐着时"
+            "value": "7. 浏览手机或平板电脑时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "7. 午餐（未飲酒）後安靜坐著時"
+            "value": "7. 瀏覽手機或平板電腦時"
           }
         }
       }
@@ -1076,25 +1076,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "8. In a car, while stopped for a few minutes in traffic"
+            "value": "8. Spending a quiet moment in the late afternoon or evening"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "8. 車を運転中、信号待ちや渋滞で数分止まっているとき"
+            "value": "8. 夕方から夜にかけて静かに過ごしているとき"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "8. 驾车遇到堵车或红灯停车数分钟时"
+            "value": "8. 傍晚到晚间安静独处时"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "8. 駕車遇到塞車或紅燈停車數分鐘時"
+            "value": "8. 傍晚到晚間安靜獨處時"
           }
         }
       }
@@ -2634,25 +2634,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang Score Trend"
+            "value": "Sleep Risk Score Trend"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang スコア推移"
+            "value": "睡眠リスクスコア推移"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang 评分趋势"
+            "value": "睡眠风险评分趋势"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang 評分趨勢"
+            "value": "睡眠風險評分趨勢"
           }
         }
       }
@@ -4418,25 +4418,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. Recent Screening Questionnaires (STOP-Bang / ESS)"
+            "value": "1. Recent Self-Check Results (Sleep Risk / Daytime Sleepiness)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 問診スクリーニング結果（STOP-Bang / ESS）"
+            "value": "1. セルフチェック結果（睡眠リスク / 日中の眠気）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 近期问卷筛查结果（STOP-Bang / ESS）"
+            "value": "1. 近期自测结果（睡眠风险 / 日间嗜睡）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 近期問卷篩檢結果（STOP-Bang / ESS）"
+            "value": "1. 近期自測結果（睡眠風險 / 日間嗜睡）"
           }
         }
       }
@@ -5235,25 +5235,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proceed to Detailed Check (STOP-Bang / ESS)"
+            "value": "Proceed to Detailed Self-Check"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "詳細問診（STOP-Bang / ESS）へ進む"
+            "value": "詳細セルフチェックへ進む"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "前往详细问卷（STOP-Bang / ESS）"
+            "value": "前往详细自测"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "前往詳細問卷（STOP-Bang / ESS）"
+            "value": "前往詳細自測"
           }
         }
       }
@@ -5524,25 +5524,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some sleep-related symptoms were found. We recommend taking the detailed STOP-Bang check and monitoring your sleep audio."
+            "value": "Some sleep-related symptoms were found. We recommend taking the detailed self-check and monitoring your sleep audio."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "いくつかの睡眠関連サインが該当します。詳細問診（STOP-Bang）や睡眠録音による経過確認をおすすめします。"
+            "value": "いくつかの睡眠関連サインが該当します。詳細セルフチェックや睡眠録音による経過確認をおすすめします。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "存在部分睡眠相关症状，建议进一步进行详细问卷筛查并配合睡眠录音监测。"
+            "value": "存在部分睡眠相关症状，建议进一步进行详细自测并配合睡眠录音监测。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "存在部分睡眠相關症狀，建議進一步進行詳細問卷篩檢並配合睡眠錄音監測。"
+            "value": "存在部分睡眠相關症狀，建議進一步進行詳細自測並配合睡眠錄音監測。"
           }
         }
       }
@@ -6017,25 +6017,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detailed (STOP-Bang)"
+            "value": "Detailed Check"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "詳細問診"
+            "value": "詳細チェック"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "详细问卷"
+            "value": "详细自测"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "詳細問卷"
+            "value": "詳細自測"
           }
         }
       }
@@ -6104,25 +6104,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESS Score"
+            "value": "Sleepiness"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESS眠気スコア"
+            "value": "日中の眠気"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESS 嗜睡评分"
+            "value": "日间嗜睡"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESS 嗜睡評分"
+            "value": "日間嗜睡"
           }
         }
       }
@@ -6191,25 +6191,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang"
+            "value": "Sleep Risk"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang"
+            "value": "睡眠リスク"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang"
+            "value": "睡眠风险"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang"
+            "value": "睡眠風險"
           }
         }
       }
@@ -6249,25 +6249,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang: Body & Profile (BANG)"
+            "value": "Sleep Risk Check: Body & Profile (4 Items)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：身体情報 (BANG)"
+            "value": "睡眠リスクチェック：身体情報（4項目）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：身体指标 (BANG)"
+            "value": "睡眠风险自测：身体信息（4项）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：身體指標 (BANG)"
+            "value": "睡眠風險自測：身體資訊（4項）"
           }
         }
       }
@@ -6278,25 +6278,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Epworth Sleepiness Scale (ESS)"
+            "value": "Daytime Sleepiness Self-Check (8 Items)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "エプワース眠気尺度 (ESS)"
+            "value": "日中の眠気セルフチェック（8項目）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "爱泼沃斯嗜睡量表 (ESS)"
+            "value": "日间嗜睡自测（8项）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "艾普沃斯嗜睡量表 (ESS)"
+            "value": "日間嗜睡自測（8項）"
           }
         }
       }
@@ -6307,25 +6307,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rate your chance of dozing off in each situation (0: Never to 3: High)."
+            "value": "Rate how likely you are to feel sleepy in each everyday situation (0: Never to 3: High)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各場面でうとうと眠ってしまう可能性を 0〜3 で選んでください。"
+            "value": "日常の各場面で眠気を感じやすい度合いを 0〜3 で選んでください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请评估在以下场景中打瞌睡的可能性（0：从不 至 3：很高）。"
+            "value": "请评估您在以下日常场景中容易感到困倦的程度（0：从不 至 3：很高）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請評估在以下情境中打瞌睡的可能性（0：從不 至 3：很高）。"
+            "value": "請評估您在以下日常情境中容易感到睏倦的程度（0：從不 至 3：很高）。"
           }
         }
       }
@@ -6336,25 +6336,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang: Symptoms (STOP)"
+            "value": "Sleep Risk Check: Symptoms (4 Items)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：症状チェック (STOP)"
+            "value": "睡眠リスクチェック：症状（4項目）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：症状筛查 (STOP)"
+            "value": "睡眠风险自测：症状（4项）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "STOP-Bang：症狀篩檢 (STOP)"
+            "value": "睡眠風險自測：症狀（4項）"
           }
         }
       }
@@ -6394,25 +6394,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "[SleepApnea Check] Date: %@ | Risk: %@ | STOP-Bang: %lld/8 | ESS: %lld/24 (%@)"
+            "value": "[SleepApnea Check] Date: %@ | Risk: %@ | Sleep Risk: %lld/8 | Sleepiness: %lld/24 (%@)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "【睡眠時無呼吸セルフチェック】日時: %@ | 判定: %@ | STOP-Bang: %lld/8 | ESS: %lld/24 (%@)"
+            "value": "【睡眠時無呼吸セルフチェック】日時: %@ | 判定: %@ | 睡眠リスク: %lld/8 | 日中の眠気: %lld/24 (%@)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "【睡眠呼吸暂停自测】日期: %@ | 风险: %@ | STOP-Bang: %lld/8 | ESS: %lld/24 (%@)"
+            "value": "【睡眠呼吸暂停自测】日期: %@ | 风险: %@ | 睡眠风险: %lld/8 | 日间嗜睡: %lld/24 (%@)"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "【睡眠呼吸中止自測】日期: %@ | 風險: %@ | STOP-Bang: %lld/8 | ESS: %lld/24 (%@)"
+            "value": "【睡眠呼吸中止自測】日期: %@ | 風險: %@ | 睡眠風險: %lld/8 | 日間嗜睡: %lld/24 (%@)"
           }
         }
       }
@@ -7252,25 +7252,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questionnaires reference STOP-Bang (Chung F, et al., 2008/2012) and Epworth Sleepiness Scale (Johns MW, 1991). Audio metrics are smartphone microphone reference estimates and cannot replace clinical polysomnography (PSG)."
+            "value": "The questionnaires in this app are original self-check items created for general personal sleep wellness reference (not a medical device or a substitute for clinical scales). Audio metrics are smartphone microphone reference estimates and cannot replace clinical polysomnography (PSG)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "詳細問診は STOP-Bang（Chung F et al., 2008/2012）および Epworth 眠気尺度（Johns MW, 1991）を参照しています。音声指標はスマホのマイクによる参考値であり、精密検査（PSG）の代替にはなりません。"
+            "value": "本アプリのチェック項目は、一般的な睡眠衛生・健康管理の観点をもとに作成した独自のセルフチェック指標です（医療機器ではなく、特定の臨床尺度の代替ではありません）。音声指標はスマホのマイクによる参考値であり、精密検査（PSG）の代替にはなりません。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "详细问卷参考 STOP-Bang（Chung F 等，2008/2012）和 Epworth 嗜睡量表（Johns MW，1991）。音频指标仅为手机麦克风参考估算值，不能替代临床多导睡眠监测（PSG）。"
+            "value": "本应用中的问卷项目是基于一般睡眠健康管理编写的原创自测参考（非医疗器械，也不替代临床专业量表）。音频指标仅为手机麦克风参考估算值，不能替代临床多导睡眠监测（PSG）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "詳細問卷參考 STOP-Bang（Chung F 等，2008/2012）與 Epworth 嗜睡量表（Johns MW，1991）。音訊指標僅為手機麥克風參考估算值，不能替代臨床多導睡眠檢查（PSG）。"
+            "value": "本應用中的問卷項目是基於一般睡眠健康管理編寫的原創自測參考（非醫療器材，也不替代臨床專業量表）。音訊指標僅為手機麥克風參考估算值，不能替代臨床多導睡眠檢查（PSG）。"
           }
         }
       }
@@ -7884,13 +7884,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Age over 50 years"
+            "value": "Age is over 50"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "年齢が50歳を超えている"
+            "value": "年齢が 50 歳を超えている"
           }
         },
         "zh-Hans": {
@@ -7913,7 +7913,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "BMI over 35 kg/m²"
+            "value": "BMI is above 35 kg/m²"
           }
         },
         "ja": {
@@ -7925,13 +7925,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "BMI 超过 35 kg/m²"
+            "value": "BMI 高于 35 kg/m²"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "BMI 超過 35 kg/m²"
+            "value": "BMI 高於 35 kg/m²"
           }
         }
       }
@@ -7948,19 +7948,19 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "性別が男性である"
+            "value": "出生時の性別が男性である"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "性别为男性"
+            "value": "生理性别为男性"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "性別為男性"
+            "value": "生理性別為男性"
           }
         }
       }
@@ -7971,13 +7971,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neck circumference over 40 cm"
+            "value": "Neck size is over 40 cm"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "首周りが 40cm を超えている"
+            "value": "首周りが 40 cm を超えている"
           }
         },
         "zh-Hans": {
@@ -8000,25 +8000,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Has anyone observed you stop breathing during sleep?"
+            "value": "Someone has noticed pauses in your breathing or gasping during sleep"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "睡眠中に呼吸が止まっていると指摘されたことがある"
+            "value": "寝ている間に息が止まる・むせると言われたことがある"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "有人发现您在睡眠中呼吸暂停或憋气吗？"
+            "value": "曾被他人提醒在睡觉时出现呼吸停顿或憋醒"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "有人發現您在睡眠中呼吸暫停或憋氣嗎？"
+            "value": "曾被他人提醒在睡覺時出現呼吸停頓或憋醒"
           }
         }
       }
@@ -8029,25 +8029,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "High blood pressure (or on treatment)"
+            "value": "Elevated blood pressure or currently receiving treatment for it"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "高血圧がある（または治療中）"
+            "value": "血圧が高い、または高血圧の治療を受けている"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "患有高血压（或正在治疗）"
+            "value": "血压偏高或正在接受高血压治疗"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "患有高血壓（或正在治療）"
+            "value": "血壓偏高或正在接受高血壓治療"
           }
         }
       }
@@ -8058,25 +8058,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loud snoring (louder than talking or heard through closed doors)"
+            "value": "Noticeably loud snoring during sleep"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "大きないびきをかく（話し声より大きい等）"
+            "value": "周囲の人が気づくほどの大きないびきをかく"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "响亮打鼾（比说话声大或隔门可听见）"
+            "value": "睡眠时鼾声较大，容易被周围人注意到"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "響亮打鼾（比說話聲大或隔門可聽見）"
+            "value": "睡眠時鼾聲較大，容易被周圍人注意到"
           }
         }
       }
@@ -8087,25 +8087,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Often feel tired, fatigued, or sleepy during daytime"
+            "value": "Frequently feel sleepy or drained during the day"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "日中に強い疲れ・倦怠感・眠気を感じることが多い"
+            "value": "日中に強い眠気やだるさを感じることが多い"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "白天经常感到疲倦、乏力或嗜睡"
+            "value": "白天经常感到困倦或精力不足"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "白天經常感到疲倦、乏力或嗜睡"
+            "value": "白天經常感到睏倦或精力不足"
           }
         }
       }
@@ -8418,6 +8418,258 @@
           "stringUnit": {
             "state": "translated",
             "value": "今晚護理與狀態標籤"
+          }
+        }
+      }
+    },
+    "pdf.report.checked_items": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該当項目"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked items"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "符合项"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "符合項"
+          }
+        }
+      }
+    },
+    "pdf.report.item.snoring": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いびき"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打鼾"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打鼾"
+          }
+        }
+      }
+    },
+    "pdf.report.item.tired": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日中疲労"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatigue"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日间疲倦"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日間疲倦"
+          }
+        }
+      }
+    },
+    "pdf.report.item.observed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呼吸停止指摘"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathing pauses"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呼吸停顿"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呼吸停頓"
+          }
+        }
+      }
+    },
+    "pdf.report.item.pressure": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高血圧"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High BP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高血压"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高血壓"
+          }
+        }
+      }
+    },
+    "pdf.report.item.bmi": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BMI>35"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BMI>35"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BMI>35"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BMI>35"
+          }
+        }
+      }
+    },
+    "pdf.report.item.age": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50歳超"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age>50"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50岁以上"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50歲以上"
+          }
+        }
+      }
+    },
+    "pdf.report.item.neck": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首周り>40cm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neck>40cm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颈围>40cm"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頸圍>40cm"
+          }
+        }
+      }
+    },
+    "pdf.report.item.male": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "男性"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Male"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "男性"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "男性"
           }
         }
       }

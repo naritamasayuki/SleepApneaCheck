@@ -123,7 +123,7 @@ struct HistoryView: View {
                         .accessibilityLabel(String(localized: "history.chart.screening_trend"))
                         .accessibilityValue(
                             appState.screenings.first.map {
-                                "STOP-Bang \($0.stopBangScore)/8, \($0.riskLevel.localizedTitle)"
+                                "\(String(localized: "screening.result.stopbang")) \($0.stopBangScore)/8, \($0.riskLevel.localizedTitle)"
                             } ?? ""
                         )
                     }
@@ -147,10 +147,10 @@ struct HistoryView: View {
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
-                                    Text(verbatim: "STOP-Bang: \(item.stopBangScore)/8")
+                                    Text(verbatim: "\(String(localized: "screening.result.stopbang")): \(item.stopBangScore)/8")
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.primary)
-                                    Text(verbatim: "ESS: \(item.essScore)/24")
+                                    Text(verbatim: "\(String(localized: "screening.result.ess")): \(item.essScore)/24")
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.secondary)
                                 }

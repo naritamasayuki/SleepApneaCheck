@@ -77,14 +77,23 @@ enum ReportExportService {
             } else {
                 for item in screenings.prefix(5) {
                     let itemDate = item.date.formatted(date: .abbreviated, time: .shortened)
-                    let line = "• \(itemDate)  |  \(item.riskLevel.localizedTitle)  |  STOP-Bang: \(item.stopBangScore)/8  |  ESS: \(item.essScore)/24 (\(item.sleepinessLevel.localizedTitle))"
+                    let riskLabel = String(localized: "screening.result.stopbang")
+                    let sleepinessLabel = String(localized: "screening.result.ess")
+                    let line = "• \(itemDate)  |  \(item.riskLevel.localizedTitle)  |  \(riskLabel): \(item.stopBangScore)/8  |  \(sleepinessLabel): \(item.essScore)/24 (\(item.sleepinessLevel.localizedTitle))"
                     y = drawText(line, font: bodyFont, color: primaryTextColor, x: margin, y: y, width: contentWidth)
                     let input = item.stopBangInput
                     let yesItems = [
-                        (input.snoring, "S"), (input.tired, "T"), (input.observed, "O"), (input.highBloodPressure, "P"),
-                        (input.bmiOver35, "B"), (input.ageOver50, "A"), (input.neckOver40, "N"), (input.isMale, "G")
-                    ].filter(\.0).map(\.1).joined(separator: " ")
-                    var detail = "   STOP-Bang Yes: \(yesItems.isEmpty ? "-" : yesItems)"
+                        (input.snoring, String(localized: "pdf.report.item.snoring")),
+                        (input.tired, String(localized: "pdf.report.item.tired")),
+                        (input.observed, String(localized: "pdf.report.item.observed")),
+                        (input.highBloodPressure, String(localized: "pdf.report.item.pressure")),
+                        (input.bmiOver35, String(localized: "pdf.report.item.bmi")),
+                        (input.ageOver50, String(localized: "pdf.report.item.age")),
+                        (input.neckOver40, String(localized: "pdf.report.item.neck")),
+                        (input.isMale, String(localized: "pdf.report.item.male"))
+                    ].filter(\.0).map(\.1).joined(separator: ", ")
+                    let checkedPrefix = String(localized: "pdf.report.checked_items")
+                    var detail = "   \(checkedPrefix): \(yesItems.isEmpty ? "-" : yesItems)"
                     if let h = input.heightCm, let w = input.weightKg,
                        let bmi = ScreeningCalculator.calculateBMI(heightCm: h, weightKg: w) {
                         detail += String(format: "  |  BMI %.1f", bmi)

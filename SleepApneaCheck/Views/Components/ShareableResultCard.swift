@@ -39,7 +39,7 @@ struct ShareableResultCard: View {
 
                 HStack(spacing: 24) {
                     VStack(spacing: 4) {
-                        Text("STOP-Bang")
+                        Text(String(localized: "screening.result.stopbang"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Text("\(result.stopBangScore) / 8")
@@ -48,7 +48,7 @@ struct ShareableResultCard: View {
                     }
                     Divider().frame(height: 36)
                     VStack(spacing: 4) {
-                        Text("ESS")
+                        Text(String(localized: "screening.result.ess"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Text("\(result.essScore) / 24")

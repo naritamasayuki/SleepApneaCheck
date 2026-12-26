@@ -114,14 +114,14 @@ struct ScreeningView: View {
                 Section {
                     HStack {
                         Label {
-                            Text(verbatim: "STOP-Bang: \(currentStopBangScore)/8")
+                            Text(verbatim: "\(String(localized: "screening.result.stopbang")): \(currentStopBangScore)/8")
                         } icon: {
                             Image(systemName: "waveform.path.ecg")
                         }
                         .font(.caption.bold())
                         Spacer()
                         Label {
-                            Text(verbatim: "ESS: \(currentEssScore)/24")
+                            Text(verbatim: "\(String(localized: "screening.result.ess")): \(currentEssScore)/24")
                         } icon: {
                             Image(systemName: "bed.double.fill")
                         }
