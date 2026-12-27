@@ -7,6 +7,8 @@ struct SessionDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.requestReview) private var requestReview
     @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var adService: AdService
+    @EnvironmentObject private var plusService: PlusEntitlementService
     @EnvironmentObject private var healthKitService: HealthKitService
     let session: SleepAudioSession
     @ObservedObject var recorderService: AudioRecorderService
@@ -18,6 +20,8 @@ struct SessionDetailView: View {
     @State private var nightLowestSpO2: Double?
     @State private var renderedShareCard: Image?
     @State private var shouldAskReviewOnDismiss = false
+    @State private var hasCountedReviewTrigger = false
+    @State private var showAdditiveOverlay = false
     @FocusState private var isNoteFocused: Bool
 
     private var audioURL: URL? {
@@ -306,6 +310,37 @@ struct SessionDetailView: View {
                         SleepCareGoodsSection(riskLevel: session.audioRiskCategory)
                     }
 
+                    // 主力姉妹アプリ（添加物チェッカー）への相互送客
+                    Button {
+                        showAdditiveOverlay = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "checkmark.shield.fill")
+                                .font(.title2)
+                                .foregroundStyle(.green)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(String(localized: "session.cross_promo.additive_title"))
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.primary)
+                                Text(String(localized: "session.cross_promo.additive_subtitle"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(14)
+                        .background(Color(.secondarySystemGroupedBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                    .appStoreOverlay(isPresented: $showAdditiveOverlay) {
+                        SKOverlay.AppConfiguration(appIdentifier: "6840566899", position: .bottom)
+                    }
+
                     DisclaimerBanner()
                 }
                 .padding()
@@ -321,9 +356,20 @@ struct SessionDetailView: View {
                 morningRating = session.morningRating
                 noteText = session.note
                 renderedShareCard = ShareableResultCard.renderAudioSessionImage(for: session)
+                if !session.isSimulated, session.audioRiskCategory != .high, !hasCountedReviewTrigger {
+                    hasCountedReviewTrigger = true
+                    if ReviewPromptService.recordActionAndShouldPrompt() {
+                        shouldAskReviewOnDismiss = true
+                    }
+                }
             }
             .task {
-                guard !session.isSimulated, session.durationSeconds > 0 else { return }
+                guard !session.isSimulated else { return }
+                await adService.preloadMorningInterstitialIfNeeded(
+                    isFeatureUnlocked: plusService.isFeatureUnlocked,
+                    isRecording: recorderService.isRecording
+                )
+                guard session.durationSeconds > 0 else { return }
                 let end = session.recordedAt.addingTimeInterval(session.durationSeconds)
                 nightLowestSpO2 = await healthKitService.fetchLowestOxygenSaturation(from: session.recordedAt, to: end)
             }
@@ -331,6 +377,17 @@ struct SessionDetailView: View {
                 saveJournalIfNeeded()
                 if shouldAskReviewOnDismiss {
                     requestReview()
+                } else if !session.isSimulated {
+                    let unlocked = plusService.isFeatureUnlocked
+                    let recording = recorderService.isRecording
+                    let adSvc = adService
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: 400_000_000)
+                        adSvc.presentMorningInterstitialIfEligible(
+                            isFeatureUnlocked: unlocked,
+                            isRecording: recording
+                        )
+                    }
                 }
             }
             .toolbar {
@@ -385,7 +442,8 @@ struct SessionDetailView: View {
             note: noteText
         )
         // 前向きな瞬間（朝の熟睡感★4以上・高リスク以外）にシート閉じ後のレビュー依頼を予約する
-        if !shouldAskReviewOnDismiss, (morningRating ?? 0) >= 4, session.audioRiskCategory != .high {
+        if !shouldAskReviewOnDismiss, !hasCountedReviewTrigger, (morningRating ?? 0) >= 4, session.audioRiskCategory != .high {
+            hasCountedReviewTrigger = true
             shouldAskReviewOnDismiss = ReviewPromptService.recordActionAndShouldPrompt()
         }
     }
