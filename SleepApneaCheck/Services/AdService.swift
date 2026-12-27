@@ -9,26 +9,62 @@ import GoogleMobileAds
 import UserMessagingPlatform
 #endif
 
-/// Google AdMob 広告の初期化と UMP（EEA/UK同意）・ATT（トラッキング許可）を管理するサービス
+/// Google AdMob 広告の初期化と UMP（EEA/UK同意）・ATT（トラッキング許可）・1日1回インタースティシャルを管理するサービス
 @MainActor
 final class AdService: ObservableObject {
-    /// バナー広告ユニット ID（DEBUG 時はテスト広告、Release 本番ビルドでは本番 ID を使用）
+    /// 広告ユニット ID（DEBUG 時はテスト広告、Release 本番ビルドでは本番 ID を使用）
     #if DEBUG
     static let bannerAdUnitID = "ca-app-pub-3940256099942544/2435281174"
-    /// リワード広告ユニット ID（DEBUG 時は Google 公式テスト ID）
     static let rewardedAdUnitID: String? = "ca-app-pub-3940256099942544/1712485313"
+    static let interstitialAdUnitID: String? = "ca-app-pub-3940256099942544/4411468910"
     #else
     static let bannerAdUnitID = "ca-app-pub-4261439423960578/2440707258"
-    /// リワード広告ユニット ID（AdMob で作成・設定されるまでは nil として非表示にする）
-    static let rewardedAdUnitID: String? = nil
+    static let rewardedAdUnitID: String? = "ca-app-pub-4261439423960578/7369436972"
+    static let interstitialAdUnitID: String? = "ca-app-pub-4261439423960578/2117110298"
     #endif
+
+    private static let lastMorningInterstitialDayKey = "last_morning_interstitial_day"
 
     @Published private(set) var isInitialized = false
     /// UMP 同意状態に基づき広告リクエスト可能か（UMP 非導入環境では true）
     @Published private(set) var canRequestAds = false
     /// EEA/UK 等でプライバシーオプション（同意変更）の入口表示が必要か
     @Published private(set) var isPrivacyOptionsRequired = false
+
+    #if canImport(GoogleMobileAds)
+    private var morningInterstitialAd: InterstitialAd?
+    #endif
+    private var isLoadingInterstitial = false
     private let logger = Logger(subsystem: "com.naritamasayuki.sleepapneacheck", category: "AdService")
+
+    // MARK: - 1日1回インタースティシャル判定ロジック（単体テスト可能）
+
+    static func dayToken(for date: Date, calendar: Calendar = .current) -> String {
+        let comps = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", comps.year ?? 0, comps.month ?? 0, comps.day ?? 0)
+    }
+
+    static func canPresentMorningInterstitialToday(
+        isFeatureUnlocked: Bool,
+        isRecording: Bool,
+        defaults: UserDefaults = .standard,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> Bool {
+        guard !isFeatureUnlocked, !isRecording else { return false }
+        let today = dayToken(for: now, calendar: calendar)
+        return defaults.string(forKey: lastMorningInterstitialDayKey) != today
+    }
+
+    static func recordMorningInterstitialPresented(
+        defaults: UserDefaults = .standard,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) {
+        defaults.set(dayToken(for: now, calendar: calendar), forKey: lastMorningInterstitialDayKey)
+    }
+
+    // MARK: - 初期化 & UMP / ATT
 
     /// UMP 同意確認 → ATT 許可確認 → AdMob SDK 初期化の順で安全に実行する
     func configureIfNeeded() async {
@@ -47,7 +83,6 @@ final class AdService: ObservableObject {
 
         // 2. ATT（トラッキング許可）の確認
         if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
-            // 画面描画が安定してから ATT ダイアログを表示
             try? await Task.sleep(nanoseconds: 1_000_000_000)
             _ = await ATTrackingManager.requestTrackingAuthorization()
         }
@@ -67,6 +102,48 @@ final class AdService: ObservableObject {
         isInitialized = true
     }
 
+    // MARK: - 朝のレポート閲覧後 1日1回インタースティシャル広告
+
+    /// レポート詳細閲覧中にインタースティシャル広告を事前ロードする（Plus 加入・録音中・本日表示済みの場合は何もしない）
+    func preloadMorningInterstitialIfNeeded(isFeatureUnlocked: Bool, isRecording: Bool) async {
+        #if canImport(GoogleMobileAds)
+        guard let unitID = Self.interstitialAdUnitID,
+              isInitialized,
+              canRequestAds,
+              Self.canPresentMorningInterstitialToday(isFeatureUnlocked: isFeatureUnlocked, isRecording: isRecording),
+              morningInterstitialAd == nil,
+              !isLoadingInterstitial else {
+            return
+        }
+
+        isLoadingInterstitial = true
+        defer { isLoadingInterstitial = false }
+
+        do {
+            morningInterstitialAd = try await InterstitialAd.load(with: unitID, request: Request())
+        } catch {
+            logger.warning("インタースティシャル広告ロード失敗: \(error.localizedDescription)")
+            morningInterstitialAd = nil
+        }
+        #endif
+    }
+
+    /// レポート詳細を閉じた後に 1日1回だけインタースティシャル広告を表示する（録音中・Plus加入時は表示しない）
+    func presentMorningInterstitialIfEligible(isFeatureUnlocked: Bool, isRecording: Bool) {
+        #if canImport(GoogleMobileAds)
+        guard canRequestAds,
+              Self.canPresentMorningInterstitialToday(isFeatureUnlocked: isFeatureUnlocked, isRecording: isRecording),
+              let ad = morningInterstitialAd,
+              let rootVC = Self.activeRootViewController else {
+            return
+        }
+
+        morningInterstitialAd = nil
+        Self.recordMorningInterstitialPresented()
+        ad.present(from: rootVC)
+        #endif
+    }
+
     #if canImport(UserMessagingPlatform)
     /// UMP プライバシーオプション（広告同意の変更フォーム）を表示する
     func presentPrivacyOptions() async {
@@ -75,7 +152,6 @@ final class AdService: ObservableObject {
             try await ConsentForm.presentPrivacyOptionsForm(from: rootVC)
             canRequestAds = ConsentInformation.shared.canRequestAds
             isPrivacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-            // 後から同意された場合は、ここで SDK を開始してバナーを表示できるようにする
             if canRequestAds && !isInitialized {
                 await configureIfNeeded()
             }
@@ -97,6 +173,10 @@ final class AdService: ObservableObject {
             logger.warning("UMP 同意処理スキップ: \(error.localizedDescription)")
         }
     }
+    #else
+    /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）
+    func presentPrivacyOptions() async {}
+    #endif
 
     private static var activeRootViewController: UIViewController? {
         let windows = UIApplication.shared.connectedScenes
@@ -108,8 +188,4 @@ final class AdService: ObservableObject {
         }
         return top
     }
-    #else
-    /// UMP 非導入ビルド用のダミー（SettingsView から無条件に呼べるようにする）
-    func presentPrivacyOptions() async {}
-    #endif
 }

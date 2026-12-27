@@ -16,7 +16,9 @@ struct SettingsView: View {
     @State private var hasLoadedInitialTime = false
     @State private var legalDocument: LegalDocumentType?
     @State private var showFeedbackForm = false
-    @State private var showSleepTalkOverlay = false
+    @State private var showAdditiveOverlay = false
+    @State private var showSabakiOverlay = false
+    @State private var showYomichiOverlay = false
     @State private var showPlusPaywall = false
 
     var body: some View {
@@ -152,12 +154,30 @@ struct SettingsView: View {
                 // 姉妹アプリ（SKOverlay による相互送客）
                 Section(String(localized: "settings.section.other_apps")) {
                     Button {
-                        showSleepTalkOverlay = true
+                        showAdditiveOverlay = true
                     } label: {
-                        Label(String(localized: "settings.other_apps.sleeptalk"), systemImage: "moon.zzz.fill")
+                        Label(String(localized: "settings.other_apps.additive_checker"), systemImage: "barcode.viewfinder")
                     }
-                    .appStoreOverlay(isPresented: $showSleepTalkOverlay) {
-                        SKOverlay.AppConfiguration(appIdentifier: "6837623075", position: .bottom)
+                    .appStoreOverlay(isPresented: $showAdditiveOverlay) {
+                        SKOverlay.AppConfiguration(appIdentifier: "6840566899", position: .bottom)
+                    }
+
+                    Button {
+                        showSabakiOverlay = true
+                    } label: {
+                        Label(String(localized: "settings.other_apps.sabaki_navi"), systemImage: "fish.fill")
+                    }
+                    .appStoreOverlay(isPresented: $showSabakiOverlay) {
+                        SKOverlay.AppConfiguration(appIdentifier: "6846595268", position: .bottom)
+                    }
+
+                    Button {
+                        showYomichiOverlay = true
+                    } label: {
+                        Label(String(localized: "settings.other_apps.yomichi"), systemImage: "figure.walk.motion")
+                    }
+                    .appStoreOverlay(isPresented: $showYomichiOverlay) {
+                        SKOverlay.AppConfiguration(appIdentifier: "6840279783", position: .bottom)
                     }
                 }
 

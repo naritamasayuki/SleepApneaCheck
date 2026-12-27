@@ -8673,6 +8673,151 @@
           }
         }
       }
+    },
+    "settings.other_apps.additive_checker": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加物チェッカー - 原材料を撮影してチェック"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additive Checker - Scan Food Labels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食品添加剂检查器 - 拍照查配料表"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食品添加劑檢查器 - 拍照查成分表"
+          }
+        }
+      }
+    },
+    "settings.other_apps.sabaki_navi": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おやこでさかなをさばこう - 20種の魚ガイド"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family Fish Filleting Guide - 20 Species"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亲子学切鱼 - 20种鱼类图解指南"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "親子學切魚 - 20種魚類圖解指南"
+          }
+        }
+      }
+    },
+    "settings.other_apps.yomichi": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜道防犯マップ - 帰宅サポート"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night Walk Safety Map - Safe Return"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜路安全防犯地图 - 回家守护"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜路安全防犯地圖 - 回家守護"
+          }
+        }
+      }
+    },
+    "session.cross_promo.additive_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日の健康管理に「添加物チェッカー」もおすすめ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try \"Additive Checker\" for Daily Food Safety"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常健康管理推荐「食品添加剂检查器」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常健康管理推薦「食品添加劑檢查器」"
+          }
+        }
+      }
+    },
+    "session.cross_promo.additive_subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スーパーで買う前に原材料を撮るだけで添加物をチェック（無料）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan food ingredient labels instantly with your camera (Free)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购物前拍下配料表即可快速识别食品添加剂（免费）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購物前拍下成分表即可快速識別食品添加劑（免費）"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

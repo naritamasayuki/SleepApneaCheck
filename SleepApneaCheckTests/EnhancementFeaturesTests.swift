@@ -71,6 +71,32 @@ final class EnhancementFeaturesTests: XCTestCase {
     func testAdBannerUnitIDIsConfigured() {
         XCTAssertTrue(AdService.bannerAdUnitID.hasPrefix("ca-app-pub-"))
         XCTAssertTrue(AdService.bannerAdUnitID.contains("/"))
+        XCTAssertNotNil(AdService.rewardedAdUnitID)
+        XCTAssertNotNil(AdService.interstitialAdUnitID)
+    }
+
+    @MainActor
+    func testMorningInterstitialDailyCapAndPlusSuppression() {
+        let suiteName = "MorningInterstitialTests_\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 9 * 3600)!
+        let day1 = Date(timeIntervalSince1970: 1_700_000_000)
+
+        // Plus 解禁中または録音中は表示しない
+        XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: true, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
+        XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: true, defaults: defaults, now: day1, calendar: calendar))
+
+        // 初回は表示可能 → 表示記録後は同日2回目を抑制
+        XCTAssertTrue(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
+        AdService.recordMorningInterstitialPresented(defaults: defaults, now: day1, calendar: calendar)
+        XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
+
+        // 翌日になれば再び 1 回表示可能
+        let day2 = day1.addingTimeInterval(24 * 3600)
+        XCTAssertTrue(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day2, calendar: calendar))
     }
 
     func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {
