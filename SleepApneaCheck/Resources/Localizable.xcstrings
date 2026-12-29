@@ -665,88 +665,85 @@
       }
     },
     "ess.level.mild": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mild–Moderate Daytime Sleepiness"
+            "value": "Moderate daytime sleepiness (estimate)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "日中の強い眠気あり（要注意）"
+            "value": "眠気をやや感じやすい（目安）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "轻中度日间嗜睡"
+            "value": "日间较易犯困（参考）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "輕中度日間嗜睡"
+            "value": "日間較易犯睏（參考）"
           }
         }
       }
     },
     "ess.level.normal": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Normal Range"
+            "value": "Lower daytime sleepiness (estimate)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常範囲"
+            "value": "眠気は少なめ（目安）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常范围"
+            "value": "日间嗜睡较少（参考）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "正常範圍"
+            "value": "日間嗜睡較少（參考）"
           }
         }
       }
     },
     "ess.level.severe": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Severe Daytime Sleepiness"
+            "value": "Strong daytime sleepiness (estimate). Consider consulting a clinician"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "過度の眠気あり（受診推奨）"
+            "value": "眠気を強く感じやすい（目安）。気になる場合は医療機関へ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重度日间嗜睡（建议就医）"
+            "value": "日间嗜睡较明显（参考），如有顾虑请咨询医生"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "重度日間嗜睡（建議就醫）"
+            "value": "日間嗜睡較明顯（參考），如有疑慮請諮詢醫師"
           }
         }
       }
@@ -2949,25 +2946,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. Medical Disclaimer: This application is a free self-check screening tool and is NOT a medical device. It does not provide medical diagnosis or treatment.\n\n2. Advertisements: To keep all features free of charge, this app displays banner advertisements via Google AdMob."
+            "value": "1. Medical Disclaimer: This app is a self-check aid and is not a medical device. It does not provide medical diagnosis or treatment.\n\n2. Pricing, Ads & Subscriptions: Core features (quick check, self-check questionnaire, sleep audio analysis, history, and basic doctor PDF export) are free to use. The free tier may show banner ads, up to one interstitial ad per day, and optional rewarded ads. Purchasing optional Sleep Care Plus (auto-renewable subscription or one-time lifetime unlock) removes ads and unlocks additional comparison features. Auto-renewable subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple Account settings. Other terms follow the Apple Standard EULA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 医療免責事項：本アプリは無料でご利用いただけるセルフチェック補助ツールであり、医療機器ではありません。医学的診断や治療を提供するものではありません。\n\n2. 広告表示：すべての機能を無料で提供するため、本アプリでは Google AdMob によるバナー広告を表示します。"
+            "value": "1. 医療免責事項：本アプリはセルフチェック補助ツールであり、医療機器ではありません。医学的診断や治療を提供するものではありません。\n\n2. 料金・広告・サブスクリプション：基本機能（簡易判定・詳細チェック・睡眠録音解析・履歴・基本の医師向けPDF出力）は無料でご利用いただけます。無料利用時はバナー広告、1日1回までの全画面広告、任意のリワード広告が表示されることがあります。任意の「睡眠ケア Plus」（自動更新サブスクリプション／買い切り）を購入すると、広告非表示と追加の比較機能が解放されます。自動更新サブスクリプションは期間終了の24時間前までに解約しない限り自動更新され、購入後の管理・解約は Apple Account の設定から行えます。その他は Apple 標準エンドユーザー使用許諾契約（EULA）に従います。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 医疗免责声明：本应用为免费自我筛查辅助工具，并非医疗器械，不提供医疗诊断或治疗。\n\n2. 广告说明：为免费提供全部功能，本应用通过 Google AdMob 展示横幅广告。"
+            "value": "1. 医疗免责声明：本应用为自我检查辅助工具，并非医疗器械，不提供医学诊断或治疗。\n\n2. 费用、广告与订阅：核心功能（快速自查、详细问卷、睡眠录音分析、历史记录和基础医生PDF报告）可免费使用。免费版可能会显示横幅广告、每天最多一次全屏广告和可选激励视频广告。购买可选的“睡眠护理 Plus”（自动续费订阅或一次性买断）可隐藏广告并解锁更多对比功能。自动续费订阅如未在当前周期结束前至少24小时取消，将自动续订，您可随时在 Apple 账户设置中管理或取消。其他条款遵循 Apple 标准 EULA。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 醫療免責聲明：本應用程式為免費自我篩檢輔助工具，並非醫療器材，不提供醫療診斷或治療。\n\n2. 廣告說明：為免費提供全部功能，本應用程式透過 Google AdMob 顯示橫幅廣告。"
+            "value": "1. 醫療免責聲明：本應用程式為自我檢查輔助工具，並非醫療器材，不提供醫學診斷或治療。\n\n2. 費用、廣告與訂閱：核心功能（快速自查、詳細問卷、睡眠錄音分析、歷史紀錄與基礎醫師PDF報告）可免費使用。免費版可能會顯示橫幅廣告、每天最多一次全螢幕廣告與選用獎勵廣告。購買選用的「睡眠護理 Plus」（自動續訂或一次性買斷）可隱藏廣告並解鎖更多比較功能。自動續訂若未於目前週期結束前至少24小時取消，將自動續訂，您可隨時在 Apple 帳號設定中管理或取消。其他條款遵循 Apple 標準 EULA。"
           }
         }
       }
@@ -4670,25 +4667,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide all banner ads"
+            "value": "Hide banner and full-screen ads"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべてのバナー広告を非表示"
+            "value": "バナー・全画面広告を非表示"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "隐藏所有横幅广告"
+            "value": "隐藏横幅和全屏广告"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "隱藏所有橫幅廣告"
+            "value": "隱藏橫幅與全螢幕廣告"
           }
         }
       }
@@ -8815,6 +8812,482 @@
           "stringUnit": {
             "state": "translated",
             "value": "購物前拍下成分表即可快速識別食品添加劑（免費）"
+          }
+        }
+      }
+    },
+    "plus.period.lifetime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time purchase"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "買い切り（1回のみ）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性买断"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性買斷"
+          }
+        }
+      }
+    },
+    "plus.period.per_year": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/year (auto-renews)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/年（自動更新）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/年（自动续费）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/年（自動續訂）"
+          }
+        }
+      }
+    },
+    "plus.period.per_month": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/month (auto-renews)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/月（自動更新）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/月（自动续费）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/月（自動續訂）"
+          }
+        }
+      }
+    },
+    "plus.button.purchase_with_period %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start for %1$@ %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ で始める"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %1$@ %2$@ 开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %1$@ %2$@ 開始"
+          }
+        }
+      }
+    },
+    "plus.lifetime.cancel_sub_hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You own the lifetime unlock. You can cancel your auto-renewing subscription to avoid duplicate billing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "買い切りプランをお持ちです。重複課金を防ぐため、サブスクリプションは解約できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您已拥有买断版，可取消自动续费订阅以免重复扣费。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您已擁有買斷版，可取消自動續訂以免重複扣款。"
+          }
+        }
+      }
+    },
+    "plus.manage_subscription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage or cancel subscription"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プランの変更・解約"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理或取消订阅"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理或取消訂閱"
+          }
+        }
+      }
+    },
+    "plus.upgrade_lifetime %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to Lifetime (%@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "買い切りに切り替える（%@）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换为一次性买断（%@）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換為一次性買斷（%@）"
+          }
+        }
+      }
+    },
+    "plus.upgrade_lifetime.note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* Remember to cancel your existing subscription after purchasing Lifetime."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 買い切り購入後は、現在のサブスクリプションの解約をお忘れなく。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 购买买断版后，请记得取消原有订阅。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 購買買斷版後，請記得取消原有訂閱。"
+          }
+        }
+      }
+    },
+    "plus.restore.nothing_found": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No previous purchases were found to restore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元できる購入はありませんでした。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到可恢复的购买记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到可回復的購買紀錄。"
+          }
+        }
+      }
+    },
+    "plus.restore.failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not restore purchases. Please check your connection and try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入の復元に失敗しました。通信状況をご確認のうえ再試行してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买失败，请检查网络后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復購買失敗，請檢查網路後重試。"
+          }
+        }
+      }
+    },
+    "plus.purchase.pending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your purchase is pending approval and will unlock automatically once approved."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入は承認待ちです。承認されると自動的に有効になります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买正在等待批准，批准后将自动生效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購買正在等待核准，核准後將自動生效。"
+          }
+        }
+      }
+    },
+    "legal.eula.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of Use (EULA)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用規約（EULA）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用条款（EULA）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用條款（EULA）"
+          }
+        }
+      }
+    },
+    "screening.self_check.not_validated_note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* This self-check is an app-specific estimate and is not a clinically validated questionnaire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ このセルフチェックは本アプリ独自の目安であり、医学的に検証された質問票ではありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 此自查为本应用自有参考指标，并非经过医学验证的量表。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 此自查為本應用程式自有參考指標，並非經過醫學驗證的量表。"
+          }
+        }
+      }
+    },
+    "nextstep.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Steps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のステップ（受診の目安）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步建议"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步建議"
+          }
+        }
+      }
+    },
+    "nextstep.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you notice recurring patterns or daytime sleepiness, consider sharing your log with a sleep specialist or physician. This app does not provide a medical diagnosis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気になる傾向や日中の眠気が続く場合は、記録を持って睡眠外来・呼吸器内科・耳鼻咽喉科などにご相談ください。本アプリは診断を行いません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果相关趋势或日间嗜睡持续出现，建议携带记录咨询睡眠门诊、呼吸科或耳鼻喉科医生。本应用不提供诊断。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若相關趨勢或日間嗜睡持續出現，建議攜帶紀錄諮詢睡眠門診、胸腔科或耳鼻喉科醫師。本應用程式不提供診斷。"
+          }
+        }
+      }
+    },
+    "nextstep.checklist.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helpful details to share with your doctor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受診時に伝えると役立つこと"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就诊时可参考告知的信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就診時可參考告知的資訊"
+          }
+        }
+      }
+    },
+    "nextstep.checklist.items": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Whether family/partner noticed loud snoring or breathing pauses\n• Daytime sleepiness, morning headaches, or fatigue\n• The exported PDF report from this app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "・家族やパートナーからいびき・呼吸の停止を指摘されたか\n・日中に強い眠気や起床時の頭痛・だるさがあるか\n・本アプリの PDF レポート（録音傾向・問診履歴）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 家人或伴侣是否发现打鼾或呼吸暂停\n• 是否有日间明显嗜睡、晨起头痛或疲倦\n• 本应用导出的 PDF 报告（录音趋势与自查记录）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 家人或伴侶是否發現打鼾或呼吸暫停\n• 是否有日間明顯嗜睡、晨起頭痛或疲倦\n• 本應用程式匯出的 PDF 報告（錄音趨勢與自查紀錄）"
           }
         }
       }

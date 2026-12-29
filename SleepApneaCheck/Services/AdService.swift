@@ -44,14 +44,25 @@ final class AdService: ObservableObject {
         return String(format: "%04d-%02d-%02d", comps.year ?? 0, comps.month ?? 0, comps.day ?? 0)
     }
 
+    /// 朝のレポート確認時間帯（4:00〜11:59）かどうかを判定する（就寝前の履歴閲覧で全画面広告を出さないため）
+    static func isMorningWindow(now: Date, calendar: Calendar = .current) -> Bool {
+        let hour = calendar.component(.hour, from: now)
+        return (4..<12).contains(hour)
+    }
+
     static func canPresentMorningInterstitialToday(
         isFeatureUnlocked: Bool,
         isRecording: Bool,
+        isHighRisk: Bool = false,
+        requireMorningWindow: Bool = true,
         defaults: UserDefaults = .standard,
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> Bool {
-        guard !isFeatureUnlocked, !isRecording else { return false }
+        guard !isFeatureUnlocked, !isRecording, !isHighRisk else { return false }
+        if requireMorningWindow && !isMorningWindow(now: now, calendar: calendar) {
+            return false
+        }
         let today = dayToken(for: now, calendar: calendar)
         return defaults.string(forKey: lastMorningInterstitialDayKey) != today
     }
@@ -104,13 +115,21 @@ final class AdService: ObservableObject {
 
     // MARK: - 朝のレポート閲覧後 1日1回インタースティシャル広告
 
-    /// レポート詳細閲覧中にインタースティシャル広告を事前ロードする（Plus 加入・録音中・本日表示済みの場合は何もしない）
-    func preloadMorningInterstitialIfNeeded(isFeatureUnlocked: Bool, isRecording: Bool) async {
+    /// レポート詳細閲覧中にインタースティシャル広告を事前ロードする（Plus 加入・録音中・高リスク・夜間・本日表示済みの場合は何もしない）
+    func preloadMorningInterstitialIfNeeded(
+        isFeatureUnlocked: Bool,
+        isRecording: Bool,
+        isHighRisk: Bool = false
+    ) async {
         #if canImport(GoogleMobileAds)
         guard let unitID = Self.interstitialAdUnitID,
               isInitialized,
               canRequestAds,
-              Self.canPresentMorningInterstitialToday(isFeatureUnlocked: isFeatureUnlocked, isRecording: isRecording),
+              Self.canPresentMorningInterstitialToday(
+                  isFeatureUnlocked: isFeatureUnlocked,
+                  isRecording: isRecording,
+                  isHighRisk: isHighRisk
+              ),
               morningInterstitialAd == nil,
               !isLoadingInterstitial else {
             return
@@ -128,11 +147,19 @@ final class AdService: ObservableObject {
         #endif
     }
 
-    /// レポート詳細を閉じた後に 1日1回だけインタースティシャル広告を表示する（録音中・Plus加入時は表示しない）
-    func presentMorningInterstitialIfEligible(isFeatureUnlocked: Bool, isRecording: Bool) {
+    /// レポート詳細を閉じた後に 1日1回だけインタースティシャル広告を表示する（録音中・Plus加入・高リスク・夜間は表示しない）
+    func presentMorningInterstitialIfEligible(
+        isFeatureUnlocked: Bool,
+        isRecording: Bool,
+        isHighRisk: Bool = false
+    ) {
         #if canImport(GoogleMobileAds)
         guard canRequestAds,
-              Self.canPresentMorningInterstitialToday(isFeatureUnlocked: isFeatureUnlocked, isRecording: isRecording),
+              Self.canPresentMorningInterstitialToday(
+                  isFeatureUnlocked: isFeatureUnlocked,
+                  isRecording: isRecording,
+                  isHighRisk: isHighRisk
+              ),
               let ad = morningInterstitialAd,
               let rootVC = Self.activeRootViewController else {
             return

@@ -13,6 +13,7 @@ final class RewardedTrialService: ObservableObject {
 
     #if canImport(GoogleMobileAds)
     private var rewardedAd: RewardedAd?
+    private var dismissHandler: DismissHandler?
     #endif
     private let logger = Logger(subsystem: "com.naritamasayuki.sleepapneacheck", category: "RewardedTrial")
 
@@ -46,25 +47,65 @@ final class RewardedTrialService: ObservableObject {
         #endif
     }
 
-    /// リワード広告を表示し、視聴完了時に24時間お試しを付与する
-    func present(adService: AdService, plusService: PlusEntitlementService) {
+    /// リワード広告を表示し、視聴完了時に24時間お試しを付与する。広告が閉じた後に onFinished を呼ぶ
+    func present(
+        adService: AdService,
+        plusService: PlusEntitlementService,
+        onFinished: (() -> Void)? = nil
+    ) {
         #if canImport(GoogleMobileAds)
         guard adService.canRequestAds,
               let ad = rewardedAd,
               let rootVC = Self.activeRootViewController else {
+            onFinished?()
             return
         }
 
         rewardedAd = nil
         isReady = false
+        let handler = DismissHandler { [weak self] in
+            Task { @MainActor in
+                self?.dismissHandler = nil
+                onFinished?()
+            }
+        }
+        dismissHandler = handler
+        ad.fullScreenContentDelegate = handler
 
         ad.present(from: rootVC) { [weak plusService] in
             Task { @MainActor in
                 _ = plusService?.grantRewardedTrial()
             }
         }
+        #else
+        onFinished?()
         #endif
     }
+
+    #if canImport(GoogleMobileAds)
+    private final class DismissHandler: NSObject, FullScreenContentDelegate {
+        private let onDismiss: () -> Void
+        private var hasFired = false
+
+        init(onDismiss: @escaping () -> Void) {
+            self.onDismiss = onDismiss
+        }
+
+        private func fireOnce() {
+            guard !hasFired else { return }
+            hasFired = true
+            onDismiss()
+        }
+
+        func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+            fireOnce()
+        }
+
+        func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
+            fireOnce()
+        }
+    }
+    #endif
 
     private static var activeRootViewController: UIViewController? {
         let windows = UIApplication.shared.connectedScenes

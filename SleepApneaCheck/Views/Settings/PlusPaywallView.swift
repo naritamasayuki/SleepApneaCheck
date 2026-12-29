@@ -12,8 +12,10 @@ struct PlusPaywallView: View {
 
     @State private var selectedProductID: String = PlusProducts.yearly
     @State private var showTerms = false
+    @State private var showManageSubscriptions = false
 
     private static let privacyPolicyURL = URL(string: "https://naritamasayuki.github.io/SleepApneaCheck/privacy-policy.html")!
+    private static let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
     var body: some View {
         NavigationStack {
@@ -33,12 +35,10 @@ struct PlusPaywallView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    // 特典一覧（非医療・便利機能のみ）
+                    // 特典一覧（実装済みの非医療・便利機能のみ）
                     VStack(alignment: .leading, spacing: 12) {
                         featureRow(symbol: "rectangle.slash", color: .blue, key: "plus.feature.no_ads")
                         featureRow(symbol: "chart.bar.xaxis", color: .green, key: "plus.feature.remedy_compare")
-                        featureRow(symbol: "doc.richtext", color: .indigo, key: "plus.feature.extended_pdf")
-                        featureRow(symbol: "person.2.fill", color: .purple, key: "plus.feature.family_share")
                     }
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -46,11 +46,46 @@ struct PlusPaywallView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     if plusService.isPlus {
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark.seal.fill")
-                                .foregroundStyle(.green)
-                            Text(String(localized: "plus.status.active"))
-                                .font(.headline)
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "checkmark.seal.fill")
+                                    .foregroundStyle(.green)
+                                Text(String(localized: "plus.status.active"))
+                                    .font(.headline)
+                            }
+
+                            if plusService.activeProductIDs.contains(PlusProducts.lifetime) && plusService.willAutoRenew {
+                                Text(String(localized: "plus.lifetime.cancel_sub_hint"))
+                                    .font(.caption)
+                                    .foregroundStyle(.orange)
+                            }
+
+                            if plusService.willAutoRenew {
+                                Button {
+                                    showManageSubscriptions = true
+                                } label: {
+                                    Label(String(localized: "plus.manage_subscription"), systemImage: "gearshape")
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.bordered)
+                            }
+
+                            if !plusService.activeProductIDs.contains(PlusProducts.lifetime),
+                               let lifetime = plusService.products.first(where: { $0.id == PlusProducts.lifetime }) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Button {
+                                        Task { _ = await plusService.purchase(lifetime) }
+                                    } label: {
+                                        Text(String(localized: "plus.upgrade_lifetime \(lifetime.displayPrice)"))
+                                            .frame(maxWidth: .infinity)
+                                    }
+                                    .buttonStyle(.borderedProminent)
+                                    .disabled(plusService.isPurchasing)
+                                    Text(String(localized: "plus.upgrade_lifetime.note"))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
                         .padding()
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,8 +99,9 @@ struct PlusPaywallView: View {
                         if rewardedService.isReady && plusService.canClaimRewardedTrialToday && !recorderService.isRecording {
                             VStack(spacing: 6) {
                                 Button {
-                                    rewardedService.present(adService: adService, plusService: plusService)
-                                    dismiss()
+                                    rewardedService.present(adService: adService, plusService: plusService) {
+                                        dismiss()
+                                    }
                                 } label: {
                                     Label(String(localized: "plus.rewarded.button"), systemImage: "play.rectangle.fill")
                                         .frame(maxWidth: .infinity)
@@ -105,6 +141,10 @@ struct PlusPaywallView: View {
                             .foregroundStyle(.secondary)
 
                         HStack(spacing: 16) {
+                            Button(String(localized: "legal.eula.title")) {
+                                openURL(Self.eulaURL)
+                            }
+                            .font(.caption)
                             Button(String(localized: "legal.terms.title")) {
                                 showTerms = true
                             }
@@ -141,6 +181,7 @@ struct PlusPaywallView: View {
             .sheet(isPresented: $showTerms) {
                 LegalDocumentView(documentType: .termsOfUse)
             }
+            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
             .alert(
                 String(localized: "common.error"),
                 isPresented: Binding(
@@ -151,6 +192,17 @@ struct PlusPaywallView: View {
                 Button(String(localized: "common.ok"), role: .cancel) {}
             } message: {
                 Text(plusService.purchaseErrorMessage ?? "")
+            }
+            .alert(
+                String(localized: "plus.title"),
+                isPresented: Binding(
+                    get: { plusService.infoMessage != nil },
+                    set: { if !$0 { plusService.clearInfo() } }
+                )
+            ) {
+                Button(String(localized: "common.ok"), role: .cancel) {}
+            } message: {
+                Text(plusService.infoMessage ?? "")
             }
         }
     }
@@ -204,9 +256,14 @@ struct PlusPaywallView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Text(product.displayPrice)
-                                .font(.headline.monospacedDigit())
-                                .foregroundStyle(.primary)
+                            VStack(alignment: .trailing, spacing: 2) {
+                                Text(product.displayPrice)
+                                    .font(.headline.monospacedDigit())
+                                    .foregroundStyle(.primary)
+                                Text(periodText(for: product))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         .padding()
                         .background(Color(.secondarySystemGroupedBackground))
@@ -232,7 +289,7 @@ struct PlusPaywallView: View {
                             ProgressView()
                                 .frame(maxWidth: .infinity)
                         } else {
-                            Text(String(localized: "plus.button.purchase \(selected.displayPrice)"))
+                            Text(String(localized: "plus.button.purchase_with_period \(selected.displayPrice) \(periodText(for: selected))"))
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
@@ -242,6 +299,20 @@ struct PlusPaywallView: View {
                     .padding(.top, 4)
                 }
             }
+        }
+    }
+
+    private func periodText(for product: Product) -> String {
+        guard let period = product.subscription?.subscriptionPeriod else {
+            return String(localized: "plus.period.lifetime")
+        }
+        switch period.unit {
+        case .year:
+            return String(localized: "plus.period.per_year")
+        case .month:
+            return String(localized: "plus.period.per_month")
+        default:
+            return period.debugDescription
         }
     }
 

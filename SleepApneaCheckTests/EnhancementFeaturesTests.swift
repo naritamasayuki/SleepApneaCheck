@@ -85,11 +85,18 @@ final class EnhancementFeaturesTests: XCTestCase {
         calendar.timeZone = TimeZone(secondsFromGMT: 9 * 3600)!
         let day1 = Date(timeIntervalSince1970: 1_700_000_000)
 
-        // Plus 解禁中または録音中は表示しない
+        // Plus 解禁中・録音中・高リスクは表示しない
         XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: true, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
         XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: true, defaults: defaults, now: day1, calendar: calendar))
+        XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, isHighRisk: true, defaults: defaults, now: day1, calendar: calendar))
 
-        // 初回は表示可能 → 表示記録後は同日2回目を抑制
+        // 夜間（22:00 JST）は表示しない
+        let night = calendar.date(from: DateComponents(year: 2026, month: 12, day: 29, hour: 22, minute: 0))!
+        XCTAssertFalse(AdService.isMorningWindow(now: night, calendar: calendar))
+        XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: night, calendar: calendar))
+
+        // 朝（07:13 JST）の初回は表示可能 → 表示記録後は同日2回目を抑制
+        XCTAssertTrue(AdService.isMorningWindow(now: day1, calendar: calendar))
         XCTAssertTrue(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
         AdService.recordMorningInterstitialPresented(defaults: defaults, now: day1, calendar: calendar)
         XCTAssertFalse(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day1, calendar: calendar))
@@ -97,6 +104,26 @@ final class EnhancementFeaturesTests: XCTestCase {
         // 翌日になれば再び 1 回表示可能
         let day2 = day1.addingTimeInterval(24 * 3600)
         XCTAssertTrue(AdService.canPresentMorningInterstitialToday(isFeatureUnlocked: false, isRecording: false, defaults: defaults, now: day2, calendar: calendar))
+    }
+
+    func testLegacyMonthlyProductIDIsStillEntitled() {
+        XCTAssertTrue(PlusProducts.isEntitledProductID("com.sleepapneacheck.pro.monthly"))
+        XCTAssertTrue(PlusProducts.isEntitledProductID(PlusProducts.monthly))
+        XCTAssertTrue(PlusProducts.isEntitledProductID(PlusProducts.yearly))
+        XCTAssertTrue(PlusProducts.isEntitledProductID(PlusProducts.lifetime))
+        XCTAssertFalse(PlusProducts.isEntitledProductID("com.example.unknown"))
+    }
+
+    func testReviewPromptMarkFirstViewDeduplicatesSession() {
+        let suiteName = "ReviewFirstViewTests_\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let id1 = UUID()
+        let id2 = UUID()
+        XCTAssertTrue(ReviewPromptService.markFirstView(of: id1, defaults: defaults))
+        XCTAssertFalse(ReviewPromptService.markFirstView(of: id1, defaults: defaults))
+        XCTAssertTrue(ReviewPromptService.markFirstView(of: id2, defaults: defaults))
     }
 
     func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {

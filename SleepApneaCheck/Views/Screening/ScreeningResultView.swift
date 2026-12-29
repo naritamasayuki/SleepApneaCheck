@@ -78,11 +78,19 @@ struct ScreeningResultView: View {
                             Text(result.sleepinessLevel.localizedTitle)
                                 .font(.subheadline.bold())
                         }
+
+                        Text(String(localized: "screening.self_check.not_validated_note"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemGroupedBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                    if result.riskLevel == .high {
+                        NextStepCard(pdfURL: pdfReportURL)
+                    }
 
                     // 医師・家族への共有（画像カード・PDF・テキスト）
                     VStack(spacing: 10) {

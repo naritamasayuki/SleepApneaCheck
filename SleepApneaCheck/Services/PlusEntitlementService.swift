@@ -10,16 +10,26 @@ enum PlusProducts {
     static let lifetime = "com.sleepapneacheck.pro.lifetime"
 
     static let allProductIDs: [String] = [yearly, monthly, lifetime]
+    /// 権利の確認だけに使う旧ID（販売はしない）
+    static let legacyProductIDs: Set<String> = ["com.sleepapneacheck.pro.monthly"]
+
+    /// 与えられた製品IDが有効な Plus 対象ID（旧ID含む）かどうかを判定する
+    static func isEntitledProductID(_ productID: String) -> Bool {
+        allProductIDs.contains(productID) || legacyProductIDs.contains(productID)
+    }
 }
 
 /// StoreKit 2 を用いた「睡眠ケア Plus」購入状態・リワード24時間お試しの管理サービス
 @MainActor
 final class PlusEntitlementService: ObservableObject {
     @Published private(set) var isPlus = false
+    @Published private(set) var activeProductIDs: Set<String> = []
+    @Published private(set) var willAutoRenew = false
     @Published private(set) var products: [Product] = []
     @Published private(set) var isLoadingProducts = false
     @Published private(set) var isPurchasing = false
     @Published private(set) var purchaseErrorMessage: String?
+    @Published private(set) var infoMessage: String?
     @Published private(set) var rewardedTrialUntil: Date?
     @Published private(set) var dailyRewardCount = 0
 
@@ -95,18 +105,29 @@ final class PlusEntitlementService: ObservableObject {
         }
     }
 
-    /// 現在の購入権利（エンタイトルメント）を再確認する
+    /// 現在の購入権利（エンタイトルメント）と自動更新状態を再確認する
     func refreshEntitlements() async {
-        var active = false
+        var ids: Set<String> = []
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
                   transaction.revocationDate == nil else { continue }
-            if PlusProducts.allProductIDs.contains(transaction.productID) {
-                active = true
-                break
+            if PlusProducts.isEntitledProductID(transaction.productID) {
+                ids.insert(transaction.productID)
             }
         }
-        isPlus = active
+        activeProductIDs = ids
+        isPlus = !ids.isEmpty
+
+        var renewing = false
+        if let statuses = try? await Product.SubscriptionInfo.status(for: PlusProducts.groupID) {
+            renewing = statuses.contains { status in
+                if case .verified(let renewalInfo) = status.renewalInfo {
+                    return renewalInfo.willAutoRenew
+                }
+                return false
+            }
+        }
+        willAutoRenew = renewing
     }
 
     /// 指定された商品を購入する
@@ -114,6 +135,7 @@ final class PlusEntitlementService: ObservableObject {
     func purchase(_ product: Product) async -> Bool {
         isPurchasing = true
         purchaseErrorMessage = nil
+        infoMessage = nil
         defer { isPurchasing = false }
 
         do {
@@ -130,7 +152,10 @@ final class PlusEntitlementService: ObservableObject {
                     purchaseErrorMessage = String(localized: "plus.error.unverified")
                     return false
                 }
-            case .pending, .userCancelled:
+            case .pending:
+                infoMessage = String(localized: "plus.purchase.pending")
+                return false
+            case .userCancelled:
                 return false
             @unknown default:
                 return false
@@ -146,14 +171,20 @@ final class PlusEntitlementService: ObservableObject {
     func restorePurchases() async {
         isPurchasing = true
         purchaseErrorMessage = nil
+        infoMessage = nil
         defer { isPurchasing = false }
 
         do {
             try await AppStore.sync()
             await refreshEntitlements()
+            if !isPlus {
+                infoMessage = String(localized: "plus.restore.nothing_found")
+            }
+        } catch StoreKitError.userCancelled {
+            // ユーザーキャンセル時はアラートを出さない
         } catch {
             logger.warning("購入復元失敗: \(error.localizedDescription)")
-            purchaseErrorMessage = error.localizedDescription
+            purchaseErrorMessage = String(localized: "plus.restore.failed")
         }
     }
 
@@ -185,6 +216,11 @@ final class PlusEntitlementService: ObservableObject {
     /// エラーアラートメッセージをクリアする
     func clearError() {
         purchaseErrorMessage = nil
+    }
+
+    /// 案内アラートメッセージをクリアする
+    func clearInfo() {
+        infoMessage = nil
     }
 
     private func normalizedDailyRewardCount(now: Date) -> Int {

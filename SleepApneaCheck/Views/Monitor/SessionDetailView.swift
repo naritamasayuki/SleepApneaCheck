@@ -22,6 +22,7 @@ struct SessionDetailView: View {
     @State private var shouldAskReviewOnDismiss = false
     @State private var hasCountedReviewTrigger = false
     @State private var showAdditiveOverlay = false
+    @State private var pdfReportURL: URL?
     @FocusState private var isNoteFocused: Bool
 
     private var audioURL: URL? {
@@ -123,6 +124,10 @@ struct SessionDetailView: View {
                     .padding()
                     .background(Color(.secondarySystemGroupedBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                    if session.audioRiskCategory == .high {
+                        NextStepCard(pdfURL: pdfReportURL)
+                    }
 
                     // 音量タイムライングラフ
                     if !session.normalizedLevels.isEmpty {
@@ -310,45 +315,47 @@ struct SessionDetailView: View {
                         SleepCareGoodsSection(riskLevel: session.audioRiskCategory)
                     }
 
-                    // 主力姉妹アプリ（添加物チェッカー）への相互送客
-                    Button {
-                        showAdditiveOverlay = true
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "checkmark.shield.fill")
-                                .font(.title2)
-                                .foregroundStyle(.green)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(String(localized: "session.cross_promo.additive_title"))
-                                    .font(.subheadline.bold())
-                                    .foregroundStyle(.primary)
-                                Text(String(localized: "session.cross_promo.additive_subtitle"))
+                    // 低リスクかつ実録音の夜のみ sisters app を紹介（高リスクの朝や健康レポートの信頼性を損なわないため）
+                    if session.audioRiskCategory == .low && !session.isSimulated {
+                        Button {
+                            showAdditiveOverlay = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "checkmark.shield.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(.green)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(String(localized: "session.cross_promo.additive_title"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.primary)
+                                    Text(String(localized: "session.cross_promo.additive_subtitle"))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
-                                    .multilineTextAlignment(.leading)
                             }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            .padding(14)
+                            .background(Color(.secondarySystemGroupedBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
-                        .padding(14)
-                        .background(Color(.secondarySystemGroupedBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain)
-                    .appStoreOverlay(isPresented: $showAdditiveOverlay) {
-                        SKOverlay.AppConfiguration(appIdentifier: "6840566899", position: .bottom)
+                        .buttonStyle(.plain)
+                        .appStoreOverlay(isPresented: $showAdditiveOverlay) {
+                            SKOverlay.AppConfiguration(appIdentifier: "6840566899", position: .bottom)
+                        }
                     }
 
                     DisclaimerBanner()
+
+                    AdBannerView()
+                        .padding(.top, 8)
                 }
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
-            .safeAreaInset(edge: .bottom) {
-                AdBannerView()
-            }
             .navigationTitle(String(localized: "session.detail.title"))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
@@ -356,7 +363,10 @@ struct SessionDetailView: View {
                 morningRating = session.morningRating
                 noteText = session.note
                 renderedShareCard = ShareableResultCard.renderAudioSessionImage(for: session)
-                if !session.isSimulated, session.audioRiskCategory != .high, !hasCountedReviewTrigger {
+                if !session.isSimulated,
+                   session.audioRiskCategory != .high,
+                   !hasCountedReviewTrigger,
+                   ReviewPromptService.markFirstView(of: session.id) {
                     hasCountedReviewTrigger = true
                     if ReviewPromptService.recordActionAndShouldPrompt() {
                         shouldAskReviewOnDismiss = true
@@ -364,10 +374,21 @@ struct SessionDetailView: View {
                 }
             }
             .task {
+                if !session.isSimulated && session.audioRiskCategory == .high {
+                    let screenings = appState.screenings
+                    let sessions = appState.audioSessions
+                    pdfReportURL = await Task.detached(priority: .utility) {
+                        ReportExportService.generateDoctorReportPDF(
+                            screenings: screenings,
+                            audioSessions: sessions
+                        )
+                    }.value
+                }
                 guard !session.isSimulated else { return }
                 await adService.preloadMorningInterstitialIfNeeded(
                     isFeatureUnlocked: plusService.isFeatureUnlocked,
-                    isRecording: recorderService.isRecording
+                    isRecording: recorderService.isRecording,
+                    isHighRisk: session.audioRiskCategory == .high
                 )
                 guard session.durationSeconds > 0 else { return }
                 let end = session.recordedAt.addingTimeInterval(session.durationSeconds)
@@ -375,19 +396,10 @@ struct SessionDetailView: View {
             }
             .onDisappear {
                 saveJournalIfNeeded()
-                if shouldAskReviewOnDismiss {
+                // 熟睡感★1〜2の朝はレビュー依頼を出さない（高リスク・デモは元々除外）。
+                // 全画面広告と3夜目 Plus 案内は親ビュー（HistoryView / SleepMonitorView）の onDismiss で排他制御する。
+                if shouldAskReviewOnDismiss, (morningRating ?? 3) >= 3 {
                     requestReview()
-                } else if !session.isSimulated {
-                    let unlocked = plusService.isFeatureUnlocked
-                    let recording = recorderService.isRecording
-                    let adSvc = adService
-                    Task { @MainActor in
-                        try? await Task.sleep(nanoseconds: 400_000_000)
-                        adSvc.presentMorningInterstitialIfEligible(
-                            isFeatureUnlocked: unlocked,
-                            isRecording: recording
-                        )
-                    }
                 }
             }
             .toolbar {

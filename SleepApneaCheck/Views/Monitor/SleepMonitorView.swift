@@ -7,6 +7,8 @@ struct SleepMonitorView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var recorderService: AudioRecorderService
     @EnvironmentObject private var notificationService: NotificationService
+    @EnvironmentObject private var plusService: PlusEntitlementService
+    @EnvironmentObject private var adService: AdService
 
     @AppStorage("auto_stop_enabled") private var autoStopEnabled = false
     @AppStorage("auto_stop_hour") private var autoStopHour = 7
@@ -14,6 +16,9 @@ struct SleepMonitorView: View {
 
     @State private var isAnalyzing = false
     @State private var selectedSession: SleepAudioSession?
+    @State private var showPlusPaywall = false
+    @State private var lastShownSessionWasHighRisk = false
+    @State private var lastShownSessionWasSimulated = false
     @State private var selectedTags: [SleepCareTag] = []
     @State private var delayMinutes: Int = 0
     @State private var wakeUpTime: Date = Calendar.current.date(bySettingHour: 7, minute: 0, second: 0, of: Date()) ?? Date()
@@ -279,8 +284,35 @@ struct SleepMonitorView: View {
                     AdBannerView()
                 }
             }
-            .sheet(item: $selectedSession) { session in
+            .sheet(item: $selectedSession, onDismiss: {
+                let realCount = appState.audioSessions.filter { !$0.isSimulated }.count
+                if !lastShownSessionWasHighRisk,
+                   !lastShownSessionWasSimulated,
+                   plusService.shouldShowPostThirdNightPrompt(realSessionCount: realCount) {
+                    showPlusPaywall = true
+                } else if !lastShownSessionWasSimulated {
+                    let unlocked = plusService.isFeatureUnlocked
+                    let recording = recorderService.isRecording
+                    let highRisk = lastShownSessionWasHighRisk
+                    let adSvc = adService
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: 400_000_000)
+                        adSvc.presentMorningInterstitialIfEligible(
+                            isFeatureUnlocked: unlocked,
+                            isRecording: recording,
+                            isHighRisk: highRisk
+                        )
+                    }
+                }
+            }) { session in
                 SessionDetailView(session: session, recorderService: recorderService)
+                    .onAppear {
+                        lastShownSessionWasHighRisk = (session.audioRiskCategory == .high)
+                        lastShownSessionWasSimulated = session.isSimulated
+                    }
+            }
+            .sheet(isPresented: $showPlusPaywall) {
+                PlusPaywallView()
             }
             .onAppear {
                 if let savedWake = Calendar.current.date(bySettingHour: autoStopHour, minute: autoStopMinute, second: 0, of: Date()) {
