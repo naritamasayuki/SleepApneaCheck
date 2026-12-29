@@ -72,6 +72,21 @@ struct SessionDetailView: View {
                                 Text(session.recordedAt.formatted(date: .abbreviated, time: .shortened))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
+                                if !session.isSimulated,
+                                   let prev = appState.audioSessions
+                                       .filter({ !$0.isSimulated && $0.recordedAt < session.recordedAt })
+                                       .sorted(by: { $0.recordedAt > $1.recordedAt })
+                                       .first {
+                                    let diff = session.snoreScore - prev.snoreScore
+                                    Label(
+                                        diff <= 0
+                                            ? String(localized: "session.delta.better \(abs(diff))")
+                                            : String(localized: "session.delta.worse \(diff)"),
+                                        systemImage: diff <= 0 ? "arrow.down.right" : "arrow.up.right"
+                                    )
+                                    .font(.caption.bold())
+                                    .foregroundStyle(diff <= 0 ? .green : .orange)
+                                }
                             }
                             Spacer()
                         }
@@ -129,21 +144,38 @@ struct SessionDetailView: View {
                         NextStepCard(pdfURL: pdfReportURL)
                     }
 
-                    // 音量タイムライングラフ
+                    // 音量タイムライングラフ（実時刻軸付き）
                     if !session.normalizedLevels.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(String(localized: "session.timeline.title"))
                                 .font(.headline)
 
+                            let count = max(1, session.normalizedLevels.count)
+                            let stepSeconds = session.durationSeconds > 0
+                                ? session.durationSeconds / Double(count)
+                                : 60.0
+                            let axisStrideHours = max(1, Int(ceil(session.durationSeconds / 3600.0 / 4.0)))
                             Chart(Array(session.normalizedLevels.enumerated()), id: \.offset) { index, level in
+                                let timestamp = session.recordedAt.addingTimeInterval(Double(index) * stepSeconds)
                                 BarMark(
-                                    x: .value("Segment", index),
+                                    x: .value("Time", timestamp),
                                     y: .value("Level", level)
                                 )
                                 .foregroundStyle(level > 0.55 ? Color.orange : Color.blue.opacity(0.7))
                             }
                             .chartYScale(domain: 0...1)
-                            .chartXAxis(.hidden)
+                            .chartXAxis {
+                                if session.durationSeconds >= 3600 {
+                                    AxisMarks(values: .stride(by: .hour, count: axisStrideHours)) { _ in
+                                        AxisGridLine()
+                                        AxisValueLabel(format: .dateTime.hour())
+                                    }
+                                } else {
+                                    AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                                        AxisValueLabel(format: .dateTime.hour().minute())
+                                    }
+                                }
+                            }
                             .frame(height: 140)
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(String(localized: "session.timeline.title"))
@@ -242,46 +274,36 @@ struct SessionDetailView: View {
                                 .foregroundStyle(.secondary)
                         } else {
                             let hasAudioFile = audioURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
-                            LazyVStack(spacing: 4) {
-                                ForEach(session.events) { event in
-                                    let isThisEventPlaying = recorderService.isPlaying && recorderService.activeEventID == event.id
-                                    Button {
-                                        guard hasAudioFile, let url = audioURL else { return }
-                                        do {
-                                            let seekStart = max(0, session.analysisStartOffsetInFile + event.startOffsetSeconds - 5.0)
-                                            try recorderService.play(url: url, startingAt: seekStart, eventID: event.id)
-                                        } catch {
-                                            playbackError = error.localizedDescription
-                                        }
-                                    } label: {
-                                        HStack {
-                                            Image(systemName: event.type == .apneaPause ? "pause.circle.fill" : "waveform")
-                                                .foregroundStyle(event.type == .apneaPause ? .red : .orange)
-                                            VStack(alignment: .leading, spacing: 2) {
-                                                Text(event.type.localizedTitle)
-                                                    .font(.subheadline.bold())
-                                                    .foregroundStyle(.primary)
-                                                Text(formatEventTime(event.startOffsetSeconds))
-                                                    .font(.caption)
-                                                    .foregroundStyle(.secondary)
-                                            }
-                                            Spacer()
-                                            Text(Duration.seconds(Int(event.durationSeconds))
-                                                .formatted(.units(allowed: [.seconds], width: .narrow)))
-                                                .font(.subheadline.monospacedDigit())
-                                                .foregroundStyle(.secondary)
-                                            if hasAudioFile {
-                                                Image(systemName: isThisEventPlaying ? "stop.circle.fill" : "play.circle")
-                                                    .foregroundStyle(isThisEventPlaying ? .red : .blue)
-                                                    .font(.title3)
-                                            }
-                                        }
-                                        .padding(.vertical, 4)
+                            let highlights = Array(
+                                session.events
+                                    .sorted { $0.durationSeconds > $1.durationSeconds }
+                                    .prefix(3)
+                            )
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(String(localized: "session.highlights.title"))
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.secondary)
+                                ForEach(highlights) { event in
+                                    eventRow(event, hasAudioFile: hasAudioFile)
+                                    if event.id != highlights.last?.id {
+                                        Divider()
                                     }
-                                    .buttonStyle(.plain)
-                                    .disabled(!hasAudioFile || recorderService.isRecording)
-                                    Divider()
                                 }
+                            }
+
+                            if session.events.count > highlights.count {
+                                DisclosureGroup(String(localized: "session.events.show_all \(session.events.count)")) {
+                                    LazyVStack(spacing: 4) {
+                                        ForEach(session.events) { event in
+                                            eventRow(event, hasAudioFile: hasAudioFile)
+                                            Divider()
+                                        }
+                                    }
+                                    .padding(.top, 4)
+                                }
+                                .font(.subheadline.bold())
+                                .padding(.top, 6)
                             }
                         }
                     }
@@ -428,6 +450,45 @@ struct SessionDetailView: View {
                 Text(playbackError ?? "")
             }
         }
+    }
+
+    private func eventRow(_ event: SleepAudioEvent, hasAudioFile: Bool) -> some View {
+        let isThisEventPlaying = recorderService.isPlaying && recorderService.activeEventID == event.id
+        return Button {
+            guard hasAudioFile, let url = audioURL else { return }
+            do {
+                let seekStart = max(0, session.analysisStartOffsetInFile + event.startOffsetSeconds - 5.0)
+                try recorderService.play(url: url, startingAt: seekStart, eventID: event.id)
+            } catch {
+                playbackError = error.localizedDescription
+            }
+        } label: {
+            HStack {
+                Image(systemName: event.type == .apneaPause ? "pause.circle.fill" : "waveform")
+                    .foregroundStyle(event.type == .apneaPause ? .red : .orange)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(event.type.localizedTitle)
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.primary)
+                    Text(formatEventTime(event.startOffsetSeconds))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Text(Duration.seconds(Int(event.durationSeconds))
+                    .formatted(.units(allowed: [.seconds], width: .narrow)))
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                if hasAudioFile {
+                    Image(systemName: isThisEventPlaying ? "stop.circle.fill" : "play.circle")
+                        .foregroundStyle(isThisEventPlaying ? .red : .blue)
+                        .font(.title3)
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.plain)
+        .disabled(!hasAudioFile || recorderService.isRecording)
     }
 
     private func metricBox(title: String, value: String) -> some View {

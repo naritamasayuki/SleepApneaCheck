@@ -107,8 +107,42 @@ struct SleepMonitorView: View {
 
                         // 音量レベルメーター
                         ProgressView(value: recorderService.currentMeterLevel)
-                            .tint(recorderService.isRecording ? .red : .blue)
+                            .tint(recorderService.isRecording ? .red : (recorderService.isTestingMic ? .green : .blue))
                             .padding(.horizontal, 32)
+
+                        if !recorderService.isRecording && !isCountingDownDelay && !isAnalyzing {
+                            Button {
+                                if recorderService.isTestingMic {
+                                    recorderService.stopMicLevelTest()
+                                } else {
+                                    Task {
+                                        do {
+                                            try await recorderService.runMicLevelTest(seconds: 10)
+                                        } catch AudioRecorderError.permissionDenied {
+                                            showPermissionSettingsAlert = true
+                                        } catch {
+                                            recorderErrorMessage = error.localizedDescription
+                                        }
+                                    }
+                                }
+                            } label: {
+                                Label(
+                                    recorderService.isTestingMic
+                                        ? String(localized: "monitor.mic_test.stop")
+                                        : String(localized: "monitor.mic_test"),
+                                    systemImage: recorderService.isTestingMic ? "stop.circle" : "mic.badge.plus"
+                                )
+                                .font(.subheadline)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+
+                        if recorderService.isRecording {
+                            Text(String(localized: "monitor.night_hint"))
+                                .font(.callout)
+                                .foregroundStyle(.white.opacity(0.6))
+                                .multilineTextAlignment(.center)
+                        }
 
                         // 録音開始ディレイ設定（入眠待ちタイマー）
                         if !recorderService.isRecording && !isCountingDownDelay && !isAnalyzing {
@@ -132,7 +166,7 @@ struct SleepMonitorView: View {
                             // 起床予定時刻での自動停止設定
                             VStack(spacing: 8) {
                                 Toggle(String(localized: "monitor.autostop.toggle"), isOn: $autoStopEnabled)
-                                    .font(.caption.bold())
+                                    .font(.body)
                                     .onChange(of: autoStopEnabled) { _, newValue in
                                         guard newValue else { return }
                                         Task {
@@ -217,9 +251,8 @@ struct SleepMonitorView: View {
                                         : String(localized: "monitor.button.start"),
                                     systemImage: recorderService.isRecording ? "stop.fill" : "record.circle"
                                 )
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 6)
+                                .font(.title3.bold())
+                                .frame(maxWidth: .infinity, minHeight: 56)
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(recorderService.isRecording ? .red : .blue)
@@ -252,8 +285,8 @@ struct SleepMonitorView: View {
                         .background(Color(.secondarySystemGroupedBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
-                    // デモ・シミュレーション解析（実機マイクが使えない環境でも動作確認可能）
-                    if !recorderService.isRecording && !isAnalyzing {
+                    // デモ・シミュレーション解析（実録音が1件もない間のみ表示）
+                    if !recorderService.isRecording && !isAnalyzing && !appState.audioSessions.contains(where: { !$0.isSimulated }) {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(String(localized: "monitor.demo.title"))
                                 .font(.headline)
@@ -277,7 +310,8 @@ struct SleepMonitorView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(recorderService.isRecording ? Color.black : Color(.systemGroupedBackground))
+            .preferredColorScheme(recorderService.isRecording ? .dark : nil)
             .navigationTitle(String(localized: "monitor.title"))
             .safeAreaInset(edge: .bottom) {
                 if !recorderService.isRecording {

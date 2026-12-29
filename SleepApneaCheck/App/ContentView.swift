@@ -8,6 +8,7 @@ struct ContentView: View {
     @AppStorage("has_seen_onboarding") private var hasSeenOnboarding = false
     @State private var selectedTab = 0
     @State private var showOnboarding = false
+    @State private var hasAppliedInitialTab = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -40,6 +41,12 @@ struct ContentView: View {
         .onAppear {
             if !hasSeenOnboarding {
                 showOnboarding = true
+            } else if !hasAppliedInitialTab {
+                hasAppliedInitialTab = true
+                // 録音経験者は毎朝すぐに見返せる「睡眠録音」タブで起動する
+                if appState.audioSessions.contains(where: { !$0.isSimulated }) {
+                    selectedTab = 1
+                }
             }
         }
         .onChange(of: notificationService.shouldOpenMonitorTab) { _, shouldOpen in

@@ -35,6 +35,7 @@ enum AudioRecorderError: LocalizedError {
 @MainActor
 final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDelegate {
     @Published private(set) var isRecording = false
+    @Published private(set) var isTestingMic = false
     @Published private(set) var isPlaying = false
     @Published private(set) var activeEventID: UUID?
     @Published private(set) var elapsedSeconds: TimeInterval = 0
@@ -53,6 +54,9 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
     }
 
     private var recorder: AVAudioRecorder?
+    private var micTestRecorder: AVAudioRecorder?
+    private var micTestTimer: Timer?
+    private var micTestURL: URL?
     private var player: AVAudioPlayer?
     private(set) var currentRecordingURL: URL?
     private var meterTimer: Timer?
@@ -91,6 +95,78 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
         return granted
     }
 
+    /// 録音を保存せず、指定秒数だけマイクの反応（音量メーター）を確認する置き場所テスト
+    func runMicLevelTest(seconds: Int = 10) async throws {
+        guard !isRecording, !isTestingMic else { return }
+        let granted = await requestPermission()
+        guard granted else {
+            throw AudioRecorderError.permissionDenied
+        }
+        stopPlayback()
+
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetoothHFP])
+            try session.setActive(true)
+        } catch {
+            throw AudioRecorderError.sessionSetupFailed(error)
+        }
+
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("mic_test_\(UUID().uuidString).m4a")
+        let settings: [String: Any] = [
+            AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
+            AVSampleRateKey: 16000.0,
+            AVNumberOfChannelsKey: 1,
+            AVEncoderAudioQualityKey: AVAudioQuality.low.rawValue
+        ]
+
+        do {
+            let testRec = try AVAudioRecorder(url: tempURL, settings: settings)
+            testRec.isMeteringEnabled = true
+            guard testRec.record() else {
+                throw AudioRecorderError.recorderStartFailed(NSError(domain: "AudioRecorderService", code: -2))
+            }
+            micTestRecorder = testRec
+            micTestURL = tempURL
+            isTestingMic = true
+            currentMeterLevel = 0
+
+            let deadline = Date().addingTimeInterval(TimeInterval(seconds))
+            micTestTimer?.invalidate()
+            micTestTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, let rec = self.micTestRecorder, self.isTestingMic else { return }
+                    rec.updateMeters()
+                    let power = Double(rec.averagePower(forChannel: 0))
+                    self.currentMeterLevel = max(0.0, min(1.0, (power + 60.0) / 60.0))
+                    if Date() >= deadline {
+                        self.stopMicLevelTest()
+                    }
+                }
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: tempURL)
+            throw AudioRecorderError.recorderStartFailed(error)
+        }
+    }
+
+    /// 置き場所テストを終了し、一時ファイルを破棄する
+    func stopMicLevelTest() {
+        micTestTimer?.invalidate()
+        micTestTimer = nil
+        micTestRecorder?.stop()
+        micTestRecorder = nil
+        if let url = micTestURL {
+            try? FileManager.default.removeItem(at: url)
+            micTestURL = nil
+        }
+        isTestingMic = false
+        if !isRecording {
+            currentMeterLevel = 0
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
+
     /// 録音を開始する（delaySeconds > 0 の場合も即座に録音セッションを開始しバックグラウンドを維持）
     func startRecording(
         in directoryURL: URL,
@@ -98,6 +174,7 @@ final class AudioRecorderService: NSObject, ObservableObject, AVAudioPlayerDeleg
         maxDurationSeconds: TimeInterval? = nil,
         onLimitReached: ((URL) -> Void)? = nil
     ) async throws {
+        stopMicLevelTest()
         let granted = await requestPermission()
         guard granted else {
             throw AudioRecorderError.permissionDenied

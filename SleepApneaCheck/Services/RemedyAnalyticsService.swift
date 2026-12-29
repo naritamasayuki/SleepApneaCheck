@@ -5,10 +5,25 @@ struct TagEffectivenessSummary: Identifiable, Equatable, Sendable {
     var id: String { tag.id }
     let tag: SleepCareTag
     let sessionCount: Int
+    /// タグなしの比較対象セッション数
+    let withoutTagCount: Int
     /// タグありセッションの平均いびきスコア
     let averageScoreWithTag: Double
     /// タグなしセッションの平均いびきスコア（比較対象がない場合は nil）
     let averageScoreWithoutTag: Double?
+
+    /// 信頼できる比較に必要な最低晩数（タグあり・なし各3晩）
+    static let minimumComparisonNights = 3
+
+    /// タグあり・なし双方の記録数が最低晩数を満たしているか
+    var hasSufficientDataForComparison: Bool {
+        sessionCount >= Self.minimumComparisonNights && withoutTagCount >= Self.minimumComparisonNights
+    }
+
+    /// 比較可能になるまであと何晩必要か
+    var additionalNightsNeeded: Int {
+        max(0, Self.minimumComparisonNights - min(sessionCount, withoutTagCount))
+    }
 
     /// 変化量（マイナスならいびきスコア改善、プラスなら悪化）
     var scoreDelta: Double? {
@@ -39,6 +54,7 @@ enum RemedyAnalyticsService {
                 TagEffectivenessSummary(
                     tag: tag,
                     sessionCount: withTag.count,
+                    withoutTagCount: withoutTag.count,
                     averageScoreWithTag: avgWith,
                     averageScoreWithoutTag: avgWithout
                 )

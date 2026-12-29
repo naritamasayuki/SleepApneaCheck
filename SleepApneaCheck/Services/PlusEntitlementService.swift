@@ -37,6 +37,7 @@ final class PlusEntitlementService: ObservableObject {
     private static let trialUntilKey = "rewarded_plus_trial_until"
     private static let trialDayKey = "rewarded_plus_trial_day"
     private static let trialCountKey = "rewarded_plus_trial_count"
+    private static let trialEndedPromptKey = "rewarded_trial_end_prompt_shown_for"
     private static let paywallPromptShownKey = "plus_post_3_nights_prompt_shown"
 
     private let userDefaults: UserDefaults
@@ -210,6 +211,15 @@ final class PlusEntitlementService: ObservableObject {
         guard !isPlus, realSessionCount >= 3 else { return false }
         guard !userDefaults.bool(forKey: Self.paywallPromptShownKey) else { return false }
         userDefaults.set(true, forKey: Self.paywallPromptShownKey)
+        return true
+    }
+
+    /// リワード24時間お試しの終了後に1回だけ Paywall 案内を表示すべきか判定する
+    func shouldShowTrialEndedPrompt(now: Date = Date()) -> Bool {
+        guard !isPlus, let until = rewardedTrialUntil, until <= now else { return false }
+        let token = String(Int(until.timeIntervalSince1970))
+        guard userDefaults.string(forKey: Self.trialEndedPromptKey) != token else { return false }
+        userDefaults.set(token, forKey: Self.trialEndedPromptKey)
         return true
     }
 

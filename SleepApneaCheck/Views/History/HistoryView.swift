@@ -10,6 +10,7 @@ struct HistoryView: View {
     @EnvironmentObject private var adService: AdService
 
     @State private var selectedSegment = 0
+    @State private var hasAppliedInitialSegment = false
     @State private var selectedScreening: ScreeningResult?
     @State private var selectedSession: SleepAudioSession?
     @State private var showPlusPaywall = false
@@ -64,7 +65,16 @@ struct HistoryView: View {
                 }
             }
             .onAppear {
+                if !hasAppliedInitialSegment {
+                    hasAppliedInitialSegment = true
+                    if !realSessionsForChart.isEmpty {
+                        selectedSegment = 1
+                    }
+                }
                 refreshPDFReport()
+                if !recorderService.isRecording, plusService.shouldShowTrialEndedPrompt() {
+                    showPlusPaywall = true
+                }
             }
             .onChange(of: appState.screenings) { _, _ in
                 refreshPDFReport()
@@ -219,9 +229,18 @@ struct HistoryView: View {
                     let displayedStats = plusService.isFeatureUnlocked ? tagStats : Array(tagStats.prefix(1))
                     Section(String(localized: "history.analytics.remedies_title")) {
                         if plusService.isTrialActive && !plusService.isPlus {
-                            Label(String(localized: "plus.trial.active_badge"), systemImage: "clock.fill")
+                            if let until = plusService.rewardedTrialUntil {
+                                Label(
+                                    String(localized: "plus.trial.until \(until.formatted(date: .omitted, time: .shortened))"),
+                                    systemImage: "clock.fill"
+                                )
                                 .font(.caption)
                                 .foregroundStyle(.orange)
+                            } else {
+                                Label(String(localized: "plus.trial.active_badge"), systemImage: "clock.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.orange)
+                            }
                         }
                         ForEach(displayedStats) { stat in
                             HStack {
@@ -231,12 +250,18 @@ struct HistoryView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(stat.tag.localizedTitle)
                                         .font(.subheadline.bold())
-                                    Text(String(localized: "history.analytics.avg_score \(Int(stat.averageScoreWithTag.rounded())) \(stat.sessionCount)"))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                    if stat.hasSufficientDataForComparison {
+                                        Text(String(localized: "history.analytics.avg_score \(Int(stat.averageScoreWithTag.rounded())) \(stat.sessionCount)"))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    } else {
+                                        Text(String(localized: "history.analytics.need_more \(stat.additionalNightsNeeded)"))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 Spacer()
-                                if let delta = stat.scoreDelta {
+                                if stat.hasSufficientDataForComparison, let delta = stat.scoreDelta {
                                     let rounded = Int(delta.rounded())
                                     let sign = rounded > 0 ? "+" : ""
                                     Text("\(sign)\(rounded)")

@@ -13,6 +13,7 @@ struct PlusPaywallView: View {
     @State private var selectedProductID: String = PlusProducts.yearly
     @State private var showTerms = false
     @State private var showManageSubscriptions = false
+    @State private var showRedeemCode = false
 
     private static let privacyPolicyURL = URL(string: "https://naritamasayuki.github.io/SleepApneaCheck/privacy-policy.html")!
     private static let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
@@ -114,18 +115,25 @@ struct PlusPaywallView: View {
                             }
                         }
 
-                        // 購入復元ボタン
-                        Button(String(localized: "plus.restore")) {
-                            Task {
-                                await plusService.restorePurchases()
-                                if plusService.isPlus {
-                                    dismiss()
+                        // 購入復元・オファーコードボタン
+                        VStack(spacing: 8) {
+                            Button(String(localized: "plus.restore")) {
+                                Task {
+                                    await plusService.restorePurchases()
+                                    if plusService.isPlus {
+                                        dismiss()
+                                    }
                                 }
                             }
+                            .font(.footnote)
+                            .disabled(plusService.isPurchasing)
+
+                            Button(String(localized: "plus.redeem_code")) {
+                                showRedeemCode = true
+                            }
+                            .font(.footnote)
                         }
-                        .font(.footnote)
                         .frame(maxWidth: .infinity)
-                        .disabled(plusService.isPurchasing)
                     }
 
                     // 無料機能維持・非医療の注記 & 規約リンク（Apple 3.1.2 / 1.4.1 対応）
@@ -182,6 +190,9 @@ struct PlusPaywallView: View {
                 LegalDocumentView(documentType: .termsOfUse)
             }
             .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
+            .offerCodeRedemption(isPresented: $showRedeemCode) { _ in
+                Task { await plusService.refreshEntitlements() }
+            }
             .alert(
                 String(localized: "common.error"),
                 isPresented: Binding(

@@ -209,5 +209,27 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertFalse(service.shouldShowPostThirdNightPrompt(realSessionCount: 2))
         XCTAssertTrue(service.shouldShowPostThirdNightPrompt(realSessionCount: 3))
         XCTAssertFalse(service.shouldShowPostThirdNightPrompt(realSessionCount: 4))
+
+        // お試し期限終了後の案内は1回だけ true
+        let after25Hours = now.addingTimeInterval(25 * 3600)
+        XCTAssertTrue(service.shouldShowTrialEndedPrompt(now: after25Hours))
+        XCTAssertFalse(service.shouldShowTrialEndedPrompt(now: after25Hours))
+    }
+
+    func testRemedyComparisonMinimumNightsGuard() {
+        let withTag = (0..<2).map { _ in
+            SleepAudioSession(durationSeconds: 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 100, apneaPauseCount: 1, longestPauseSeconds: 10, tags: [.sidePillow])
+        }
+        let withoutTag = (0..<3).map { _ in
+            SleepAudioSession(durationSeconds: 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 300, apneaPauseCount: 3, longestPauseSeconds: 12)
+        }
+        let insufficient = RemedyAnalyticsService.analyze(sessions: withTag + withoutTag)
+        XCTAssertEqual(insufficient.first?.hasSufficientDataForComparison, false)
+        XCTAssertEqual(insufficient.first?.additionalNightsNeeded, 1)
+
+        let extraWithTag = SleepAudioSession(durationSeconds: 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 100, apneaPauseCount: 1, longestPauseSeconds: 10, tags: [.sidePillow])
+        let sufficient = RemedyAnalyticsService.analyze(sessions: withTag + [extraWithTag] + withoutTag)
+        XCTAssertEqual(sufficient.first?.hasSufficientDataForComparison, true)
+        XCTAssertEqual(sufficient.first?.additionalNightsNeeded, 0)
     }
 }
