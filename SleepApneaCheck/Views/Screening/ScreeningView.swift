@@ -95,7 +95,7 @@ struct ScreeningView: View {
     private var detailedForm: some View {
         Form {
                 Section {
-                    DisclaimerBanner()
+                    CompactDisclaimer()
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }

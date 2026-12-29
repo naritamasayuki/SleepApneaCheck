@@ -23,6 +23,7 @@ struct SessionDetailView: View {
     @State private var hasCountedReviewTrigger = false
     @State private var showAdditiveOverlay = false
     @State private var pdfReportURL: URL?
+    @State private var explainedMetric: MetricExplanation?
     @FocusState private var isNoteFocused: Bool
 
     private var audioURL: URL? {
@@ -94,20 +95,24 @@ struct SessionDetailView: View {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                             metricBox(
                                 title: String(localized: "session.metric.events_per_hour"),
-                                value: session.isShortRecording ? "—" : String(format: "%.1f", session.estimatedEventsPerHour)
+                                value: session.isShortRecording ? "—" : String(format: "%.1f", session.estimatedEventsPerHour),
+                                metric: .eventsPerHour
                             )
                             metricBox(
                                 title: String(localized: "session.metric.apnea_pauses"),
-                                value: "\(session.apneaPauseCount)"
+                                value: "\(session.apneaPauseCount)",
+                                metric: .apneaPauses
                             )
                             metricBox(
                                 title: String(localized: "session.metric.snoring_ratio"),
-                                value: String(format: "%.0f%%", session.snoringPercentage)
+                                value: String(format: "%.0f%%", session.snoringPercentage),
+                                metric: .snoringRatio
                             )
                             metricBox(
                                 title: String(localized: "session.metric.longest_pause"),
                                 value: Duration.seconds(Int(session.longestPauseSeconds))
-                                    .formatted(.units(allowed: [.seconds], width: .narrow))
+                                    .formatted(.units(allowed: [.seconds], width: .narrow)),
+                                metric: .longestPause
                             )
                         }
                         if session.isShortRecording {
@@ -449,6 +454,57 @@ struct SessionDetailView: View {
             } message: {
                 Text(playbackError ?? "")
             }
+            .sheet(item: $explainedMetric) { metric in
+                NavigationStack {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(metric.title)
+                            .font(.title3.bold())
+                        Text(metric.description)
+                            .font(.body)
+                        Text(String(localized: "metric.explain.disclaimer"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                    .padding()
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(String(localized: "common.close")) {
+                                explainedMetric = nil
+                            }
+                        }
+                    }
+                }
+                .presentationDetents([.medium])
+            }
+        }
+    }
+
+    private enum MetricExplanation: String, Identifiable {
+        case eventsPerHour
+        case apneaPauses
+        case snoringRatio
+        case longestPause
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .eventsPerHour: return String(localized: "session.metric.events_per_hour")
+            case .apneaPauses: return String(localized: "session.metric.apnea_pauses")
+            case .snoringRatio: return String(localized: "session.metric.snoring_ratio")
+            case .longestPause: return String(localized: "session.metric.longest_pause")
+            }
+        }
+
+        var description: String {
+            switch self {
+            case .eventsPerHour: return String(localized: "metric.explain.events_per_hour")
+            case .apneaPauses: return String(localized: "metric.explain.apnea_pauses")
+            case .snoringRatio: return String(localized: "metric.explain.snoring_ratio")
+            case .longestPause: return String(localized: "metric.explain.longest_pause")
+            }
         }
     }
 
@@ -491,20 +547,32 @@ struct SessionDetailView: View {
         .disabled(!hasAudioFile || recorderService.isRecording)
     }
 
-    private func metricBox(title: String, value: String) -> some View {
-        VStack(spacing: 4) {
-            Text(value)
-                .font(.title3.bold())
-                .monospacedDigit()
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+    private func metricBox(title: String, value: String, metric: MetricExplanation) -> some View {
+        Button {
+            explainedMetric = metric
+        } label: {
+            VStack(spacing: 4) {
+                Text(value)
+                    .font(.title3.bold())
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
+                HStack(spacing: 3) {
+                    Text(title)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Image(systemName: "questionmark.circle")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity)
+            .background(Color(.tertiarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
-        .padding(10)
-        .frame(maxWidth: .infinity)
-        .background(Color(.tertiarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .buttonStyle(.plain)
+        .accessibilityHint(String(localized: "metric.tap_for_explanation"))
     }
 
     private func saveJournalIfNeeded() {

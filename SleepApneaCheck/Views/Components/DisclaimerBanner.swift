@@ -20,6 +20,28 @@ struct DisclaimerBanner: View {
     }
 }
 
+/// 入力画面用の1行折りたたみ免責表示（操作ボタンを上に引き上げるため）
+struct CompactDisclaimer: View {
+    @State private var isExpanded = false
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $isExpanded) {
+            Text(String(localized: "disclaimer.banner"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+        } label: {
+            Label(String(localized: "disclaimer.short"), systemImage: "info.circle")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Color.blue.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+}
+
 extension ApneaRiskLevel {
     /// リスクレベルに応じた表示色
     var themeColor: Color {

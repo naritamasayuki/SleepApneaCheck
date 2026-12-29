@@ -3169,59 +3169,57 @@
       }
     },
     "monitor.button.start": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start Sleep Recording"
+            "value": "Good Night (Start Recording)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "睡眠録音を開始"
+            "value": "おやすみ（録音スタート）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开始睡眠录音"
+            "value": "晚安（开始录音）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "開始睡眠錄音"
+            "value": "晚安（開始錄音）"
           }
         }
       }
     },
     "monitor.button.stop": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop & Analyze"
+            "value": "Good Morning (Stop & Analyze)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止して解析"
+            "value": "おはよう（止めて結果を見る）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止并分析"
+            "value": "早安（停止并查看结果）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止並分析"
+            "value": "早安（停止並查看結果）"
           }
         }
       }
@@ -3343,54 +3341,53 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start Delay (Fall Asleep Timer)"
+            "value": "Wait before analyzing"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "録音開始ディレイ（入眠待ちタイマー）"
+            "value": "眠るまで待ってから録音"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "延迟开始录音（入睡倒计时）"
+            "value": "入睡等待后再分析"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "延遲開始錄音（入睡倒數計時）"
+            "value": "入睡等待後再分析"
           }
         }
       }
     },
     "monitor.demo.button": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run Sample Audio Simulation"
+            "value": "Preview Sample Morning Report"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サンプル睡眠音声で解析テスト"
+            "value": "サンプルの朝レポートを見てみる"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "运行模拟睡眠音频测试"
+            "value": "预览示例晨间报告"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "執行模擬睡眠音訊測試"
+            "value": "預覽範例晨間報告"
           }
         }
       }
@@ -9568,6 +9565,202 @@
           "stringUnit": {
             "state": "translated",
             "value": "兌換優惠碼"
+          }
+        }
+      }
+    },
+    "disclaimer.short": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a medical device (self-check aid)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "医療機器ではありません（セルフチェック用）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非医疗器械（自我检查辅助）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非醫療器材（自我檢查輔助）"
+          }
+        }
+      }
+    },
+    "metric.tap_for_explanation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to view what this metric means"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップして指標の意味を見る"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击查看该指标说明"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊查看此指標說明"
+          }
+        }
+      }
+    },
+    "metric.explain.disclaimer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* Calculated from smartphone microphone audio as a reference estimate. It does not replace medical diagnosis or polysomnography (PSG). Consult a physician if symptoms persist."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ スマートフォンのマイク音声から算出した参考値であり、医療診断や終夜睡眠ポリグラフ検査（PSG）の代わりにはなりません。気になる症状が続く場合は医療機関にご相談ください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 根据手机麦克风音频估算的参考值，不能替代医学诊断或多导睡眠图（PSG）。如症状持续请咨询医生。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 根據手機麥克風音訊估算的參考值，無法取代醫學診斷或多導睡眠圖（PSG）。若症狀持續請諮詢醫師。"
+          }
+        }
+      }
+    },
+    "metric.explain.events_per_hour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated number of candidate pause events per hour (silence lasting 10+ seconds immediately after snoring, followed by resumed sound)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析対象1時間あたりの「無呼吸候補（いびきの直後に10秒以上静かになり再び音が鳴った区間）」の平均回数です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每小时估算的疑似呼吸暂停次数（打鼾后持续10秒以上安静并再次出现声音的区间）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每小時估算的疑似呼吸暫停次數（打鼾後持續10秒以上安靜並再次出現聲音的區間）。"
+          }
+        }
+      }
+    },
+    "metric.explain.apnea_pauses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total count of 10–120 second quiet gaps immediately after snoring during this recording. Quiet breathing or room acoustics can cause false positives."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回の録音中に検出された「いびきの直後に10〜120秒の静寂が続いた区間」の合計回数です。寝息や周囲環境によっては誤検出もあります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次录音中检测到的打鼾后持续10至120秒安静区间的总次数。轻呼吸或环境因素可能产生误判。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次錄音中偵測到的打鼾後持續10至120秒安靜區間的總次數。輕微呼吸或環境因素可能造成誤判。"
+          }
+        }
+      }
+    },
+    "metric.explain.snoring_ratio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentage of analyzed recording time where snoring-level sound was detected."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析対象の録音時間のうち、いびき相当の大きな音量が続いた時間の割合です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在已分析的录音时长中，检测到打鼾音量级别所占的比例。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在已分析的錄音時長中，偵測到打鼾音量等級所佔的比例。"
+          }
+        }
+      }
+    },
+    "metric.explain.longest_pause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration of the longest detected candidate quiet gap following snoring."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出された無呼吸候補区間のうち、最も長かった静寂区間の長さです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所检测到的打鼾后安静区间中持续时间最长的一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所偵測到的打鼾後安靜區間中持續時間最長的一次。"
           }
         }
       }

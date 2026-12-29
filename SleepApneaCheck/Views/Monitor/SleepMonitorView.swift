@@ -39,7 +39,7 @@ struct SleepMonitorView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    DisclaimerBanner()
+                    CompactDisclaimer()
 
                     if let firstOrphan = orphanedAudioURLs.first, !recorderService.isRecording, !isAnalyzing {
                         VStack(alignment: .leading, spacing: 10) {

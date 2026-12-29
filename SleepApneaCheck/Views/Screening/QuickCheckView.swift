@@ -21,7 +21,7 @@ struct QuickCheckView: View {
         ScrollViewReader { proxy in
             Form {
                 Section {
-                    DisclaimerBanner()
+                    CompactDisclaimer()
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
