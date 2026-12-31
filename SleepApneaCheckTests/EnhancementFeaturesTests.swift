@@ -126,6 +126,67 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertTrue(ReviewPromptService.markFirstView(of: id2, defaults: defaults))
     }
 
+    func testReviewPromptDeferMilestoneDoesNotConsumeCooldown() {
+        let suiteName = "ReviewDeferTests_\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        XCTAssertFalse(ReviewPromptService.isMilestoneReached(defaults: defaults, now: base))
+        XCTAssertFalse(ReviewPromptService.isMilestoneReached(defaults: defaults, now: base))
+        // 3回目で節目に到達するが、見送り（★1〜2）時はカウントを戻し、次回に再到達する
+        XCTAssertTrue(ReviewPromptService.isMilestoneReached(defaults: defaults, now: base))
+        ReviewPromptService.deferMilestone(defaults: defaults)
+        XCTAssertTrue(ReviewPromptService.isMilestoneReached(defaults: defaults, now: base))
+        ReviewPromptService.markPrompted(defaults: defaults, now: base)
+        // 表示記録後は再表示しない
+        XCTAssertFalse(ReviewPromptService.isMilestoneReached(defaults: defaults, now: base))
+    }
+
+    func testPurgeOldAudioRemovesOnlyExpiredFiles() throws {
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("PurgeTest_\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let repo = HistoryRepository(baseDirectoryURL: tempDir)
+        let audioDir = try repo.ensureAudioDirectoryURL()
+        let oldURL = audioDir.appendingPathComponent("old.m4a")
+        let recentURL = audioDir.appendingPathComponent("recent.m4a")
+        try Data("old".utf8).write(to: oldURL)
+        try Data("new".utf8).write(to: recentURL)
+
+        let now = Date()
+        let oldSession = SleepAudioSession(
+            recordedAt: now.addingTimeInterval(-40 * 24 * 3600),
+            durationSeconds: 3600,
+            audioFileName: "old.m4a",
+            events: [],
+            normalizedLevels: [],
+            snoringDurationSeconds: 0,
+            apneaPauseCount: 0,
+            longestPauseSeconds: 0
+        )
+        let recentSession = SleepAudioSession(
+            recordedAt: now.addingTimeInterval(-5 * 24 * 3600),
+            durationSeconds: 3600,
+            audioFileName: "recent.m4a",
+            events: [],
+            normalizedLevels: [],
+            snoringDurationSeconds: 0,
+            apneaPauseCount: 0,
+            longestPauseSeconds: 0
+        )
+
+        let removed = repo.purgeOldAudio(sessions: [oldSession, recentSession], keepDays: 30, now: now)
+        XCTAssertEqual(removed, 1)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: oldURL.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: recentURL.path))
+
+        // keepDays == 0 (無期限) は削除しない
+        XCTAssertEqual(repo.purgeOldAudio(sessions: [recentSession], keepDays: 0, now: now), 0)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: recentURL.path))
+    }
+
     func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {
         let recordingStartEpoch = 1_700_000_000.0
         let delaySeconds = 1800.0

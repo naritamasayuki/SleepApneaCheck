@@ -2,30 +2,29 @@
   "sourceLanguage": "en",
   "strings": {
     "audio.event.apnea_pause": {
-      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Breathing Pause Candidate"
+            "value": "Breathing-sound pause"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "無呼吸候補区間"
+            "value": "呼吸音が途切れた区間"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "疑似呼吸暂停区间"
+            "value": "呼吸音中断区间"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "疑似呼吸中止區間"
+            "value": "呼吸音中斷區間"
           }
         }
       }
@@ -9126,25 +9125,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terms of Use (EULA)"
+            "value": "License Agreement (Apple EULA)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "利用規約（EULA）"
+            "value": "使用許諾契約（Apple 標準 EULA）"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用条款（EULA）"
+            "value": "许可协议（Apple 标准 EULA）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用條款（EULA）"
+            "value": "授權合約（Apple 標準 EULA）"
           }
         }
       }
@@ -9761,6 +9760,202 @@
           "stringUnit": {
             "state": "translated",
             "value": "所偵測到的打鼾後安靜區間中持續時間最長的一次。"
+          }
+        }
+      }
+    },
+    "session.delta.same": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as prev"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回と同じ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与上次相同"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與上次相同"
+          }
+        }
+      }
+    },
+    "monitor.privacy.on_device": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio never leaves this iPhone (analyzed on-device only)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声はこの iPhone の外に出ません（端末内のみで解析）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音频不会离开本 iPhone（仅在设备端分析）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音訊不會離開本 iPhone（僅在裝置端分析）"
+          }
+        }
+      }
+    },
+    "settings.retention.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep audio recordings for"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音音声の保存期間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录音文件保留期限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錄音檔案保留期限"
+          }
+        }
+      }
+    },
+    "settings.retention.7days": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7日間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        }
+      }
+    },
+    "settings.retention.30days": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30日間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 天"
+          }
+        }
+      }
+    },
+    "settings.retention.unlimited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forever"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無期限"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "永久保留"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "永久保留"
+          }
+        }
+      }
+    },
+    "settings.retention.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only expired audio files are removed automatically; analysis scores and charts remain."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "期間を過ぎた録音音声ファイルのみ自動削除します（解析結果の履歴やグラフは残ります）。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅自动删除过期的录音文件，分析结果与图表将保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅自動刪除過期的錄音檔案，分析結果與圖表將保留。"
           }
         }
       }

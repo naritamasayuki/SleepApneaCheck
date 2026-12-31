@@ -12,6 +12,7 @@ struct SessionDetailView: View {
     @EnvironmentObject private var healthKitService: HealthKitService
     let session: SleepAudioSession
     @ObservedObject var recorderService: AudioRecorderService
+    var onClose: ((_ didRequestReview: Bool) -> Void)? = nil
 
     @State private var playbackError: String?
     @State private var editableTags: [SleepCareTag] = []
@@ -73,20 +74,25 @@ struct SessionDetailView: View {
                                 Text(session.recordedAt.formatted(date: .abbreviated, time: .shortened))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
-                                if !session.isSimulated,
+                                if !session.isSimulated, !session.isShortRecording,
                                    let prev = appState.audioSessions
-                                       .filter({ !$0.isSimulated && $0.recordedAt < session.recordedAt })
-                                       .sorted(by: { $0.recordedAt > $1.recordedAt })
-                                       .first {
+                                       .filter({ !$0.isSimulated && !$0.isShortRecording && $0.recordedAt < session.recordedAt })
+                                       .max(by: { $0.recordedAt < $1.recordedAt }) {
                                     let diff = session.snoreScore - prev.snoreScore
-                                    Label(
-                                        diff <= 0
-                                            ? String(localized: "session.delta.better \(abs(diff))")
-                                            : String(localized: "session.delta.worse \(diff)"),
-                                        systemImage: diff <= 0 ? "arrow.down.right" : "arrow.up.right"
-                                    )
-                                    .font(.caption.bold())
-                                    .foregroundStyle(diff <= 0 ? .green : .orange)
+                                    if diff == 0 {
+                                        Label(String(localized: "session.delta.same"), systemImage: "equal")
+                                            .font(.caption.bold())
+                                            .foregroundStyle(.secondary)
+                                    } else {
+                                        Label(
+                                            diff < 0
+                                                ? String(localized: "session.delta.better \(abs(diff))")
+                                                : String(localized: "session.delta.worse \(diff)"),
+                                            systemImage: diff < 0 ? "arrow.down.right" : "arrow.up.right"
+                                        )
+                                        .font(.caption.bold())
+                                        .foregroundStyle(diff < 0 ? .green : .orange)
+                                    }
                                 }
                             }
                             Spacer()
@@ -395,7 +401,7 @@ struct SessionDetailView: View {
                    !hasCountedReviewTrigger,
                    ReviewPromptService.markFirstView(of: session.id) {
                     hasCountedReviewTrigger = true
-                    if ReviewPromptService.recordActionAndShouldPrompt() {
+                    if ReviewPromptService.isMilestoneReached() {
                         shouldAskReviewOnDismiss = true
                     }
                 }
@@ -423,11 +429,16 @@ struct SessionDetailView: View {
             }
             .onDisappear {
                 saveJournalIfNeeded()
-                // 熟睡感★1〜2の朝はレビュー依頼を出さない（高リスク・デモは元々除外）。
-                // 全画面広告と3夜目 Plus 案内は親ビュー（HistoryView / SleepMonitorView）の onDismiss で排他制御する。
-                if shouldAskReviewOnDismiss, (morningRating ?? 3) >= 3 {
+                // 熟睡感★1〜2の朝はレビュー依頼を出さず、節目と30日待ち期間も消費しない。
+                // 全画面広告と3夜目 Plus 案内は親ビューの onDismiss で排他制御する。
+                let didAsk = shouldAskReviewOnDismiss && (morningRating ?? 3) >= 3
+                if didAsk {
+                    ReviewPromptService.markPrompted()
                     requestReview()
+                } else if shouldAskReviewOnDismiss {
+                    ReviewPromptService.deferMilestone()
                 }
+                onClose?(didAsk)
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -585,7 +596,7 @@ struct SessionDetailView: View {
         // 前向きな瞬間（朝の熟睡感★4以上・高リスク以外）にシート閉じ後のレビュー依頼を予約する
         if !shouldAskReviewOnDismiss, !hasCountedReviewTrigger, (morningRating ?? 0) >= 4, session.audioRiskCategory != .high {
             hasCountedReviewTrigger = true
-            shouldAskReviewOnDismiss = ReviewPromptService.recordActionAndShouldPrompt()
+            shouldAskReviewOnDismiss = ReviewPromptService.isMilestoneReached()
         }
     }
 

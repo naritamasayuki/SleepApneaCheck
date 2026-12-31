@@ -70,6 +70,24 @@ final class HistoryRepository: Sendable {
         audioDirectoryURL.appendingPathComponent(fileName)
     }
 
+    /// 指定した保存日数を過ぎた音声ファイルのみを削除する（解析結果の数値は残す）。keepDays <= 0 は無期限。
+    func purgeOldAudio(sessions: [SleepAudioSession], keepDays: Int, now: Date = Date()) -> Int {
+        guard keepDays > 0,
+              let cutoff = Calendar.current.date(byAdding: .day, value: -keepDays, to: now) else {
+            return 0
+        }
+        var removedCount = 0
+        for session in sessions where session.recordedAt < cutoff {
+            guard let fileName = session.audioFileName else { continue }
+            let url = audioDirectoryURL.appendingPathComponent(fileName)
+            if FileManager.default.fileExists(atPath: url.path) {
+                try? FileManager.default.removeItem(at: url)
+                removedCount += 1
+            }
+        }
+        return removedCount
+    }
+
     /// 履歴データを読み込む（ファイルが存在しない場合は空データを返し、全体破損時はバックアップへ退避する）
     func load() throws -> HistoryStoreData {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {

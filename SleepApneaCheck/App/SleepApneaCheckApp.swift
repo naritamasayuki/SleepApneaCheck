@@ -12,17 +12,35 @@ final class AppState: ObservableObject {
             UserDefaults.standard.set(sensitivity.rawValue, forKey: Self.sensitivityKey)
         }
     }
+    @Published var audioRetentionDays: Int {
+        didSet {
+            UserDefaults.standard.set(audioRetentionDays, forKey: Self.retentionDaysKey)
+            purgeExpiredAudio()
+        }
+    }
     @Published var alertErrorMessage: String?
 
     let repository: HistoryRepository
     private static let sensitivityKey = "audio_analysis_sensitivity"
+    private static let retentionDaysKey = "audio_retention_days"
     private let logger = Logger(subsystem: "com.sleepapneacheck.app", category: "AppState")
 
     init(repository: HistoryRepository = HistoryRepository()) {
         self.repository = repository
         let savedSensitivity = UserDefaults.standard.string(forKey: Self.sensitivityKey)
         self.sensitivity = savedSensitivity.flatMap(AudioSensitivity.init(rawValue:)) ?? .standard
+        let storedRetention = UserDefaults.standard.object(forKey: Self.retentionDaysKey) as? Int
+        self.audioRetentionDays = storedRetention ?? 30
         loadHistory()
+        purgeExpiredAudio()
+    }
+
+    /// 保存期間を超過した古い録音ファイルのみを整理する（解析結果の履歴は保持）
+    func purgeExpiredAudio() {
+        let removed = repository.purgeOldAudio(sessions: audioSessions, keepDays: audioRetentionDays)
+        if removed > 0 {
+            logger.info("保存期間超過の録音ファイルを削除しました: \(removed)件")
+        }
     }
 
     /// 履歴を読み込む

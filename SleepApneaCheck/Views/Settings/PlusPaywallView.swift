@@ -61,7 +61,8 @@ struct PlusPaywallView: View {
                                     .foregroundStyle(.orange)
                             }
 
-                            if plusService.willAutoRenew {
+                            let hasSubscription = plusService.activeProductIDs.contains(where: { $0 != PlusProducts.lifetime })
+                            if hasSubscription {
                                 Button {
                                     showManageSubscriptions = true
                                 } label: {
@@ -82,9 +83,11 @@ struct PlusPaywallView: View {
                                     }
                                     .buttonStyle(.borderedProminent)
                                     .disabled(plusService.isPurchasing)
-                                    Text(String(localized: "plus.upgrade_lifetime.note"))
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
+                                    if plusService.willAutoRenew {
+                                        Text(String(localized: "plus.upgrade_lifetime.note"))
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                             }
                         }

@@ -54,17 +54,22 @@ struct SettingsView: View {
                     Text(String(localized: "settings.section.plus"))
                 }
 
-                // 音声解析感度
+                // 音声解析感度・録音保存期間
                 Section {
                     Picker(String(localized: "settings.sensitivity.title"), selection: $appState.sensitivity) {
                         ForEach(AudioSensitivity.allCases) { level in
                             Text(level.localizedTitle).tag(level)
                         }
                     }
+                    Picker(String(localized: "settings.retention.title"), selection: $appState.audioRetentionDays) {
+                        Text(String(localized: "settings.retention.7days")).tag(7)
+                        Text(String(localized: "settings.retention.30days")).tag(30)
+                        Text(String(localized: "settings.retention.unlimited")).tag(0)
+                    }
                 } header: {
                     Text(String(localized: "settings.section.audio"))
                 } footer: {
-                    Text(String(localized: "settings.sensitivity.footer"))
+                    Text(String(localized: "settings.sensitivity.footer") + "\n" + String(localized: "settings.retention.footer"))
                 }
 
                 // 就寝前リマインダー通知

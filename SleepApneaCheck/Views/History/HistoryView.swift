@@ -16,6 +16,7 @@ struct HistoryView: View {
     @State private var showPlusPaywall = false
     @State private var lastDismissedSessionWasHighRisk = false
     @State private var lastDismissedSessionWasSimulated = false
+    @State private var childRequestedReview = false
     @State private var pdfReportURL: URL?
     @State private var pdfGeneration = 0
 
@@ -89,30 +90,36 @@ struct HistoryView: View {
                 ScreeningResultView(result: result)
             }
             .sheet(item: $selectedSession, onDismiss: {
+                let didRequestReview = childRequestedReview
+                childRequestedReview = false
+                guard !didRequestReview else { return }
+
                 if !lastDismissedSessionWasHighRisk,
                    !lastDismissedSessionWasSimulated,
                    plusService.shouldShowPostThirdNightPrompt(realSessionCount: realSessionsForChart.count) {
                     showPlusPaywall = true
                 } else if !lastDismissedSessionWasSimulated {
-                    let unlocked = plusService.isFeatureUnlocked
-                    let recording = recorderService.isRecording
                     let highRisk = lastDismissedSessionWasHighRisk
                     let adSvc = adService
+                    let plus = plusService
+                    let recorder = recorderService
                     Task { @MainActor in
                         try? await Task.sleep(nanoseconds: 400_000_000)
                         adSvc.presentMorningInterstitialIfEligible(
-                            isFeatureUnlocked: unlocked,
-                            isRecording: recording,
+                            isFeatureUnlocked: plus.isFeatureUnlocked,
+                            isRecording: recorder.isRecording || recorder.isTestingMic,
                             isHighRisk: highRisk
                         )
                     }
                 }
             }) { session in
-                SessionDetailView(session: session, recorderService: recorderService)
-                    .onAppear {
-                        lastDismissedSessionWasHighRisk = (session.audioRiskCategory == .high)
-                        lastDismissedSessionWasSimulated = session.isSimulated
-                    }
+                SessionDetailView(session: session, recorderService: recorderService) { didAsk in
+                    childRequestedReview = didAsk
+                }
+                .onAppear {
+                    lastDismissedSessionWasHighRisk = (session.audioRiskCategory == .high)
+                    lastDismissedSessionWasSimulated = session.isSimulated
+                }
             }
             .sheet(isPresented: $showPlusPaywall) {
                 PlusPaywallView()
