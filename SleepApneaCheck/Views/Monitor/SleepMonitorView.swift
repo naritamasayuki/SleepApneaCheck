@@ -42,6 +42,37 @@ struct SleepMonitorView: View {
                 VStack(spacing: 20) {
                     CompactDisclaimer()
 
+                    if !recorderService.isRecording && !isAnalyzing {
+                        let progress = ScreeningProgram.progress(appState.audioSessions)
+                        let remaining = ScreeningProgram.remainingNights(appState.audioSessions)
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Label(
+                                    String(localized: "program.card.title \(progress) \(ScreeningProgram.targetNights)"),
+                                    systemImage: progress >= ScreeningProgram.targetNights ? "checkmark.seal.fill" : "calendar.badge.clock"
+                                )
+                                .font(.subheadline.bold())
+                                .foregroundStyle(progress >= ScreeningProgram.targetNights ? .green : .blue)
+                                Spacer()
+                                Text("\(progress)/\(ScreeningProgram.targetNights)")
+                                    .font(.caption.bold().monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
+                            ProgressView(value: Double(progress), total: Double(ScreeningProgram.targetNights))
+                                .tint(progress >= ScreeningProgram.targetNights ? .green : .blue)
+                            Text(
+                                progress >= ScreeningProgram.targetNights
+                                    ? String(localized: "program.card.complete")
+                                    : String(localized: "program.card.remaining \(remaining)")
+                            )
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        }
+                        .padding(12)
+                        .background(Color(.secondarySystemGroupedBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+
                     if let firstOrphan = orphanedAudioURLs.first, !recorderService.isRecording, !isAnalyzing {
                         VStack(alignment: .leading, spacing: 10) {
                             Label(String(localized: "monitor.orphan.title"), systemImage: "waveform.badge.exclamationmark")
@@ -471,7 +502,10 @@ struct SleepMonitorView: View {
                         recordingGaps: recorderService.recordingGaps
                     )
                     if saved {
-                        await notificationService.postAnalysisReady()
+                        let latest = appState.audioSessions.first(where: { !$0.isSimulated })
+                        let progress = ScreeningProgram.progress(appState.audioSessions)
+                        let snoringMinutes = latest.map { Int($0.snoringDurationSeconds / 60) }
+                        await notificationService.postAnalysisReady(progress: progress, snoringMinutes: snoringMinutes)
                     }
                     if bgTaskID != .invalid {
                         UIApplication.shared.endBackgroundTask(bgTaskID)

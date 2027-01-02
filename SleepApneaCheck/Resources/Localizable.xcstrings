@@ -10071,6 +10071,230 @@
           }
         }
       }
+    },
+    "tag.cpap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAP used"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAP 使用"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 CPAP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 CPAP"
+          }
+        }
+      }
+    },
+    "program.card.title %lld %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-Night Check-in Log (%1$lld/%2$lld nights)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受診準備 7晩プログラム（%1$lld/%2$lld晩）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就诊准备 7晚记录（%1$lld/%2$lld晚）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就診準備 7晚紀錄（%1$lld/%2$lld晚）"
+          }
+        }
+      }
+    },
+    "program.card.remaining %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld more night(s) of 2+ hour recording to build a helpful log for your doctor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2時間以上の録音があと %lld 晩そろうと、医師に共有しやすい記録がまとまります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再记录 %lld 晚（2小时以上）即可整理出便于就诊分享的记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再紀錄 %lld 晚（2小時以上）即可整理出便於就診分享的紀錄。"
+          }
+        }
+      }
+    },
+    "program.card.complete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 nights logged! You can export a doctor-ready PDF from the History tab."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7晩分の記録がそろいました。履歴タブから医師向け PDF を出力できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已集齐7晚记录，可在历史记录页导出供医生参考的 PDF。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已集齊7晚紀錄，可在歷史紀錄頁匯出供醫師參考的 PDF。"
+          }
+        }
+      }
+    },
+    "program.morning.title %lld %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep log ready (%1$lld/%2$lld nights)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昨夜の記録完了（%1$lld/%2$lld晩目）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昨晚记录已完成（第 %1$lld/%2$lld 晚）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昨晚紀錄已完成（第 %1$lld/%2$lld 晚）"
+          }
+        }
+      }
+    },
+    "program.morning.body %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated snoring: %lld min. Tap to review last night's highlights."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いびき目安 %lld 分。タップして昨夜のハイライトを確認できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估算打鼾时长 %lld 分钟，点击查看昨晚亮点。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估算打鼾時長 %lld 分鐘，點擊查看昨晚亮點。"
+          }
+        }
+      }
+    },
+    "session.watch.breathing_elevated": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch breathing disturbances: Elevated"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸の乱れ: 高い（記録）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸紊乱：较高（记录）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸紊亂：較高（紀錄）"
+          }
+        }
+      }
+    },
+    "session.watch.breathing_normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch breathing disturbances: Not Elevated"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸の乱れ: 高くない（記録）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸紊乱：未偏高（记录）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 呼吸紊亂：未偏高（紀錄）"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

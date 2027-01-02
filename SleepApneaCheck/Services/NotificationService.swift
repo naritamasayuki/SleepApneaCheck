@@ -122,16 +122,21 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
         }
     }
 
-    /// 自動停止後の解析完了を知らせるローカル通知を送信する（判定結果・販促文言は含めない）
-    func postAnalysisReady() async {
+    /// 自動停止後の解析完了を知らせるローカル通知を送信する（診断・販促文言は含めない）
+    func postAnalysisReady(progress: Int? = nil, snoringMinutes: Int? = nil) async {
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else {
             return
         }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "notification.analysis_ready.title")
-        content.body = String(localized: "notification.analysis_ready.body")
+        if let progress, let snoringMinutes {
+            content.title = String(localized: "program.morning.title \(progress) \(ScreeningProgram.targetNights)")
+            content.body = String(localized: "program.morning.body \(snoringMinutes)")
+        } else {
+            content.title = String(localized: "notification.analysis_ready.title")
+            content.body = String(localized: "notification.analysis_ready.body")
+        }
         content.sound = nil
         content.categoryIdentifier = Self.analysisReadyCategoryIdentifier
         let request = UNNotificationRequest(

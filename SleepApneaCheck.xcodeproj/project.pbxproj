@@ -11,6 +11,7 @@
 		3580C02C690965556BBE7195 /* ScreeningModels.swift */ = {isa = PBXBuildFile; fileRef = 26ADA1D62422D76677DF4FAD /* ScreeningModels.swift */; };
 		09CB1D5E82B259DC1AA4ABC3 /* QuickCheckModels.swift */ = {isa = PBXBuildFile; fileRef = 3A8025E7F2C2F770B2F4187D /* QuickCheckModels.swift */; };
 		08C733FD5250D1492B04B763 /* AudioAnalysisModels.swift */ = {isa = PBXBuildFile; fileRef = 82E1D2A9564C6D1922782B1B /* AudioAnalysisModels.swift */; };
+		C3D4E5F60718293A4B5C6D7E /* ScreeningProgram.swift */ = {isa = PBXBuildFile; fileRef = D4E5F60718293A4B5C6D7E8F /* ScreeningProgram.swift */; };
 		09BD6A085172BEFFED818A41 /* HistoryRecord.swift */ = {isa = PBXBuildFile; fileRef = 76DAA5C9C93232480DC2C628 /* HistoryRecord.swift */; };
 		DB663BF05B3603F2F8A3B67C /* ScreeningCalculator.swift */ = {isa = PBXBuildFile; fileRef = 08D8E338FB36F65051EAC8C8 /* ScreeningCalculator.swift */; };
 		3BDF8B59CFE0E0CB08DBF0D5 /* AudioAnalyzer.swift */ = {isa = PBXBuildFile; fileRef = BC2CFAB5EBD9257605A719AF /* AudioAnalyzer.swift */; };
@@ -78,6 +79,7 @@
 		26ADA1D62422D76677DF4FAD /* ScreeningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Models/ScreeningModels.swift; sourceTree = SOURCE_ROOT; };
 		3A8025E7F2C2F770B2F4187D /* QuickCheckModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Models/QuickCheckModels.swift; sourceTree = SOURCE_ROOT; };
 		82E1D2A9564C6D1922782B1B /* AudioAnalysisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Models/AudioAnalysisModels.swift; sourceTree = SOURCE_ROOT; };
+		D4E5F60718293A4B5C6D7E8F /* ScreeningProgram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Models/ScreeningProgram.swift; sourceTree = SOURCE_ROOT; };
 		76DAA5C9C93232480DC2C628 /* HistoryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Models/HistoryRecord.swift; sourceTree = SOURCE_ROOT; };
 		08D8E338FB36F65051EAC8C8 /* ScreeningCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Services/ScreeningCalculator.swift; sourceTree = SOURCE_ROOT; };
 		BC2CFAB5EBD9257605A719AF /* AudioAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepApneaCheck/Services/AudioAnalyzer.swift; sourceTree = SOURCE_ROOT; };
@@ -160,6 +162,7 @@
 				26ADA1D62422D76677DF4FAD /* ScreeningModels.swift */,
 				3A8025E7F2C2F770B2F4187D /* QuickCheckModels.swift */,
 				82E1D2A9564C6D1922782B1B /* AudioAnalysisModels.swift */,
+				D4E5F60718293A4B5C6D7E8F /* ScreeningProgram.swift */,
 				76DAA5C9C93232480DC2C628 /* HistoryRecord.swift */,
 				08D8E338FB36F65051EAC8C8 /* ScreeningCalculator.swift */,
 				BC2CFAB5EBD9257605A719AF /* AudioAnalyzer.swift */,
@@ -305,6 +308,7 @@
 				3580C02C690965556BBE7195 /* ScreeningModels.swift */,
 				09CB1D5E82B259DC1AA4ABC3 /* QuickCheckModels.swift */,
 				08C733FD5250D1492B04B763 /* AudioAnalysisModels.swift */,
+				C3D4E5F60718293A4B5C6D7E /* ScreeningProgram.swift */,
 				09BD6A085172BEFFED818A41 /* HistoryRecord.swift */,
 				DB663BF05B3603F2F8A3B67C /* ScreeningCalculator.swift */,
 				3BDF8B59CFE0E0CB08DBF0D5 /* AudioAnalyzer.swift */,

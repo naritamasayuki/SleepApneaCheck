@@ -40,6 +40,10 @@ final class HealthKitService: ObservableObject {
         if let spo2Type = HKObjectType.quantityType(forIdentifier: .oxygenSaturation) {
             readTypes.insert(spo2Type)
         }
+        if #available(iOS 18.0, *),
+           let breathingType = HKObjectType.quantityType(forIdentifier: .appleSleepingBreathingDisturbances) {
+            readTypes.insert(breathingType)
+        }
 
         do {
             try await healthStore.requestAuthorization(toShare: [], read: readTypes)
@@ -169,6 +173,36 @@ final class HealthKitService: ObservableObject {
                 continuation.resume(returning: lowest)
             }
             healthStore.execute(query)
+        }
+    }
+
+    /// 指定した録音時間帯（前後1時間の余裕を含む）の Apple Watch「呼吸の乱れ」分類を取得する（iOS 18+）
+    /// - Returns: `true` = 高い、`false` = 高くない、`nil` = 記録なしまたは未対応OS
+    func fetchBreathingDisturbanceStatus(from startDate: Date, to endDate: Date) async -> Bool? {
+        guard #available(iOS 18.0, *),
+              isAvailable,
+              isAuthorized,
+              let type = HKQuantityType.quantityType(forIdentifier: .appleSleepingBreathingDisturbances) else {
+            return nil
+        }
+
+        let windowStart = startDate.addingTimeInterval(-3600)
+        let windowEnd = endDate.addingTimeInterval(3600)
+        let predicate = HKQuery.predicateForSamples(withStart: windowStart, end: windowEnd, options: [])
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: type, predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.endDate)]
+        )
+        do {
+            let samples = try await descriptor.result(for: healthStore)
+            guard !samples.isEmpty else { return nil }
+            // Apple の分類をそのまま使用する（アプリ独自の医療しきい値は設けない）
+            return samples.contains { sample in
+                HKAppleSleepingBreathingDisturbancesClassification(classifying: sample.quantity) == .elevated
+            }
+        } catch {
+            logger.warning("HealthKit 呼吸の乱れ取得失敗: \(error.localizedDescription)")
+            return nil
         }
     }
 

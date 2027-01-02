@@ -74,6 +74,7 @@ enum AudioSensitivity: String, Codable, CaseIterable, Identifiable, Sendable {
 
 /// 睡眠時の状況・対策グッズタグ（効果比較用）
 enum SleepCareTag: String, Codable, CaseIterable, Identifiable, Sendable {
+    case cpap
     case sidePillow
     case mouthTape
     case nasalStrips
@@ -86,6 +87,7 @@ enum SleepCareTag: String, Codable, CaseIterable, Identifiable, Sendable {
     /// ローカライズされたタグ名
     var localizedTitle: String {
         switch self {
+        case .cpap: return String(localized: "tag.cpap")
         case .sidePillow: return String(localized: "tag.side_pillow")
         case .mouthTape: return String(localized: "tag.mouth_tape")
         case .nasalStrips: return String(localized: "tag.nasal_strips")
@@ -98,6 +100,7 @@ enum SleepCareTag: String, Codable, CaseIterable, Identifiable, Sendable {
     /// SF Symbols アイコン名
     var symbolName: String {
         switch self {
+        case .cpap: return "lungs.fill"
         case .sidePillow: return "bed.double.fill"
         case .mouthTape: return "bandage.fill"
         case .nasalStrips: return "wind"

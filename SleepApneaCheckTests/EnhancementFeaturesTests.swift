@@ -232,6 +232,35 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertEqual(existingState.expiredAudioCount(forKeepDays: 0), 0)
     }
 
+    func testScreeningProgramProgressFiltersSimulatedAndShortNights() {
+        let shortReal = SleepAudioSession(durationSeconds: 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 0, apneaPauseCount: 0, longestPauseSeconds: 0)
+        let simulatedLong = SleepAudioSession(durationSeconds: 4 * 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 0, apneaPauseCount: 0, longestPauseSeconds: 0, isSimulated: true)
+        let validNights = (0..<3).map { i in
+            SleepAudioSession(
+                recordedAt: Date().addingTimeInterval(Double(-i) * 86400),
+                durationSeconds: 3 * 3600,
+                events: [],
+                normalizedLevels: [],
+                snoringDurationSeconds: 600,
+                apneaPauseCount: 0,
+                longestPauseSeconds: 0,
+                tags: [.cpap]
+            )
+        }
+
+        let all = [shortReal, simulatedLong] + validNights
+        XCTAssertEqual(ScreeningProgram.progress(all), 3)
+        XCTAssertEqual(ScreeningProgram.remainingNights(all), 4)
+        XCTAssertFalse(ScreeningProgram.isComplete(all))
+
+        let sevenValid = (0..<8).map { _ in
+            SleepAudioSession(durationSeconds: 2 * 3600, events: [], normalizedLevels: [], snoringDurationSeconds: 0, apneaPauseCount: 0, longestPauseSeconds: 0)
+        }
+        XCTAssertEqual(ScreeningProgram.progress(sevenValid), 7)
+        XCTAssertEqual(ScreeningProgram.remainingNights(sevenValid), 0)
+        XCTAssertTrue(ScreeningProgram.isComplete(sevenValid))
+    }
+
     func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {
         let recordingStartEpoch = 1_700_000_000.0
         let delaySeconds = 1800.0

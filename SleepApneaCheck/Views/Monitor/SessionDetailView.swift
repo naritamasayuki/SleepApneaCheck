@@ -23,6 +23,7 @@ struct SessionDetailView: View {
     @State private var morningRating: Int?
     @State private var noteText: String = ""
     @State private var nightLowestSpO2: Double?
+    @State private var watchBreathingElevated: Bool?
     @State private var renderedShareCard: Image?
     @State private var shouldAskReviewOnDismiss = false
     @State private var hasCountedReviewTrigger = false
@@ -148,6 +149,18 @@ struct SessionDetailView: View {
                             )
                             .font(.caption.bold())
                             .foregroundStyle(.pink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+
+                        if let elevated = watchBreathingElevated {
+                            Label(
+                                elevated
+                                    ? String(localized: "session.watch.breathing_elevated")
+                                    : String(localized: "session.watch.breathing_normal"),
+                                systemImage: elevated ? "applewatch.radiowaves.left.and.right" : "applewatch"
+                            )
+                            .font(.caption.bold())
+                            .foregroundStyle(elevated ? .orange : .secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
@@ -442,6 +455,7 @@ struct SessionDetailView: View {
                 guard session.durationSeconds > 0 else { return }
                 let end = session.recordedAt.addingTimeInterval(session.durationSeconds)
                 nightLowestSpO2 = await healthKitService.fetchLowestOxygenSaturation(from: session.recordedAt, to: end)
+                watchBreathingElevated = await healthKitService.fetchBreathingDisturbanceStatus(from: session.recordedAt, to: end)
             }
             .onDisappear {
                 saveJournalIfNeeded()
