@@ -20,6 +20,7 @@ struct SettingsView: View {
     @State private var showSabakiOverlay = false
     @State private var showYomichiOverlay = false
     @State private var showPlusPaywall = false
+    @State private var pendingRetention: Int?
 
     var body: some View {
         NavigationStack {
@@ -61,10 +62,47 @@ struct SettingsView: View {
                             Text(level.localizedTitle).tag(level)
                         }
                     }
-                    Picker(String(localized: "settings.retention.title"), selection: $appState.audioRetentionDays) {
+                    Picker(
+                        String(localized: "settings.retention.title"),
+                        selection: Binding(
+                            get: { appState.audioRetentionDays },
+                            set: { newValue in
+                                let isShorter = newValue != 0 && (appState.audioRetentionDays == 0 || newValue < appState.audioRetentionDays)
+                                if isShorter, appState.expiredAudioCount(forKeepDays: newValue) > 0 {
+                                    pendingRetention = newValue
+                                } else {
+                                    appState.audioRetentionDays = newValue
+                                }
+                            }
+                        )
+                    ) {
                         Text(String(localized: "settings.retention.7days")).tag(7)
                         Text(String(localized: "settings.retention.30days")).tag(30)
                         Text(String(localized: "settings.retention.unlimited")).tag(0)
+                    }
+                    .confirmationDialog(
+                        String(localized: "settings.retention.confirm.title"),
+                        isPresented: Binding(
+                            get: { pendingRetention != nil },
+                            set: { if !$0 { pendingRetention = nil } }
+                        ),
+                        titleVisibility: .visible
+                    ) {
+                        Button(String(localized: "settings.retention.confirm.delete"), role: .destructive) {
+                            if let value = pendingRetention {
+                                appState.audioRetentionDays = value
+                            }
+                            pendingRetention = nil
+                        }
+                        Button(String(localized: "common.cancel"), role: .cancel) {
+                            pendingRetention = nil
+                        }
+                    } message: {
+                        Text(
+                            String(
+                                localized: "settings.retention.confirm.message \(appState.expiredAudioCount(forKeepDays: pendingRetention ?? 0))"
+                            )
+                        )
                     }
                 } header: {
                     Text(String(localized: "settings.section.audio"))

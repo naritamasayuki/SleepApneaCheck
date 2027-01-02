@@ -187,6 +187,51 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: recentURL.path))
     }
 
+    @MainActor
+    func testRetentionDefaultProtectsExistingUsersAndCountsExpiredFiles() throws {
+        let suiteName = "RetentionDefaultTests_\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        // 新規インストール（履歴なし）→ 初期値 30 日
+        let newTemp = FileManager.default.temporaryDirectory.appendingPathComponent("NewUser_\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: newTemp, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: newTemp) }
+        let newState = AppState(repository: HistoryRepository(baseDirectoryURL: newTemp), userDefaults: defaults)
+        XCTAssertEqual(newState.audioRetentionDays, 30)
+
+        // 既存ユーザー（history.json あり・キー未設定）→ 初期値 0（無期限）で古い録音を消さない
+        let existingSuite = "RetentionExistingTests_\(UUID().uuidString)"
+        let existingDefaults = UserDefaults(suiteName: existingSuite)!
+        defer { existingDefaults.removePersistentDomain(forName: existingSuite) }
+
+        let oldTemp = FileManager.default.temporaryDirectory.appendingPathComponent("OldUser_\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: oldTemp, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: oldTemp) }
+        let repo = HistoryRepository(baseDirectoryURL: oldTemp)
+        let audioDir = try repo.ensureAudioDirectoryURL()
+        let oldURL = audioDir.appendingPathComponent("keep_me.m4a")
+        try Data("audio".utf8).write(to: oldURL)
+
+        let oldSession = SleepAudioSession(
+            recordedAt: Date().addingTimeInterval(-60 * 24 * 3600),
+            durationSeconds: 3600,
+            audioFileName: "keep_me.m4a",
+            events: [],
+            normalizedLevels: [],
+            snoringDurationSeconds: 0,
+            apneaPauseCount: 0,
+            longestPauseSeconds: 0
+        )
+        try repo.save(HistoryStoreData(screenings: [], audioSessions: [oldSession]))
+
+        let existingState = AppState(repository: repo, userDefaults: existingDefaults)
+        XCTAssertEqual(existingState.audioRetentionDays, 0)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: oldURL.path))
+        XCTAssertEqual(existingState.expiredAudioCount(forKeepDays: 30), 1)
+        XCTAssertEqual(existingState.expiredAudioCount(forKeepDays: 0), 0)
+    }
+
     func testAnalysisStartOffsetInFileRestoresDelayFromFilename() {
         let recordingStartEpoch = 1_700_000_000.0
         let delaySeconds = 1800.0

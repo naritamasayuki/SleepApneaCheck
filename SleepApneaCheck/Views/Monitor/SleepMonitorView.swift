@@ -19,7 +19,7 @@ struct SleepMonitorView: View {
     @State private var showPlusPaywall = false
     @State private var lastShownSessionWasHighRisk = false
     @State private var lastShownSessionWasSimulated = false
-    @State private var childRequestedReview = false
+    @State private var childWillRequestReview = false
     @State private var selectedTags: [SleepCareTag] = []
     @State private var delayMinutes: Int = 0
     @State private var wakeUpTime: Date = Calendar.current.date(bySettingHour: 7, minute: 0, second: 0, of: Date()) ?? Date()
@@ -325,9 +325,8 @@ struct SleepMonitorView: View {
                 }
             }
             .sheet(item: $selectedSession, onDismiss: {
-                let didRequestReview = childRequestedReview
-                childRequestedReview = false
-                guard !didRequestReview else { return }
+                defer { childWillRequestReview = false }
+                guard !childWillRequestReview else { return }
 
                 let realCount = appState.audioSessions.filter { !$0.isSimulated }.count
                 if !lastShownSessionWasHighRisk,
@@ -349,9 +348,11 @@ struct SleepMonitorView: View {
                     }
                 }
             }) { session in
-                SessionDetailView(session: session, recorderService: recorderService) { didAsk in
-                    childRequestedReview = didAsk
-                }
+                SessionDetailView(
+                    session: session,
+                    recorderService: recorderService,
+                    willRequestReview: $childWillRequestReview
+                )
                 .onAppear {
                     lastShownSessionWasHighRisk = (session.audioRiskCategory == .high)
                     lastShownSessionWasSimulated = session.isSimulated

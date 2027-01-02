@@ -12,7 +12,11 @@ struct SessionDetailView: View {
     @EnvironmentObject private var healthKitService: HealthKitService
     let session: SleepAudioSession
     @ObservedObject var recorderService: AudioRecorderService
-    var onClose: ((_ didRequestReview: Bool) -> Void)? = nil
+    @Binding var willRequestReview: Bool
+
+    private var reviewIntent: Bool {
+        shouldAskReviewOnDismiss && (morningRating ?? 3) >= 3
+    }
 
     @State private var playbackError: String?
     @State private var editableTags: [SleepCareTag] = []
@@ -218,6 +222,11 @@ struct SessionDetailView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .disabled(recorderService.isRecording)
+                    } else if session.audioFileName != nil, !session.isSimulated {
+                        Label(String(localized: "session.audio.expired"), systemImage: "waveform.slash")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
                     // 対策・状況タグ（後から編集可能）
@@ -405,6 +414,13 @@ struct SessionDetailView: View {
                         shouldAskReviewOnDismiss = true
                     }
                 }
+                willRequestReview = reviewIntent
+            }
+            .onChange(of: shouldAskReviewOnDismiss) { _, _ in
+                willRequestReview = reviewIntent
+            }
+            .onChange(of: morningRating) { _, _ in
+                willRequestReview = reviewIntent
             }
             .task {
                 if !session.isSimulated && session.audioRiskCategory == .high {
@@ -430,15 +446,13 @@ struct SessionDetailView: View {
             .onDisappear {
                 saveJournalIfNeeded()
                 // 熟睡感★1〜2の朝はレビュー依頼を出さず、節目と30日待ち期間も消費しない。
-                // 全画面広告と3夜目 Plus 案内は親ビューの onDismiss で排他制御する。
-                let didAsk = shouldAskReviewOnDismiss && (morningRating ?? 3) >= 3
-                if didAsk {
+                // 全画面広告と3夜目 Plus 案内は Binding（willRequestReview）で順序非依存に排他制御する。
+                if reviewIntent {
                     ReviewPromptService.markPrompted()
                     requestReview()
                 } else if shouldAskReviewOnDismiss {
                     ReviewPromptService.deferMilestone()
                 }
-                onClose?(didAsk)
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

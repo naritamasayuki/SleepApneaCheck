@@ -9959,6 +9959,118 @@
           }
         }
       }
+    },
+    "session.audio.expired": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio file was removed after the retention period (analysis results remain)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声は保存期間を過ぎたため削除されました（解析結果は残っています）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录音文件因超过保留期限已删除（分析结果仍保留）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錄音檔案因超過保留期限已刪除（分析結果仍保留）"
+          }
+        }
+      }
+    },
+    "settings.retention.confirm.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete older audio recordings?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古い録音音声を削除しますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除较早的录音文件？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除較早的錄音檔案？"
+          }
+        }
+      }
+    },
+    "settings.retention.confirm.delete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change and Delete"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更して削除する"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改并删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "變更並刪除"
+          }
+        }
+      }
+    },
+    "settings.retention.confirm.message %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortening retention will permanently delete %lld audio file(s). Analysis results and charts will remain."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存期間を短くすると、%lld 件の録音音声ファイルが削除されます（解析結果とグラフは残ります）。この操作は元に戻せません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩短保留期限将永久删除 %lld 个录音文件（分析结果与图表仍保留），此操作无法撤销。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮短保留期限將永久刪除 %lld 個錄音檔案（分析結果與圖表仍保留），此操作無法復原。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

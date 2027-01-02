@@ -70,6 +70,11 @@ final class HistoryRepository: Sendable {
         audioDirectoryURL.appendingPathComponent(fileName)
     }
 
+    /// 既存ユーザーの履歴ファイルが存在するかどうか（初回移行時に無期限を維持するための判定）
+    var hasStoredHistory: Bool {
+        FileManager.default.fileExists(atPath: fileURL.path)
+    }
+
     /// 指定した保存日数を過ぎた音声ファイルのみを削除する（解析結果の数値は残す）。keepDays <= 0 は無期限。
     func purgeOldAudio(sessions: [SleepAudioSession], keepDays: Int, now: Date = Date()) -> Int {
         guard keepDays > 0,

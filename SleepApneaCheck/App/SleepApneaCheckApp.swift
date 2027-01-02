@@ -25,14 +25,33 @@ final class AppState: ObservableObject {
     private static let retentionDaysKey = "audio_retention_days"
     private let logger = Logger(subsystem: "com.sleepapneacheck.app", category: "AppState")
 
-    init(repository: HistoryRepository = HistoryRepository()) {
+    init(repository: HistoryRepository = HistoryRepository(), userDefaults: UserDefaults = .standard) {
         self.repository = repository
-        let savedSensitivity = UserDefaults.standard.string(forKey: Self.sensitivityKey)
+        let savedSensitivity = userDefaults.string(forKey: Self.sensitivityKey)
         self.sensitivity = savedSensitivity.flatMap(AudioSensitivity.init(rawValue:)) ?? .standard
-        let storedRetention = UserDefaults.standard.object(forKey: Self.retentionDaysKey) as? Int
-        self.audioRetentionDays = storedRetention ?? 30
+        if let storedRetention = userDefaults.object(forKey: Self.retentionDaysKey) as? Int {
+            self.audioRetentionDays = storedRetention
+        } else {
+            // 既存ユーザー（履歴ファイルあり）は従来どおり無期限、新規インストールのみ 30 日
+            let defaultDays = repository.hasStoredHistory ? 0 : 30
+            self.audioRetentionDays = defaultDays
+            userDefaults.set(defaultDays, forKey: Self.retentionDaysKey)
+        }
         loadHistory()
         purgeExpiredAudio()
+    }
+
+    /// 指定した保存日数で削除対象となる録音ファイル件数を返す
+    func expiredAudioCount(forKeepDays days: Int, now: Date = Date()) -> Int {
+        guard days > 0,
+              let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: now) else {
+            return 0
+        }
+        return audioSessions
+            .filter { $0.recordedAt < cutoff }
+            .compactMap(\.audioFileName)
+            .filter { FileManager.default.fileExists(atPath: repository.audioFileURL(for: $0).path) }
+            .count
     }
 
     /// 保存期間を超過した古い録音ファイルのみを整理する（解析結果の履歴は保持）

@@ -16,7 +16,7 @@ struct HistoryView: View {
     @State private var showPlusPaywall = false
     @State private var lastDismissedSessionWasHighRisk = false
     @State private var lastDismissedSessionWasSimulated = false
-    @State private var childRequestedReview = false
+    @State private var childWillRequestReview = false
     @State private var pdfReportURL: URL?
     @State private var pdfGeneration = 0
 
@@ -90,9 +90,8 @@ struct HistoryView: View {
                 ScreeningResultView(result: result)
             }
             .sheet(item: $selectedSession, onDismiss: {
-                let didRequestReview = childRequestedReview
-                childRequestedReview = false
-                guard !didRequestReview else { return }
+                defer { childWillRequestReview = false }
+                guard !childWillRequestReview else { return }
 
                 if !lastDismissedSessionWasHighRisk,
                    !lastDismissedSessionWasSimulated,
@@ -113,9 +112,11 @@ struct HistoryView: View {
                     }
                 }
             }) { session in
-                SessionDetailView(session: session, recorderService: recorderService) { didAsk in
-                    childRequestedReview = didAsk
-                }
+                SessionDetailView(
+                    session: session,
+                    recorderService: recorderService,
+                    willRequestReview: $childWillRequestReview
+                )
                 .onAppear {
                     lastDismissedSessionWasHighRisk = (session.audioRiskCategory == .high)
                     lastDismissedSessionWasSimulated = session.isSimulated
