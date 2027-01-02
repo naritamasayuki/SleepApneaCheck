@@ -10295,6 +10295,209 @@
           }
         }
       }
+    },
+    "user_stage.undiagnosed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ診断を受けていない"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not diagnosed yet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未确诊"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未確診"
+          }
+        }
+      }
+    },
+    "user_stage.diagnosed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "診断済み（CPAP等）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnosed (CPAP, etc.)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已确诊（CPAP等）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已確診（CPAP等）"
+          }
+        }
+      }
+    },
+    "onboarding.stage.prompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の状況（いつでもタグ順を変更可能）"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current status (customizes tag order)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前状态（用于优化标签顺序）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前狀態（用於最佳化標籤順序）"
+          }
+        }
+      }
+    },
+    "pdf.report.not_medical_device": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 本レポートは医療機器ではないセルフチェック・記録補助ツールによる参考資料です。診断や治療の代替ではありません。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: This report is a reference log from a non-medical self-check tool, not a substitute for diagnosis or treatment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 本报告为非医疗器械自我检测与记录辅助工具生成的参考资料，不能替代诊断或治疗。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "※ 本報告為非醫療器材自我檢測與記錄輔助工具生成的參考資料，不能替代診斷或治療。"
+          }
+        }
+      }
+    },
+    "pdf.report.trend_summary %lld %lld %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直近%1$lld晩のサマリー（Plus）: 平均スコア %2$lld  |  平均いびき約 %3$lld分  |  Watch 呼吸の乱れ「高い」%4$lld晩"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent %1$lld-night summary (Plus): Avg score %2$lld  |  Avg snoring ~%3$lld min  |  Watch elevated nights: %4$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近%1$lld晚汇总（Plus）：平均分 %2$lld  |  平均打鼾约 %3$lld分钟  |  Watch 呼吸紊乱偏高 %4$lld晚"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近%1$lld晚彙總（Plus）：平均分 %2$lld  |  平均打呼約 %3$lld分鐘  |  Watch 呼吸紊亂偏高 %4$lld晚"
+          }
+        }
+      }
+    },
+    "plus.feature.trend_pdf": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複数晩（最大15晩・7晩平均）の傾向まとめ医師向けPDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi-night (7-night average, up to 15 nights) trend PDF"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多晚（近7晚平均・最多15晚）趋势汇总就医PDF"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多晚（近7晚平均・最多15晚）趨勢彙總就醫PDF"
+          }
+        }
+      }
+    },
+    "plus.feature.watch_overlay": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF に Apple Watch「呼吸の乱れ」記録を並べて表示"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overlay Apple Watch breathing disturbances in PDF reports"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 PDF 报告中并列显示 Apple Watch 呼吸紊乱记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 PDF 報告中並列顯示 Apple Watch 呼吸紊亂記錄"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

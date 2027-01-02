@@ -10,7 +10,9 @@ enum ReportExportService {
     static func generateDoctorReportPDF(
         screenings: [ScreeningResult],
         audioSessions: [SleepAudioSession],
-        generatedAt: Date = Date()
+        generatedAt: Date = Date(),
+        includeExtendedTrend: Bool = false,
+        breathingDisturbancesBySessionID: [UUID: Bool] = [:]
     ) -> URL? {
         // A4 サイズ (72 DPI: 595 x 842 pt)
         let pageRect = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
@@ -19,6 +21,7 @@ enum ReportExportService {
 
         // デモ（シミュレーション）結果は医師提出用レポートから除外する
         let realSessions = audioSessions.filter { !$0.isSimulated }
+        let displayedSessions = includeExtendedTrend ? Array(realSessions.prefix(15)) : Array(realSessions.prefix(5))
 
         // ダークモード端末でも白い紙の上で確実に読める固定ライト配色を使用
         let primaryTextColor = UIColor.black
@@ -38,7 +41,17 @@ enum ReportExportService {
             // タイトルヘッダー
             let title = String(localized: "pdf.report.title")
             y = drawText(title, font: titleFont, color: primaryTextColor, x: margin, y: y, width: contentWidth)
-            y += 4
+            y += 3
+
+            y = drawText(
+                String(localized: "pdf.report.not_medical_device"),
+                font: captionFont,
+                color: secondaryTextColor,
+                x: margin,
+                y: y,
+                width: contentWidth
+            )
+            y += 3
 
             let dateStr = generatedAt.formatted(date: .long, time: .shortened)
             y = drawText(
@@ -138,7 +151,29 @@ enum ReportExportService {
                     width: contentWidth
                 )
             } else {
-                for session in realSessions.prefix(5) {
+                if includeExtendedTrend {
+                    let validNights = ScreeningProgram.validNights(realSessions)
+                    if !validNights.isEmpty {
+                        let recent7 = Array(validNights.prefix(7))
+                        let avgScore = Int((recent7.map { Double($0.snoreScore) }.reduce(0, +) / Double(recent7.count)).rounded())
+                        let avgSnoreMins = Int((recent7.map { $0.snoringDurationSeconds / 60.0 }.reduce(0, +) / Double(recent7.count)).rounded())
+                        let elevatedCount = recent7.filter { breathingDisturbancesBySessionID[$0.id] == true }.count
+                        let summaryText = String(
+                            localized: "pdf.report.trend_summary \(recent7.count) \(avgScore) \(avgSnoreMins) \(elevatedCount)"
+                        )
+                        y = drawText(
+                            summaryText,
+                            font: bodyFont,
+                            color: accentColor,
+                            x: margin,
+                            y: y,
+                            width: contentWidth
+                        )
+                        y += 6
+                    }
+                }
+
+                for session in displayedSessions {
                     let itemDate = session.recordedAt.formatted(date: .abbreviated, time: .shortened)
                     let mins = max(1, Int(session.durationSeconds / 60))
                     let tagNames = session.tags.map(\.localizedTitle).joined(separator: ", ")
@@ -152,11 +187,20 @@ enum ReportExportService {
                     if session.interruptionCount > 0 {
                         line += "  " + String(localized: "pdf.report.interruptions \(session.interruptionCount)")
                     }
+                    if let elevated = breathingDisturbancesBySessionID[session.id] {
+                        let watchText = elevated
+                            ? String(localized: "session.watch.breathing_elevated")
+                            : String(localized: "session.watch.breathing_normal")
+                        line += "  [\(watchText)]"
+                    }
                     if !tagNames.isEmpty {
                         line += "  [\(tagNames)]"
                     }
                     y = drawText(line, font: bodyFont, color: primaryTextColor, x: margin, y: y, width: contentWidth)
                     y += 5
+                    if y > pageRect.height - margin - 80 {
+                        break
+                    }
                 }
             }
 

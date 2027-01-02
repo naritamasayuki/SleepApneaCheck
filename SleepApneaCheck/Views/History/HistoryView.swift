@@ -83,6 +83,9 @@ struct HistoryView: View {
             .onChange(of: appState.audioSessions) { _, _ in
                 refreshPDFReport()
             }
+            .onChange(of: plusService.isFeatureUnlocked) { _, _ in
+                refreshPDFReport()
+            }
             .safeAreaInset(edge: .bottom) {
                 AdBannerView()
             }
@@ -421,11 +424,26 @@ struct HistoryView: View {
         }
         let screenings = appState.screenings
         let sessions = appState.audioSessions
+        let includeExtended = PlusGate.canExportMultiNight(isPlus: plusService.isFeatureUnlocked)
+        let includeWatch = PlusGate.canOverlayWatchInPDF(isPlus: plusService.isFeatureUnlocked) && healthKitService.isAuthorized
+        let hkService = healthKitService
         Task {
+            var watchMap: [UUID: Bool] = [:]
+            if includeWatch {
+                for session in sessions.filter({ !$0.isSimulated }).prefix(15) {
+                    let end = session.recordedAt.addingTimeInterval(session.durationSeconds)
+                    if let elevated = await hkService.fetchBreathingDisturbanceStatus(from: session.recordedAt, to: end) {
+                        watchMap[session.id] = elevated
+                    }
+                }
+            }
+            let capturedWatchMap = watchMap
             let url = await Task.detached(priority: .utility) {
                 ReportExportService.generateDoctorReportPDF(
                     screenings: screenings,
-                    audioSessions: sessions
+                    audioSessions: sessions,
+                    includeExtendedTrend: includeExtended,
+                    breathingDisturbancesBySessionID: capturedWatchMap
                 )
             }.value
             // 生成中に新しい要求（全削除など）があった場合は古い結果を捨てる

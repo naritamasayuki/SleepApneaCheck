@@ -3,6 +3,7 @@ import SwiftUI
 /// 初回起動時にアプリの中心価値（夜間録音・準備チェックリスト・医療免責）を案内するオンボーディングビュー
 struct OnboardingView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("userStage") private var userStageRawValue: String = UserStage.undiagnosed.rawValue
     @State private var currentPage = 0
 
     var onStartMonitor: () -> Void
@@ -32,7 +33,20 @@ struct OnboardingView: View {
                         color: .indigo,
                         title: String(localized: "onboarding.page3.title"),
                         body: String(localized: "onboarding.page3.body")
-                    )
+                    ) {
+                        VStack(spacing: 8) {
+                            Text(String(localized: "onboarding.stage.prompt"))
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
+                            Picker(String(localized: "onboarding.stage.prompt"), selection: $userStageRawValue) {
+                                ForEach(UserStage.allCases) { stage in
+                                    Text(stage.localizedTitle).tag(stage.rawValue)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                        }
+                        .padding(.horizontal, 24)
+                    }
                     .tag(2)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
@@ -79,7 +93,13 @@ struct OnboardingView: View {
         }
     }
 
-    private func onboardingPage(symbol: String, color: Color, title: String, body: String) -> some View {
+    private func onboardingPage<Extra: View>(
+        symbol: String,
+        color: Color,
+        title: String,
+        body: String,
+        @ViewBuilder extra: () -> Extra = { EmptyView() }
+    ) -> some View {
         VStack(spacing: 24) {
             Spacer()
 
@@ -104,6 +124,8 @@ struct OnboardingView: View {
                     .lineSpacing(4)
             }
             .padding(.horizontal, 24)
+
+            extra()
 
             Spacer()
         }

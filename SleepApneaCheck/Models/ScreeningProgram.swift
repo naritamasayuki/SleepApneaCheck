@@ -28,3 +28,16 @@ enum ScreeningProgram {
         progress(sessions) >= targetNights
     }
 }
+
+/// 無料範囲（基本の1晩PDF・録音解析・問診・履歴）を守り、集約・重ね表示機能のみを Plus 対象とするゲート
+enum PlusGate {
+    /// 複数晩（7晩・30晩）の傾向まとめ PDF を書き出せるか
+    static func canExportMultiNight(isPlus: Bool) -> Bool {
+        isPlus
+    }
+
+    /// PDF への Apple Watch 呼吸の乱れ重ね表示を行えるか
+    static func canOverlayWatchInPDF(isPlus: Bool) -> Bool {
+        isPlus
+    }
+}

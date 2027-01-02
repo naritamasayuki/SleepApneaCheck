@@ -367,4 +367,19 @@ final class EnhancementFeaturesTests: XCTestCase {
         XCTAssertEqual(sufficient.first?.hasSufficientDataForComparison, true)
         XCTAssertEqual(sufficient.first?.additionalNightsNeeded, 0)
     }
+
+    func testUserStageOrdersTagsAndPlusGate() {
+        let diagnosedOrder = SleepCareTag.ordered(for: .diagnosedOnTherapy)
+        XCTAssertEqual(diagnosedOrder.prefix(2), [.cpap, .mouthpiece])
+        XCTAssertEqual(Set(diagnosedOrder), Set(SleepCareTag.allCases))
+
+        let undiagnosedOrder = SleepCareTag.ordered(for: .undiagnosed)
+        XCTAssertEqual(undiagnosedOrder.first, .sidePillow)
+        XCTAssertEqual(Set(undiagnosedOrder), Set(SleepCareTag.allCases))
+
+        XCTAssertFalse(PlusGate.canExportMultiNight(isPlus: false))
+        XCTAssertTrue(PlusGate.canExportMultiNight(isPlus: true))
+        XCTAssertFalse(PlusGate.canOverlayWatchInPDF(isPlus: false))
+        XCTAssertTrue(PlusGate.canOverlayWatchInPDF(isPlus: true))
+    }
 }

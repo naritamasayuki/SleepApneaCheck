@@ -72,6 +72,23 @@ enum AudioSensitivity: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// ユーザーの現在の利用フェーズ（未診断／診断済み・治療中）
+enum UserStage: String, Codable, CaseIterable, Identifiable, Sendable {
+    case undiagnosed
+    case diagnosedOnTherapy
+
+    var id: String { rawValue }
+
+    var localizedTitle: String {
+        switch self {
+        case .undiagnosed:
+            return String(localized: "user_stage.undiagnosed")
+        case .diagnosedOnTherapy:
+            return String(localized: "user_stage.diagnosed")
+        }
+    }
+}
+
 /// 睡眠時の状況・対策グッズタグ（効果比較用）
 enum SleepCareTag: String, Codable, CaseIterable, Identifiable, Sendable {
     case cpap
@@ -83,6 +100,16 @@ enum SleepCareTag: String, Codable, CaseIterable, Identifiable, Sendable {
     case heavyFatigue
 
     var id: String { rawValue }
+
+    /// 利用フェーズに応じて推奨タグを先頭に並べた一覧を返す
+    static func ordered(for stage: UserStage) -> [SleepCareTag] {
+        switch stage {
+        case .diagnosedOnTherapy:
+            return [.cpap, .mouthpiece, .sidePillow, .nasalStrips, .mouthTape, .alcohol, .heavyFatigue]
+        case .undiagnosed:
+            return [.sidePillow, .nasalStrips, .mouthTape, .mouthpiece, .alcohol, .heavyFatigue, .cpap]
+        }
+    }
 
     /// ローカライズされたタグ名
     var localizedTitle: String {

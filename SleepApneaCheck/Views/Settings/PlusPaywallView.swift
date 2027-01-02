@@ -38,8 +38,10 @@ struct PlusPaywallView: View {
 
                     // 特典一覧（実装済みの非医療・便利機能のみ）
                     VStack(alignment: .leading, spacing: 12) {
-                        featureRow(symbol: "rectangle.slash", color: .blue, key: "plus.feature.no_ads")
+                        featureRow(symbol: "doc.text.magnifyingglass", color: .indigo, key: "plus.feature.trend_pdf")
+                        featureRow(symbol: "applewatch.radiowaves.left.and.right", color: .teal, key: "plus.feature.watch_overlay")
                         featureRow(symbol: "chart.bar.xaxis", color: .green, key: "plus.feature.remedy_compare")
+                        featureRow(symbol: "rectangle.slash", color: .blue, key: "plus.feature.no_ads")
                     }
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)

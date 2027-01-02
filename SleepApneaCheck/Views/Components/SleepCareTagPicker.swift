@@ -2,7 +2,13 @@ import SwiftUI
 
 /// 睡眠時の対策グッズや状況（飲酒・横向き枕など）を1タップで記録するタグピッカー
 struct SleepCareTagPicker: View {
+    @AppStorage("userStage") private var userStageRawValue: String = UserStage.undiagnosed.rawValue
     @Binding var selectedTags: [SleepCareTag]
+
+    private var orderedTags: [SleepCareTag] {
+        let stage = UserStage(rawValue: userStageRawValue) ?? .undiagnosed
+        return SleepCareTag.ordered(for: stage)
+    }
 
     private let columns = [
         GridItem(.adaptive(minimum: 130), spacing: 8)
@@ -14,7 +20,7 @@ struct SleepCareTagPicker: View {
                 .font(.subheadline.bold())
 
             LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
-                ForEach(SleepCareTag.allCases) { tag in
+                ForEach(orderedTags) { tag in
                     let isSelected = selectedTags.contains(tag)
                     Button {
                         toggle(tag)
